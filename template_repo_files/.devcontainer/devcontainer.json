@@ -73,6 +73,9 @@
         
         // Jupyter configuration
         "jupyter.notebookFileRoot": "${workspaceFolder}",
+        // Show full self-check output: wrap long lines and scroll beyond the limit
+        "notebook.output.lineLimit": 40,
+        "notebook.output.wordWrap": true,
         "notebook.output.scrolling": true,
         // Ensures we don't end up stepping into 3rd party libraries - not relevant for students.
         "jupyter.debugJustMyCode": true,
@@ -80,8 +83,53 @@
         "jupyter.showVariableViewWhenDebugging": true,
         // If a student forgets to set a breakpoint, the debugger will still allow them to step-through
         "jupyter.stopOnFirstLineWhileDebugging": true,
-        
+        // Types hidden from the Variables view. The Jupyter extension builds the
+        // list with IPython's %who_ls, which already omits runtime-owned names
+        // (underscore-prefixed, or unchanged from IPython's hidden startup
+        // namespace: In/Out/exit/quit/get_ipython). This setting filters by
+        // exact type only - do not add list/dict/str here, or students' own
+        // exercise variables would disappear too.
+        "jupyter.variableExplorerExclude": "module;function;builtin_function_or_method;ABCMeta;type;ModelMetaclass",
+
+        // Kernel picker: keep only the workspace .venv that `uv sync` creates.
+        // Discovery is limited to that folder, and the other environments from
+        // the base image are hidden below. The filter accepts exact interpreter
+        // or environment-folder paths only (no globs, wildcards or negation), so
+        // the .venv path is deliberately NOT listed here.
+        "python-envs.workspaceSearchPaths": [
+          ".venv"
+        ],
+        "python-envs.globalSearchPaths": [],
+        "jupyter.kernels.excludePythonEnvironments": [
+          // Global Python 3.14 and Debian's system Python 3.13
+          "/usr/local/bin/python",
+          "/usr/local/bin/python3",
+          "/usr/local/bin/python3.14",
+          "/usr/bin/python3",
+          "/usr/bin/python3.13",
+          // pipx tool environments bundled in the devcontainer image
+          "/usr/local/py-utils/venvs/autopep8",
+          "/usr/local/py-utils/venvs/bandit",
+          "/usr/local/py-utils/venvs/black",
+          "/usr/local/py-utils/venvs/flake8",
+          "/usr/local/py-utils/venvs/mypy",
+          "/usr/local/py-utils/venvs/pipenv",
+          "/usr/local/py-utils/venvs/pipx",
+          "/usr/local/py-utils/venvs/pycodestyle",
+          "/usr/local/py-utils/venvs/pydocstyle",
+          "/usr/local/py-utils/venvs/pylint",
+          "/usr/local/py-utils/venvs/pytest",
+          "/usr/local/py-utils/venvs/virtualenv",
+          "/usr/local/py-utils/venvs/yapf"
+        ],
+
         // Workbench configuration - keep environment simple
+        // Documentation is read-only guidance for students, so render it by
+        // default instead of showing the raw Markdown source. Students can
+        // still reach the source via View: Reopen Editor With... > Text Editor.
+        "workbench.editorAssociations": {
+          "*.md": "vscode.markdown.preview.editor"
+        },
         "workbench.startupEditor": "none",
         "workbench.tips.enabled": false,
         "workbench.welcomePage.walkthroughs.openOnInstall": false,

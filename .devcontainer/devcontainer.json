@@ -5,7 +5,8 @@
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh && uv sync && . .venv/bin/activate && apt update && apt install -y git-lfs",
-  "postStartCommand": "nohup uv run scripts/jupyter_watchdog.py > /dev/null 2>&1 &",
+  // Enable the repository's git hooks on every container start, then launch the kernel watchdog.
+  "postStartCommand": "git config core.hooksPath .githooks && nohup uv run scripts/jupyter_watchdog.py > /dev/null 2>&1 &",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -19,7 +20,13 @@
         "DavidAnson.vscode-markdownlint",
         "yzhang.markdown-all-in-one",
         "GitHub.copilot-chat"
-      ]
+      ],
+      "settings": {
+        // Show full self-check tables: limit, wrap and scroll long text output
+        "notebook.output.lineLimit": 40,
+        "notebook.output.wordWrap": true,
+        "notebook.output.scrolling": true
+      }
     }
   },
   // Set the default user to root to avoid permission issues when running rootless Docker. Feel free to comment out if you're not running rootless Docker.

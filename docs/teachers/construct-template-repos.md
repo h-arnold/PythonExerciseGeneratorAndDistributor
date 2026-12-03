@@ -1,6 +1,6 @@
 # Construct Template Repositories
 
-> Auto-generated on 2026-09-30 07:03:03
+> Auto-generated on 2026-12-03 10:06:59
 
 This page lists the template repositories created for each construct. Each repository contains the exercises for that construct, ready to use in GitHub Classroom.
 
@@ -10,6 +10,7 @@ This page lists the template repositories created for each construct. Each repos
 |-----------|-------------------|-----------|
 | [Sequence](https://github.com/h-arnold/python-exercises-sequence) | `h-arnold/python-exercises-sequence` | 14 |
 | [Selection](https://github.com/h-arnold/python-exercises-selection) | `h-arnold/python-exercises-selection` | 4 |
+| [Iteration](https://github.com/h-arnold/python-exercises-iteration) | `h-arnold/python-exercises-iteration` | 1 |
 
 ---
 
