@@ -40,3 +40,13 @@ These exercises are intended to be taught in the following order:
 - Focus: Combines comparisons with the logical operators `and` (ex1, ex5, ex7–10), `or` (ex2–3, ex6, ex9–10), and `not` (ex4, ex8, ex10), including a bracketed `and`/`or` group (ex9). Exercises 1–4 use no constants so the focus stays on the operator; constants return in exercises 5–10 and stay fixed while students change branch logic and messages. All output uses f-strings; arithmetic (`+`, `*`, `//`, `-`) is used for totals and a tenth-off discount (ex7, ex10).
 - Type: Modification exercises (10 parts) where students extend a simpler single-check starter into a combined check and rewrite both messages.
 - Purpose: Teach pupils to express "both", "either", and "not" conditions in code. Builds directly on `ex001` and `ex003`.
+
+5. [**Selection Gaps: Recap**](./ex005_selection_gaps_recap/)
+
+[Supporting docs](./ex005_selection_gaps_recap/)
+[Notebook](./ex005_selection_gaps_recap/notebooks/student.ipynb)
+
+- Focus: A ten-part gap-fill recap of every selection pattern taught so far: `if` / `else` from the first part; `if` / `elif` / `else` from part 3; `==`, `!=`, `<`, `>` and `<=` / `>=`; constants; `and`, `or` and `not`; a bracketed `and` / `or` group; and multi-branch chains with f-strings and arithmetic. WJEC command words are used where the gap naturally implements the pattern.
+- Type: Gap-fill exercises (10 parts). Every decision finishes with an `else` branch. Exercises 1–2 are `if` / `else`; 3–5 introduce and extend `if` / `elif` / `else`; 6–10 bring in `or`, `not`, bracketed `and` / `or`, and larger multi-branch chains.
+- Purpose: Consolidate the selection strand before moving on to iteration. Students compose complete decision constructs rather than only editing existing ones, and the early introduction of `else` avoids leaving a branch unhandled.
+- Prerequisite reading: [Selection cheat sheet](./additional-resources/selection-cheat-sheet.md), [Constants introduction](./additional-resources/constants-intro.md), [Logical operators cheat sheet](./additional-resources/logical-operators-cheat-sheet.md)

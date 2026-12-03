@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "exercise_key": "ex005_selection_gaps_recap",
+  "exercise_id": 5,
+  "slug": "ex005_selection_gaps_recap",
+  "title": "Selection - Fill the Gaps (Recap)",
+  "construct": "selection",
+  "exercise_type": "gaps",
+  "parts": 10
+}
