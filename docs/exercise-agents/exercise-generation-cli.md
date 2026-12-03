@@ -158,7 +158,7 @@ After running `new_exercise.py`, follow these two phases. **Phase 2 must not sta
 ### Phase 1 — Notebook Authoring
 
 | Step | Action | Go/no-go |
-|---|---|---|
+| --- | --- | --- |
 | 1 | **Author the notebook**: edit `exercises/<construct>/<exercise_key>/notebooks/student.ipynb`. Add context (goal + 1–2 examples). Keep cells tagged correctly (`exercise1`, `exercise2`, etc.). Replace placeholder `print(...)` with starter code or buggy snippet. Each cell must target one learning objective. | — |
 | 2 | **Verify notebook structure** matches the required layout below. | Must match exactly |
 | 3 | **Run quality gate**: invoke the **Exercise Reviewer** (`.opencode/agents/exercise-reviewer.md`) to check Gates A (type compliance), B (sequencing), C (tags/metadata). | PASS or PASS WITH NITS |
@@ -181,7 +181,7 @@ After running `new_exercise.py`, follow these two phases. **Phase 2 must not sta
 ### Phase 2 — Test Authoring (after teacher approval)
 
 | Step | Action | Go/no-go |
-|---|---|---|
+| --- | --- | --- |
 | 5 | **Write tests** in `exercises/<construct>/<exercise_key>/tests/test_<exercise_key>.py`. Replace placeholder assertions with real tests (see pattern below). | All tests pass on solution variant |
 | 6 | **Fill in solution notebook** at `notebooks/solution.ipynb`. Keep same tags. Use stepwise, per-line transformations (avoid compact one-liners). | — |
 | 7 | **Verify**: run commands below and confirm green. | All pass |
@@ -238,8 +238,10 @@ pytest suite passes. Review the labelled findings rather than treating a
 non-zero exit as a failure of the sweep itself.
 
 ## Files
+
 - Notebook: `exercises/<construct>/<exercise_key>/notebooks/student.ipynb`
 - Tests: `exercises/<construct>/<exercise_key>/tests/test_<exercise_key>.py`
+
 ```
 
 **`OVERVIEW.md`** (create new):

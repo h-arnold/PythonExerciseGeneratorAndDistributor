@@ -1,0 +1,84 @@
+# WJEC GCSE Computer Science Algorithm Command Words
+
+### 1. User Interaction (Prompting & Outputting Text)
+
+Exam papers distinguish between asking for user input and displaying descriptive strings to the screen.
+
+* **Question Command Phrases:**
+  * *"prompt the user to input..."*
+  * *"output the [total/mean/largest/smallest]..."*
+  * *"warn the user if..."*
+* **Pseudocode Standards:**
+  * **Prompts:** Expressed using string literals inside `output` statements (e.g., `output "Enter reading:"` or `output "Input number of miles:"`).
+  * **Outputs:** Combining string literals with variable outputs using concatenation (`+` or `&`) or comma separation (e.g., `output "Total: ", total` or `output "The total distance is: " & total`).
+
+### 2. Inputting Data & Variable Assignment
+
+Questions consistently specify how data enters the algorithm and gets stored.
+
+* **Question Command Phrases:**
+  * *"accept the input of..."* / *"accept the four readings"*
+  * *"inputs [value]"*
+  * *"decided by the user at run time"*
+* **Pseudocode Standards:**
+  * Storing user input directly into an explicit variable name: `input currentNumber` or `input loops`.
+  * Explicit variable declarations at the start of subroutines (e.g., `currentNumber is integer` or `Declare currentNo = 0`).
+
+### 3. Looping & Iteration Structures
+
+Two distinct types of loop patterns appear in the exam papers:
+
+#### A. Fixed-Count Loops (Definite Iteration)
+
+Used when the number of repetitions is fixed (e.g., 4 readings, 24 hours) or specified beforehand by the user.
+
+* **Question Command Phrases:**
+  * *"take [X] readings..."* / *"over a period of [X] hours..."*
+  * *"accepts a number of integer inputs, decided by the user at run time..."*
+* **Pseudocode Standards:**
+  * **Known fixed count:** `for i = 1 to 4` ... `next i` (or `next for`).
+  * **User-specified count:** `input loops` followed by `For i = 1 to loops` ... `Next i`.
+
+#### B. Conditional / Rogue-Value Loops (Indefinite Iteration)
+
+Used when the loop runs until a specific trigger or "rogue value" (sentinel value) is entered.
+
+* **Question Command Phrases:**
+  * *"stop counting when a rogue value (-1) is entered"*
+  * *"inputs current water temperature... over a period of 12 hours"*
+* **Pseudocode Standards:**
+  * `do` ... `input current` ... `if current < 0 then exit do` ... `loop`.
+  * Alternatively formatted using `do ... while counter < X` or `repeat ... loop until` constructs.
+
+### 4. Selection Statements & Decision Making
+
+Selection tasks require comparing input or calculated values against fixed thresholds or comparing multiple inputs.
+
+* **Question Command Phrases:**
+  * *"output a warning if the water temperature is below 26... or above 29..."*
+  * *"warn the user if the time calculated is over 60 minutes"*
+  * *"if a discount has been earned..."*
+  * *"output the largest... / output the smallest..."*
+* **Pseudocode Standards:**
+  * **Threshold Checks:** `if minutes > 60 then output "Warning..." endif`.
+  * **Compound Conditions:** `if totalPrice > 50 OR meanPrice > 10 then`.
+  * **Min/Max Comparison Logic:**
+
+    ```text
+    if currentNumber > maxNo then
+        maxNo = currentNumber
+    endif
+    if currentNumber < minNo then
+        minNo = currentNumber
+    endif
+    ```
+
+### 5. Common Algorithm Patterns (Cheat Sheet)
+
+| Task Required | Question Trigger Words | Core Pseudocode Pattern | Source Reference |
+| :--- | :--- | :--- | :--- |
+| **Running Total / Accumulator** | *"output the total of all numbers entered"* | `total = total + currentNumber` | |
+| **Calculating Mean** | *"output the mean..."* | `mean = total / count` | |
+| **Finding Maximum** | *"output the largest..."* | `set maxNo = 0`<br>`if input > maxNo then maxNo = input` | |
+| **Finding Minimum** | *"output the smallest..."* | `set minNo = 999`<br>`if input < minNo then minNo = input` | |
+| **Rogue Value Exit** | *"stop counting when a rogue value (-1) is entered"* | `if input < 0 then exit do` | |

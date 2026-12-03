@@ -9,7 +9,7 @@ This document is the canonical reference for testing student notebook exercises.
 ## Quick Navigation
 
 | If you are… | Start here… |
-|---|---|
+| --- | --- |
 | Creating new tests | [Scoring & Test Structure](#scoring--test-structure), [Patterns & Anti-Patterns](#patterns--anti-patterns), [Self-Check Cells](#self-check-cells), [Technical Reference](#technical-reference-exercise-framework) |
 | Reviewing existing tests | [Core Testing Rules](#core-testing-rules), [Scoring & Test Structure](#scoring--test-structure), [Patterns & Anti-Patterns](#patterns--anti-patterns) |
 | Adding a self-check cell | [Self-Check Cells](#self-check-cells) entirely |
@@ -203,7 +203,7 @@ Each exercise should have tests for its **distinct success criteria**. Every tes
 **Test count by exercise type:**
 
 | Exercise Type | Typical Tests | Criteria |
-|--------------|---------------|----------|
+| -------------- | --------------- | ---------- |
 | Static output change | 2 | Logic + Construct |
 | Input/output with construct | 3 | Logic + Formatting + Construct |
 | Debug with explanation | 4+ | Logic + Formatting + Construct + Explanation |
@@ -649,7 +649,7 @@ The `run_exercise_checks` context manager already sets the active variant. Let i
 The self-check cell selects which notebook surface the checker reads through `PYTUTOR_ACTIVE_VARIANT`:
 
 | Notebook | Cell content | Verifier (Gate H) |
-|---|---|---|
+| --- | --- | --- |
 | `notebooks/student.ipynb` | `run_notebook_checks('<exercise_key>')` with **no** assignment | no finding |
 | `notebooks/student.ipynb` | assigns `'student'` | no finding |
 | `notebooks/student.ipynb` | assigns anything else | `WARN` |
@@ -823,7 +823,7 @@ exercise may split its expectations across several shape-specific dicts as long 
 parts `1..parts` are covered.
 
 | Family | Recognised suffixes |
-|---|---|
+| --- | --- |
 | Static — what a part prints without reading input | `EXPECTED_OUTPUTS`, `EXPECTED_STATIC_OUTPUT`, `EXPECTED_STATIC_OUTPUTS`, `EXPECTED_SINGLE_LINE`, `EXPECTED_MULTI_LINE`, `EXPECTED_NUMERIC`, `EXPECTED_PRINT_CALLS` |
 | Interactive — a runnable input case, or the prompts/inputs/post-input message it is driven with, for a part whose code calls `input()` | `INPUT_CASES`, `INPUT_EXPECTATIONS`, `INTERACTIVE_CASES`, `EXPECTED_PROMPTS`, `PROMPT_STRINGS`, `INPUT_PROMPTS`, `EXERCISE_INPUTS`, `FORMAT_VALIDATION` |
 
