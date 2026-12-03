@@ -124,6 +124,12 @@
         ],
 
         // Workbench configuration - keep environment simple
+        // Documentation is read-only guidance for students, so render it by
+        // default instead of showing the raw Markdown source. Students can
+        // still reach the source via View: Reopen Editor With... > Text Editor.
+        "workbench.editorAssociations": {
+          "*.md": "vscode.markdown.preview.editor"
+        },
         "workbench.startupEditor": "none",
         "workbench.tips.enabled": false,
         "workbench.welcomePage.walkthroughs.openOnInstall": false,
