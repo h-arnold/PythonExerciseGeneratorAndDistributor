@@ -155,7 +155,7 @@ Do not use an Iteration command word in a Sequence exercise. Do not use a larges
 
 The command word is the task specification.
 
-- Add a `**Command word:**` line immediately above the task or expected output.
+- Use the command-word phrase naturally in the task statement. A separate labelled line is optional.
 - Phrase the task using the command word, then add any precise values, labels, or examples the student needs.
 - The solution notebook must implement the canonical Python pattern, including the separate prompt and input lines.
 - If no command word fits the task naturally, omit it.
@@ -180,7 +180,7 @@ Total: 7.0
 
 The command word describes the **behavioural change**, not the code change.
 
-- Add a `**Command word:**` line above the task.
+- Use the command-word phrase naturally in the task statement. A separate labelled line is optional.
 - Keep early parts to one behavioural change. Add a warning branch or a second output only in later parts.
 - Do not name the operator, the variable, or the line to edit.
 - The test must assert the new prompt text or threshold is present **and** the old one is absent.
@@ -213,7 +213,7 @@ Temperature in Celsius: 20.0
 
 The command word is the **specification**; the buggy code deviates from it.
 
-- Add a `**Command word:**` line above the expected output.
+- Use the command-word phrase naturally in the task statement. A separate labelled line is optional.
 - Put the command word in the task statement, never in the exercise title.
 - Do not use the command word to name the bug or the error category.
 - Do not add a command word to a syntax-only debug part.
@@ -237,7 +237,7 @@ Total: 15
 
 The command word is the goal of the missing line or block.
 
-- Add a `**Command word:**` line above the expected output.
+- Use the command-word phrase naturally in the task statement. A separate labelled line is optional.
 - Keep the `# YOUR CODE HERE` comment focused on the result. Do not name the operator or construct.
 - Put any exact prompt string in the surrounding code, and show the prompt in the expected output.
 - Make the gap the line implied by the command word: the accumulator update, the `input()` assignment, the loop header, the warning condition, or the sentinel comparison.
@@ -284,13 +284,14 @@ Track new command-word exercises here as they are added. Do not add existing exe
 
 | Exercise key | Construct | Type | Command word |
 | --- | --- | --- | --- |
-| _(none yet)_ | | | |
+| ex002_iteration_gaps_patterns_consolidation | Iteration | gaps | *"output the total…"*, *"output the mean…"*, *"output the largest…"*, *"warn the user if…"*, *"stop when a rogue value…"* |
+| ex005_selection_gaps_recap | Selection | gaps | *"warn the user if the temperature is above 30"*, *"if free entry has been earned, output the free-entry message"*, *"warn the user if the homework has not been handed in"*, *"if a discount has been earned, output the discounted message"* |
 
 ## Checklist for new exercises
 
 - [ ] The command word describes the task naturally; it is not contrived.
 - [ ] The command word belongs to the exercise's construct or an earlier one.
-- [ ] The notebook includes a `**Command word:**` line where one is used.
+- [ ] The command-word phrase appears naturally in the task statement (a separate labelled line is optional).
 - [ ] The prompt is written as `print("…")` followed by `input()` on separate lines.
 - [ ] The expected output uses `[Input: value]`.
 - [ ] A rogue-value task uses `while <condition>:` with no `while True` and no `break`.
