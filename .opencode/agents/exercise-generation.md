@@ -93,6 +93,20 @@ A standard notebook will usually only contain one type of activity (debug, modif
 - **Make**: 3–5 parts.
 - **Gap-fill**: follows the same convention as the nearest analogous type; keep the count realistic for the construct.
 
+### 2.4 WJEC Command Words
+
+New exercises should expose students to WJEC GCSE algorithm command words where the task genuinely implements the matching pattern. The canonical contract is [docs/exercise-agents/wjec-command-words.md](../../docs/exercise-agents/wjec-command-words.md); read it before authoring any new exercise.
+
+Rules:
+
+- Use a command word only when it describes the task naturally. Do not bolt one onto a syntax-only part.
+- Choose a command word that belongs to the exercise's construct or an earlier one.
+- Add a `**Command word:** *"…"*` line above the task, next to the task statement or expected output.
+- Write prompts as `print("…")` followed by `input()` on separate lines. Do not use `input("…")` or `int(input(…))` in new exercises.
+- Show user entries in expected output as `[Input: value]`.
+- For rogue values, use a condition-controlled `while` loop. Do not use `while True` or `break`.
+- Apply this to **new exercises only**. Do not retrofit existing notebooks solely to add command words or change prompt style.
+
 ## 3. General Notebook and Cell Rules (Reference)
 
 Consult this section for all cross-cutting rules that apply regardless of exercise type.
@@ -210,6 +224,7 @@ Apply the graded cell rules from [Section 3 (General Notebook and Cell Rules)](#
 - Tags must exactly match `exercise1`, `exercise2`, etc. in `metadata.tags`.
 - Keep each graded cell small (10–20 lines) and focused on a single learning objective.
 - Use meaningful variable names.
+- Apply the WJEC command-word rules from §2.4 where the task naturally implements a WJEC pattern.
 - Apply the docstrings policy from §3.6.
 - Follow construct isolation from §2.2.
 - Adhere to the exercise-type-specific number of parts: **10 for Debug/Modify, 3–5 for Make** (see §2.3).
@@ -297,32 +312,33 @@ Expected output should be shown in a fenced code block within the markdown promp
 
 ### Notating interactive user input in Expected Output
 
-When a notebook prompt requires the user to type input, use the following standard notation: place the user's entry in square brackets immediately after the prompt using the labelled prefix `⌨️: `. Place all interactive lines inside the same expected-output block as the program output.
+When a notebook prompt requires the user to type input, use the following standard notation: place the user's entry in square brackets immediately after the prompt using the labelled prefix `Input: `. Place all interactive lines inside the same expected-output block as the program output.
 
 Examples:
 
 ```
-How many apples? [⌨️: 5]
+How many apples? [Input: 5]
 You have 10 apples in total
 ```
 
 ```
-Enter your name: [⌨️: Alice]
+Enter your name: [Input: Alice]
 Hello Alice
 ```
 
 ```
-Enter first number: [⌨️: 2]
-Enter second number: [⌨️: 3]
+Enter first number: [Input: 2]
+Enter second number: [Input: 3]
 The sum is 5
 ```
 
 Rules:
 
-- Use `Prompt? [⌨️: value]` when the prompt and input appear on the same line.
+- Use `Prompt? [Input: value]` when the prompt and input appear on the same line.
 - For multiple prompts, list each prompt and its input on a separate line.
-- If the program echoes the input, still show the prompt line with `[⌨️: ...]`, then the program's printed output below.
+- If the program echoes the input, still show the prompt line with `[Input: ...]`, then the program's printed output below.
 - Keep examples concise and inside the same code block as other expected output.
+- Write the prompt as `print("…")` followed by `input()` on separate lines. Do not use the inline form `input("…")` in new exercises.
 
 ## 7. Style and Scope
 
@@ -337,6 +353,7 @@ Rules:
 - **Pedagogy**: Use only previously taught constructs. Follow the progression: Sequence → Selection → Iteration → Data Types → Lists → Dictionaries → Functions → File Handling → Exception Handling → Libraries → OOP.
 - **Format**: 10 parts for Debug/Modify; 3–5 for Make. Use `exerciseN` tags.
 - **Convention**: Standardise on tagged cells plus output-oriented tests for non-debug exercises; only introduce named functions when the lesson actually teaches them. No docstrings until the Functions construct is reached.
+- **Command words**: New exercises only; use WJEC command words only where the task naturally implements the pattern; write prompts as `print("…")` then `input()`; show entries as `[Input: value]`; use a condition-controlled `while` for rogue values with no `while True` and no `break`.
 - **Workflow Phase 1**: Scaffold with `scripts/new_exercise.py` → author notebooks → run `exercise-reviewer` → teacher approves → generate supporting docs → run `exercise-reviewer` again.
 - **Workflow Phase 2**: Delegate to `exercise-test-creator` → `exercise-test-reviewer` loop.
 - **Language**: Use British English (e.g. *initialise*, *colour*, *behaviour*).

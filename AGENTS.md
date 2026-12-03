@@ -30,6 +30,7 @@ This repository provides notebook-based Python exercises with automated grading 
 - `docs/developers/exercise-quality-verifier.md` — gate contract for `scripts/verify_exercise_quality.py` (progression scanning, expectations conventions, variant overrides)
 - `docs/developers/classroom50-autograder.md` — generic Classroom 50 grader/builder contract, CLI interfaces, and scoring
 - `docs/exercise-agents/exercise-generation-cli.md` — CLI for scaffolding new exercises
+- `docs/exercise-agents/wjec-command-words.md` — canonical WJEC command-word wording for new exercises, prompt/input convention, rogue-value pattern, per-type rules
 - `docs/developers/setup.md` — installation and environment setup
 - `docs/developers/development.md` — contributor and development guidelines
 - `docs/developers/jupyter-watchdog.md` — Jupyter kernel watchdog for devcontainers (heartbeat monitoring, kill-or-restart behaviour)

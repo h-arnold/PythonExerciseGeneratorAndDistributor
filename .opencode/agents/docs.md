@@ -80,11 +80,13 @@ Match the tone, depth, and scope to the target audience when writing or updating
 ### 3.1 Teacher-facing docs (`docs/teachers/`)
 
 **Assume the reader:**
+
 - Knows basic Python up to GCSE level (calling functions, passing parameters, writing `.py` files, `try`/`except` blocks).
 - Has **no** prior experience with: Jupyter notebooks, VS Code (beyond opening files), DevContainers, GitHub Codespaces, virtual environments, `uv`, pytest, Markdown (beyond basic formatting), or the command line (beyond running a single file).
 - Is busy, time-pressed, and may be teaching outside their specialist subject.
 
 **Writing rules:**
+
 - **Minimum viable instructions**: Include only what is needed to achieve the stated goal. If a concept can be deferred, push it to an "Expansion" or "Glossary" section at the bottom of the doc.
 - **One concept at a time**: Introduce tools one at a time with brief, plain-English explanations. Avoid referencing three unfamiliar tools in one sentence.
 - **Avoid assumed knowledge**: Spell out UI steps ("open the Terminal by pressing Ctrl+`" or "click the Chat icon in the left sidebar — a speech bubble").
@@ -95,10 +97,12 @@ Match the tone, depth, and scope to the target audience when writing or updating
 ### 3.2 Exercise-agent docs (`docs/exercise-agents/`)
 
 **Assume the reader:**
+
 - Is an AI agent (Exercise Generation, Exercise Test Creator, etc.) that reads the full file programmatically.
 - Has working knowledge of the repository's grading model, tagged cells, and `exercise_key` identity.
 
 **Writing rules:**
+
 - **Be precise and literal**: Agents follow instructions exactly. Use "must", "must not", "do this" — avoid "may", "should perhaps", "consider".
 - **Explicit file paths**: Use repo-root-relative paths (e.g., `docs/exercise-agents/exercise-types/debug.md`). Do not rely on relative path inference.
 - **Checklist style**: Use numbered lists with clear go/no-go criteria for multi-step agent workflows.
@@ -108,9 +112,11 @@ Match the tone, depth, and scope to the target audience when writing or updating
 ### 3.3 Developer docs (`docs/developers/`)
 
 **Assume the reader:**
+
 - Is an experienced engineer comfortable with Python, pytest, git, CI/CD, virtual environments, and CLI tools.
 
 **Writing rules:**
+
 - **Be precise, not pedagogical**: State contracts, constraints, and conventions directly. Do not explain what a decorator is or how `import` works.
 - **Source-of-truth emphasis**: Clearly flag which documents or sections are canonical contracts. Use explicit "Contract:" callouts for non-negotiable rules.
 - **Concrete over abstract**: Include real file paths, function signatures, and code examples from the codebase. Avoid generic pseudo-code.
@@ -120,9 +126,11 @@ Match the tone, depth, and scope to the target audience when writing or updating
 ### 3.4 Agent pipeline docs (`docs/agents/`)
 
 **Assume the reader:**
+
 - Is an AI agent (Planner, Tidy Code Reviewer, etc.) executing a specific step in the development workflow.
 
 **Writing rules:**
+
 - Same as §3.2, with the addition of explicit handoff criteria — state clearly when the agent should pass control to another agent or report back to the orchestrator.
 - Include concrete review checklists with pass/fail thresholds.
 
@@ -141,7 +149,7 @@ Place the emoji immediately after the opening `**`, before the label text, keepi
 **Standard callout types:**
 
 | Emoji | Label | When to use |
-|---|---|---|
+| --- | --- | --- |
 | ℹ️ | Note | General informational aside (including compound labels like "Note on naming", "Note on IP addresses", "Phase 2 note") |
 | 💡 | Tip | Helpful advice or best-practice recommendation |
 | ⚠️ | Important | Important caveat, gotcha, or non-obvious constraint |

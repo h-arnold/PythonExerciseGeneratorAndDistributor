@@ -145,6 +145,18 @@ A shortened JSON excerpt from a finished two-part debug notebook is shown below.
 - Students must rewrite the code so it behaves correctly **and** complete the explanation cell with a meaningful summary of the bug. Fresh scaffolds can start with local placeholder explanation-validation constants in the generated test module, but once the exercise contract stabilises, move those values into an exercise-local support module rather than inlining them in individual tests. Ex004 shows the target pattern: the live minimum is `EX004_MIN_EXPLANATION_LENGTH = 50` in [exercises/sequence/ex004_sequence_debug_syntax/tests/expectations.py](../../exercises/sequence/ex004_sequence_debug_syntax/tests/expectations.py), and [exercises/sequence/ex004_sequence_debug_syntax/tests/test_ex004_sequence_debug_syntax.py](../../exercises/sequence/ex004_sequence_debug_syntax/tests/test_ex004_sequence_debug_syntax.py) loads that value from the same canonical exercise-local `tests/` directory.
 - The student-facing explanation prompt stays neutral. Teacher-facing clarifications belong in the exercise-local solution notebook, which keeps the same tags but may include fuller commentary.
 
+#### WJEC command words
+
+A debug part can carry a WJEC command word as the **specification**: the command word states what the program should do, and the buggy code deviates from it.
+
+- Add a `**Command word:**` line above the expected output when the part implements a WJEC pattern.
+- Put the command word in the task statement, never in the exercise title.
+- Do not use the command word to name the bug or the error category. *"Output the total of all numbers entered"* is a specification; *"the total is not cast to a string"* is a spoiler.
+- Do not add a command word to a syntax-only part (a missing bracket, an unclosed string, a misspelled variable).
+- Keep the `explanationN` prompt neutral. Do not ask "which command word did the program fail?" in the student notebook.
+- See [WJEC Algorithm Command Words](../wjec-command-words.md) for the register, construct fit, and prompt/input convention.
+- The test checks the corrected behaviour and, where the fix depends on input, that the input variable is used rather than a hard-coded value.
+
 ## Critical Principles for Student-Facing Debugging Exercises
 
 ### 1. **Never reveal the bug in the exercise title**
@@ -246,4 +258,5 @@ def test_explanations_have_content(tag: str) -> None:
 - [ ] Each part has a `### 🐞 Debug this code` markdown header between the explanation and the editable cell.
 - [ ] Reflection markdown cells are tagged `explanation1` … `explanationN` and the default text encourages students to describe what went wrong.
 - [ ] Solution notebooks mirror the structure and tags while demonstrating the corrected code.
+- [ ] Any WJEC command word is used only where the part implements that pattern, is not in the title, and does not name the bug.
 - [ ] Tests verify the corrected behaviour *and* enforce explanation content using the helpers in `exercise_runtime_support.exercise_framework`.

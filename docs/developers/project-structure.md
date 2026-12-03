@@ -45,7 +45,7 @@ PythonExerciseGeneratorAndDistributor/
 Documentation is organised by audience:
 
 - `docs/teachers/` — Teacher-facing guides (pedagogy, exercise generation with Copilot, template CLI, Classroom integration)
-- `docs/exercise-agents/` — Agent-facing references for exercise generation and testing (CLI scaffold tool, testing conventions, exercise-type formats)
+- `docs/exercise-agents/` — Agent-facing references for exercise generation and testing (CLI scaffold tool, testing conventions, exercise-type formats, WJEC command-word wording)
 - `docs/developers/` — Developer and contributor documentation (setup, architecture, testing framework, execution model)
 - `docs/agents/` — Agent pipeline specifications (plan templates, tidy code review processes)
 - `docs/images/` — Images used across documentation

@@ -127,6 +127,40 @@ A shortened JSON excerpt from a two-part gap-fill notebook is shown below. Exerc
 2. **Gap comments describe what to compute, not how**. State the required result or variable name ("store the result in a variable called `total`") but do not name the operator, method, or construct the student should use.
 3. **Each gap cell must error or produce wrong output when unmodified** so the student-variant tests fail until the student acts.
 
+#### WJEC command words
+
+Gap-fill is a strong fit for command words because the gap comment already has to describe *what* to produce, not *how* to produce it.
+
+- Add a `**Command word:**` line above the expected output when the gap implements a WJEC pattern.
+- Keep the `# YOUR CODE HERE` comment focused on the result. Do not name the operator or construct.
+- Put any exact prompt string in the surrounding code, and show the prompt in the expected output using `[Input: value]`.
+- Make the gap the line implied by the command word: the accumulator update, the `input()` assignment, the loop header, the warning condition, or the sentinel comparison.
+- Do not ask the student to write `break`. For a rogue-value gap, the gap is the `while` condition or the sentinel comparison.
+- See [WJEC Algorithm Command Words](../wjec-command-words.md) for the register, construct fit, and rogue-value pattern.
+
+````markdown
+## Exercise 4 — Running total
+
+**Command word:** *"output the total of all numbers entered"*
+
+**Expected output:**
+```text
+Enter number: [Input: 3]
+Enter number: [Input: 4]
+Total: 7
+```
+````
+
+```python
+total = 0
+for i in range(2):
+    print("Enter number:")
+    number_input = input()
+    number = int(number_input)
+    # YOUR CODE HERE — add number to the total
+print(f"Total: {total}")
+```
+
 ## Critical Principles for Student-Facing Gap-Fill Exercises
 
 ### 1. **Target the gap, not the surrounding code**
@@ -237,5 +271,6 @@ def test_explanations_have_content(tag: str) -> None:
 - [ ] Exercise titles are neutral (e.g., "Exercise 1 — Total cost"), not solution-revealing ("Exercise 1 — Use multiplication").
 - [ ] Gap size escalates deliberately: one line early, multi-line constructs and revisited concepts late.
 - [ ] Student notebook (`notebooks/student.ipynb`) contains the placeholder code; solution notebook (`notebooks/solution.ipynb`) mirrors the tag structure with all gaps resolved.
+- [ ] Any WJEC command word is used only where the gap implements that pattern, and the gap comment still describes what, not how.
 - [ ] Tests verify the corrected behaviour per tagged cell; AST checks are included where the gap requires a specific construct.
 - [ ] The unmodified student scaffold fails its own tests.

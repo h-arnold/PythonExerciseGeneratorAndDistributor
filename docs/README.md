@@ -34,6 +34,7 @@ If you are new to this project, start with one of these two guides:
 | Document | What it covers |
 | --- | --- |
 | [Exercise Generation CLI](exercise-agents/exercise-generation-cli.md) | CLI scaffold tool (`new_exercise.py`) — syntax, flags, post-creation workflow. |
+| [WJEC Command Words](exercise-agents/wjec-command-words.md) | Canonical command-word wording — when to use it, prompt/input and rogue-value conventions, per-type rules. |
 | [Exercise Testing](exercise-agents/exercise-testing.md) | Testing conventions — philosophy, scoring, patterns, anti-patterns, API reference. |
 | [Debug Exercise Format](exercise-agents/exercise-types/debug.md) | Debug exercise format — cell structure, error progression, tagging. |
 | [Modify Exercise Format](exercise-agents/exercise-types/modify.md) | Modify exercise format — cell structure, scaffolding, progression. |

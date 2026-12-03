@@ -13,6 +13,24 @@ We normally include three to five make exercises per notebook. Each graded part 
 - keep the student work inside a tagged code cell (`exercise1`, `exercise2`, ...);
 - stay within constructs the students have already been taught.
 
+#### WJEC command words
+
+When a make task naturally implements a WJEC algorithm pattern, phrase the task with the matching command word and add a `**Command word:**` line above the task.
+
+- Use only command words that belong to the exercise's construct or an earlier one. See [WJEC Algorithm Command Words](../wjec-command-words.md) for the register and construct fit.
+- Do not invent a command word for a task that is not that pattern.
+- Write prompts as `print("…")` then `input()` on separate lines; do not use `input("…")` in new exercises.
+- Show user entries in expected output as `[Input: value]`.
+- For rogue values, use `while <condition>:` with no `while True` and no `break`.
+
+```markdown
+## Exercise 3 — Total cost
+
+**Command word:** *"output the total of all numbers entered"*
+
+**Task:** Ask for three prices, add them together, and output the total.
+```
+
 #### From scaffold to final notebook
 
 `scripts/new_exercise.py --type make` now uses the same non-debug scaffold pattern as `--type modify`. Each tagged code cell starts with the generic output-oriented placeholder `print('TODO: Write your solution here')`, and the generated exercise-local test file uses `run_cell_and_capture_output(...)` placeholder checks. The current CLI requires `--type`; do not rely on construct-specific defaults when scaffolding.

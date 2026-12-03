@@ -428,5 +428,6 @@ Documentation structure:
 - `docs/developers/project-structure.md`: Repository organisation
 - `docs/developers/testing-framework.md`: How grading works
 - `docs/exercise-agents/exercise-generation-cli.md`: Instructions for using the exercise generation CLI tool to scaffold new Python exercises
+- `docs/exercise-agents/wjec-command-words.md`: Command-word wording, prompt/input convention, and per-type application rules for new exercises
 - `docs/developers/setup.md`: Installation and configuration
 - `docs/developers/development.md`: This file - contributor guide

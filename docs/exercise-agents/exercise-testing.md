@@ -351,6 +351,31 @@ def test_exercise1_construct():
     assert check_has_int_constant(code, 25)                    # ✅ New threshold value present
 ```
 
+### WJEC Command-Word Tasks
+
+Some exercises use WJEC command words such as *"prompt the user to input…"*, *"output the total…"*, *"warn the user if…"*, or *"stop when a rogue value is entered"*. The phrase is prose; grade the behaviour it implies, not the phrase itself. The canonical wording contract is [WJEC Command Words](wjec-command-words.md).
+
+- Do **not** assert that the command-word phrase appears in the notebook.
+- When the command word implies a prompt, assert the prompt text shown in the expected output appears in the captured output **and** that the input value is used. A hard-coded result must fail.
+- When a modify task changes prompt wording, assert the new string constant is present and the old one is absent.
+- When the command word implies a warning, test at least two inputs: one that triggers the warning and one that does not.
+- When the command word implies a total, mean, largest, or smallest, test at least two input cases, including one that would fail if the accumulator, count, or seed were wrong.
+- When the command word implies a rogue value, include the sentinel in the input list and assert it is excluded from the result.
+
+```python
+@pytest.mark.task(taskno=3)
+def test_exercise3_prompts_and_uses_input() -> None:
+    details = ex001.EX001_INPUT_CASES[3]
+    output = run_cell_with_input(
+        _NOTEBOOK_PATH,
+        tag="exercise3",
+        inputs=list(details["inputs"]),
+        cache=_CACHE,
+    )
+    assert details["prompt_contains"] in output
+    assert details["output_contains"] in output
+```
+
 ### Real Repository Examples
 
 Apply the decision framework above to determine test count. These examples from the codebase show how different exercise types require different numbers of tests.

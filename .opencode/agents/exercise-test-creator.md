@@ -48,6 +48,7 @@ Your job is to write tests that accurately assess whether a student has achieved
    - Modify: `docs/exercise-agents/exercise-types/modify.md`
    - Make: `docs/exercise-agents/exercise-types/make.md`
    - Gap-fill: `docs/exercise-agents/exercise-types/gaps.md`
+
 4. Read the student notebook and solution notebook to understand the expected behaviour.
 5. Read the supporting docs (README.md, OVERVIEW.md) for teacher context on common misconceptions.
 
@@ -100,6 +101,17 @@ When modifying existing code, verify the original value is gone. Examples:
 - Changing `"pasta"` to `"sushi"` → Assert `"pasta"` not in output
 - Updating a prompt → Assert old prompt text not in code constants
 - Fixing a calculation → Assert the wrong answer doesn't appear
+
+**Rule 3: Grade command-word behaviour, not the phrase**
+
+When an exercise uses a WJEC command word, test the behaviour the phrase implies. Never assert that the command-word phrase appears in the notebook.
+
+- **Prompt implies input** → assert the prompt text shown in the expected output appears in the captured output **and** that the input value is used. A hard-coded result must fail.
+- **Modify changes prompt wording** → assert the new string constant is present and the old one is absent.
+- **Warning** → test at least two inputs: one that triggers the warning and one that does not.
+- **Total / mean / largest / smallest** → test at least two input cases, including one that would fail if the accumulator, count, or seed were wrong.
+- **Rogue value** → include the sentinel in the input list and assert it is excluded from the result.
+- Keep prompt text and input cases in the exercise-local `expectations.py`; do not duplicate them in the test file.
 
 ### 5. Test Grouping & Granularity
 
