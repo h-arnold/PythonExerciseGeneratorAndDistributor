@@ -101,7 +101,7 @@ Rules:
 
 - Use a command word only when it describes the task naturally. Do not bolt one onto a syntax-only part.
 - Choose a command word that belongs to the exercise's construct or an earlier one.
-- Add a `**Command word:** *"…"*` line above the task, next to the task statement or expected output.
+- Weave the command word into the task statement. Do not add a separate `**Command word:**` line; the phrase should read as part of the requirement.
 - Write prompts as `print("…")` followed by `input()` on separate lines. Do not use `input("…")` or `int(input(…))` in new exercises.
 - Show user entries in expected output as `[Input: value]`.
 - For rogue values, use a condition-controlled `while` loop. Do not use `while True` or `break`.

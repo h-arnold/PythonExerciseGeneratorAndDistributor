@@ -15,7 +15,7 @@ We normally include three to five make exercises per notebook. Each graded part 
 
 #### WJEC command words
 
-When a make task naturally implements a WJEC algorithm pattern, phrase the task with the matching command word and add a `**Command word:**` line above the task.
+When a make task naturally implements a WJEC algorithm pattern, weave the command word into the task statement. Do not add a separate `**Command word:**` line; the phrase should read as part of the requirement.
 
 - Use only command words that belong to the exercise's construct or an earlier one. See [WJEC Algorithm Command Words](../wjec-command-words.md) for the register and construct fit.
 - Do not invent a command word for a task that is not that pattern.
@@ -26,9 +26,7 @@ When a make task naturally implements a WJEC algorithm pattern, phrase the task 
 ```markdown
 ## Exercise 3 — Total cost
 
-**Command word:** *"output the total of all numbers entered"*
-
-**Task:** Ask for three prices, add them together, and output the total.
+**Task:** Ask for three prices, add them together, and output the total of all numbers entered.
 ```
 
 #### From scaffold to final notebook

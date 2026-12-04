@@ -50,3 +50,13 @@ These exercises are intended to be taught in the following order:
 - Type: Gap-fill exercises (10 parts). Every decision finishes with an `else` branch. Exercises 1–2 are `if` / `else`; 3–5 introduce and extend `if` / `elif` / `else`; 6–10 bring in `or`, `not`, bracketed `and` / `or`, and larger multi-branch chains.
 - Purpose: Consolidate the selection strand before moving on to iteration. Students compose complete decision constructs rather than only editing existing ones, and the early introduction of `else` avoids leaving a branch unhandled.
 - Prerequisite reading: [Selection cheat sheet](./additional-resources/selection-cheat-sheet.md), [Constants introduction](./additional-resources/constants-intro.md), [Logical operators cheat sheet](./additional-resources/logical-operators-cheat-sheet.md)
+
+6. [**Selection Make: Consolidation**](./ex006_selection_make_consolidation/)
+
+[Supporting docs](./ex006_selection_make_consolidation/)
+[Notebook](./ex006_selection_make_consolidation/notebooks/student.ipynb)
+
+- Focus: Writing complete selection programs from scratch while reusing the sequence strand. Exercises move from a single `if` / `else` warning through constants, `if` / `elif` / `else` chains, `and`, `or`, `not`, `!=`, and bracketed `and` / `or`, and finish with multi-step programs that combine selection with arithmetic (`+`, `-`, `*`, `/`, `//`, `%`, `**`), `round()`, `int()` / `float()` casting, and f-strings.
+- Type: Make exercises (10 parts). Scaffolding decreases across the notebook: exercises 1–3 give step-by-step instructions, exercises 4–6 state the required constructs, exercises 7–9 give a scenario and output contract with a progressively less detailed construct checklist, and exercise 10 gives only the bare construct requirements needed to succeed.
+- Purpose: Complete the selection strand before iteration. Students build independence by composing decisions themselves, and the final parts deliberately require several patterns to be applied together rather than practised in isolation.
+- Prerequisite reading: [Selection cheat sheet](./additional-resources/selection-cheat-sheet.md), [Constants introduction](./additional-resources/constants-intro.md), [Logical operators cheat sheet](./additional-resources/logical-operators-cheat-sheet.md)

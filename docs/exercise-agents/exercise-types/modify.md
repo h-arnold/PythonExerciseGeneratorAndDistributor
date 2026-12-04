@@ -17,7 +17,7 @@ Modification exercises follow the debugging sets once pupils are confident with 
 
 A modify task already describes a behavioural change, which makes it a natural home for WJEC command words. Use the command word to describe the **change**, not the code edit.
 
-- Add a `**Command word:**` line above the task when the change matches a WJEC pattern. See [WJEC Algorithm Command Words](../wjec-command-words.md) for the register and construct fit.
+- Weave the command word into the task statement when the change matches a WJEC pattern. Do not add a separate `**Command word:**` line. See [WJEC Algorithm Command Words](../wjec-command-words.md) for the register and construct fit.
 - Do not name the operator, variable, or line to edit. Say *"prompt the user to input the temperature in Fahrenheit"*, not *"change the string in the first `print()`"*.
 - Keep early parts to one behavioural change. Add a warning branch or a second output only in later parts.
 - Write prompts as `print("…")` then `input()` on separate lines; show expected user entries as `[Input: value]`.
@@ -26,9 +26,7 @@ A modify task already describes a behavioural change, which makes it a natural h
 ```markdown
 ## Exercise 4 — Fahrenheit prompt
 
-**Command word:** *"prompt the user to input the temperature in Fahrenheit"*
-
-**Task:** Change the program so it prompts for Fahrenheit and converts to Celsius instead.
+**Task:** Change the program so it prompts the user to input the temperature in Fahrenheit and converts it to Celsius instead.
 The output label should be `Temperature in Celsius:`.
 ```
 

@@ -74,7 +74,7 @@ Check new exercises against [WJEC Algorithm Command Words](../../docs/exercise-a
 
 - A command word is present only where the part genuinely implements that pattern; reject contrived additions.
 - The command word belongs to the exercise's construct or an earlier one.
-- The notebook includes a `**Command word:**` line where one is used.
+- The command word is woven naturally into the task text, not listed on a separate `**Command word:**` line.
 - Prompts are written as `print("…")` then `input()` on separate lines; reject new `input("…")` usage.
 - Expected output uses `[Input: value]`.
 - A rogue-value part uses `while <condition>:` with no `while True` and no `break`.

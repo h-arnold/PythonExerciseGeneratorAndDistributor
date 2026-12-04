@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "exercise_key": "ex006_selection_make_consolidation",
+  "exercise_id": 6,
+  "slug": "ex006_selection_make_consolidation",
+  "title": "Selection Make Consolidation",
+  "construct": "selection",
+  "exercise_type": "make",
+  "parts": 10
+}

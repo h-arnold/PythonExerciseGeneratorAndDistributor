@@ -131,7 +131,7 @@ A shortened JSON excerpt from a two-part gap-fill notebook is shown below. Exerc
 
 Gap-fill is a strong fit for command words because the gap comment already has to describe *what* to produce, not *how* to produce it.
 
-- Add a `**Command word:**` line above the expected output when the gap implements a WJEC pattern.
+- Weave the command word into the task statement when the gap implements a WJEC pattern. Do not add a separate `**Command word:**` line.
 - Keep the `# YOUR CODE HERE` comment focused on the result. Do not name the operator or construct.
 - Put any exact prompt string in the surrounding code, and show the prompt in the expected output using `[Input: value]`.
 - Make the gap the line implied by the command word: the accumulator update, the `input()` assignment, the loop header, the warning condition, or the sentinel comparison.
@@ -141,7 +141,7 @@ Gap-fill is a strong fit for command words because the gap comment already has t
 ````markdown
 ## Exercise 4 — Running total
 
-**Command word:** *"output the total of all numbers entered"*
+**Task:** Complete the program so it outputs the total of all numbers entered.
 
 **Expected output:**
 ```text
