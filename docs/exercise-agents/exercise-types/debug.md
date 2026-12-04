@@ -149,7 +149,7 @@ A shortened JSON excerpt from a finished two-part debug notebook is shown below.
 
 A debug part can carry a WJEC command word as the **specification**: the command word states what the program should do, and the buggy code deviates from it.
 
-- Add a `**Command word:**` line above the expected output when the part implements a WJEC pattern.
+- Weave the command word into the task statement when the part implements a WJEC pattern. Do not add a separate `**Command word:**` line.
 - Put the command word in the task statement, never in the exercise title.
 - Do not use the command word to name the bug or the error category. *"Output the total of all numbers entered"* is a specification; *"the total is not cast to a string"* is a spoiler.
 - Do not add a command word to a syntax-only part (a missing bracket, an unclosed string, a misspelled variable).

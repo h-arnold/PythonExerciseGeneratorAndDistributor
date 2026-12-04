@@ -155,7 +155,7 @@ Do not use an Iteration command word in a Sequence exercise. Do not use a larges
 
 The command word is the task specification.
 
-- Use the command-word phrase naturally in the task statement. A separate labelled line is optional.
+- Write the command-word phrase as part of the task statement. Do not add a separate labelled line.
 - Phrase the task using the command word, then add any precise values, labels, or examples the student needs.
 - The solution notebook must implement the canonical Python pattern, including the separate prompt and input lines.
 - If no command word fits the task naturally, omit it.
@@ -163,9 +163,7 @@ The command word is the task specification.
 ````markdown
 ## Exercise 3 — Total cost
 
-**Command word:** *"output the total of all numbers entered"*
-
-**Task:** Ask for three prices, add them together, and output the total.
+**Task:** Ask for three prices, add them together, and output the total of all numbers entered.
 
 **Expected output:**
 ```text
@@ -180,15 +178,13 @@ Total: 7.0
 
 The command word describes the **behavioural change**, not the code change.
 
-- Use the command-word phrase naturally in the task statement. A separate labelled line is optional.
+- Write the command-word phrase as part of the task statement. Do not add a separate labelled line.
 - Keep early parts to one behavioural change. Add a warning branch or a second output only in later parts.
 - Do not name the operator, the variable, or the line to edit.
 - The test must assert the new prompt text or threshold is present **and** the old one is absent.
 
 ````markdown
 ## Exercise 4 — Fahrenheit prompt
-
-**Command word:** *"prompt the user to input the temperature in Fahrenheit"*
 
 **Working code:**
 ```python
@@ -199,7 +195,7 @@ fahrenheit = (celsius * 9 / 5) + 32
 print("Temperature in Fahrenheit:", fahrenheit)
 ```
 
-**Task:** Change the program so it prompts for Fahrenheit and converts to Celsius instead.
+**Task:** Change the program so it prompts the user to input the temperature in Fahrenheit and converts it to Celsius instead.
 The output label should be `Temperature in Celsius:`.
 
 **Expected output** (when the user types `68`):
@@ -213,7 +209,7 @@ Temperature in Celsius: 20.0
 
 The command word is the **specification**; the buggy code deviates from it.
 
-- Use the command-word phrase naturally in the task statement. A separate labelled line is optional.
+- Write the command-word phrase as part of the task statement. Do not add a separate labelled line.
 - Put the command word in the task statement, never in the exercise title.
 - Do not use the command word to name the bug or the error category.
 - Do not add a command word to a syntax-only debug part.
@@ -223,7 +219,7 @@ The command word is the **specification**; the buggy code deviates from it.
 ````markdown
 ## Exercise 3 — Output the total
 
-**Command word:** *"output the total of all numbers entered"*
+**Task:** The corrected program should output the total of all numbers entered.
 
 **Expected output:**
 ```text
@@ -237,7 +233,7 @@ Total: 15
 
 The command word is the goal of the missing line or block.
 
-- Use the command-word phrase naturally in the task statement. A separate labelled line is optional.
+- Write the command-word phrase as part of the task statement. Do not add a separate labelled line.
 - Keep the `# YOUR CODE HERE` comment focused on the result. Do not name the operator or construct.
 - Put any exact prompt string in the surrounding code, and show the prompt in the expected output.
 - Make the gap the line implied by the command word: the accumulator update, the `input()` assignment, the loop header, the warning condition, or the sentinel comparison.
@@ -246,7 +242,7 @@ The command word is the goal of the missing line or block.
 ````markdown
 ## Exercise 4 — Running total
 
-**Command word:** *"output the total of all numbers entered"*
+**Task:** Complete the program so it outputs the total of all numbers entered.
 
 **Expected output:**
 ```text
@@ -286,12 +282,13 @@ Track new command-word exercises here as they are added. Do not add existing exe
 | --- | --- | --- | --- |
 | ex002_iteration_gaps_patterns_consolidation | Iteration | gaps | *"output the total…"*, *"output the mean…"*, *"output the largest…"*, *"warn the user if…"*, *"stop when a rogue value…"* |
 | ex005_selection_gaps_recap | Selection | gaps | *"warn the user if the temperature is above 30"*, *"if free entry has been earned, output the free-entry message"*, *"warn the user if the homework has not been handed in"*, *"if a discount has been earned, output the discounted message"* |
+| ex006_selection_make_consolidation | Selection | make | *"warn the user if…"*, *"if a child discount has been earned…"*, *"output the grade…"*, *"if free entry has been earned…"*, *"if a discount has been earned, output the discounted total"*, *"output the total number of coaches needed"*, *"output the total cost of the turf"*, *"output the total cost and the pass type"* |
 
 ## Checklist for new exercises
 
 - [ ] The command word describes the task naturally; it is not contrived.
 - [ ] The command word belongs to the exercise's construct or an earlier one.
-- [ ] The command-word phrase appears naturally in the task statement (a separate labelled line is optional).
+- [ ] The command-word phrase appears naturally in the task statement; it is not a separate labelled line.
 - [ ] The prompt is written as `print("…")` followed by `input()` on separate lines.
 - [ ] The expected output uses `[Input: value]`.
 - [ ] A rogue-value task uses `while <condition>:` with no `while True` and no `break`.
