@@ -11,13 +11,22 @@ These exercises are intended to be taught in the following order:
 - Type: Modification exercises (10 parts) where students edit working programs to meet new requirements.
 - Purpose: Introduce iteration as a way to repeat code a fixed number of times. The set starts with a single changed number and gradually adds an accumulator, a second print statement, a conditional, a nested loop, and finally a combined loop-with-`if` total.
 
-2. [**Iteration Gaps Patterns Consolidation**](./ex002_iteration_gaps_patterns_consolidation/)
+2. [**Iteration Debug For Loops**](./ex002_iteration_debug_for_loops/)
+
+[Supporting docs](./ex002_iteration_debug_for_loops/)
+[Notebook](./ex002_iteration_debug_for_loops/notebooks/student.ipynb)
+
+- Focus: Debugging count-controlled `for` loops — missing colons and indentation, `range()` stop values and negative steps, modifying the loop variable, accumulator and print placement, uncast counts from `input()`, inverted conditions inside a loop, input blocks placed outside a loop, and nested loops.
+- Type: Debug exercises (10 parts) where students run buggy code, explain what happened, and fix it. Parts 1–5 contain a single fault each; parts 6–10 combine two or three coordinated faults.
+- Purpose: Consolidate correction of the `for` loop patterns introduced in ex001 before students compose those patterns from scratch. The set starts with errors Python reports immediately and ends with placement faults that only show up as wrong output.
+
+3. [**Iteration Modify While Loops**](./ex003_iteration_modify_while_loops/)
 
 > **Prerequisite:** the preceding iteration lessons cover `while` loops and the rogue-value sentinel pattern before this exercise.
 
-[Supporting docs](./ex002_iteration_gaps_patterns_consolidation/)
-[Notebook](./ex002_iteration_gaps_patterns_consolidation/notebooks/student.ipynb)
+[Supporting docs](./ex003_iteration_modify_while_loops/)
+[Notebook](./ex003_iteration_modify_while_loops/notebooks/student.ipynb)
 
-- Focus: Consolidating the iteration patterns from the preceding lessons — fixed-count `for` loops, user-controlled repeat counts, condition-controlled `while` loops, running totals, counters, means, largest values, warnings inside a loop, nested loops and rogue-value sentinel loops.
-- Type: Gap-fill exercises (10 parts) where students write the missing line or block in a partially written program.
-- Purpose: Move students from editing complete loops to composing the loop logic themselves. The set starts with single-line gaps (accumulator update, mean calculation, loop header), then asks for whole loops, an `if` update, and finally a rogue-value sentinel loop and a combined loop-with-`if` mean.
+- Focus: Condition-controlled `while` loops that build on sequence and selection patterns — changing a loop condition, updating a loop variable, running totals, `if` statements inside a loop, logical operators in a loop condition, and rogue-value sentinel loops that accumulate a total, count values, compute a mean, or track a largest value.
+- Type: Modification exercises (10 parts) where students edit working programs to meet new requirements.
+- Purpose: Move students from editing fixed-count `for` loops to controlling repetition with a condition. The set starts with a single changed value and gradually adds a warning branch, a compound condition, a rogue-value sentinel, and finally a restructured sentinel loop with an accumulator or an extremum.
