@@ -242,8 +242,6 @@ non-zero exit as a failure of the sweep itself.
 - Notebook: `exercises/<construct>/<exercise_key>/notebooks/student.ipynb`
 - Tests: `exercises/<construct>/<exercise_key>/tests/test_<exercise_key>.py`
 
-```
-
 **`OVERVIEW.md`** (create new):
 
 ```markdown

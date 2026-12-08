@@ -1,4 +1,4 @@
-### Make Exercise Formats
+# Make Exercise Formats
 
 Make exercises ask students to write code from scratch in tagged notebook cells. They use the same canonical exercise-local layout and the same tagged-cell grading model as modify and debug exercises:
 
@@ -14,7 +14,7 @@ We normally include three to five make exercises per notebook. Each graded part 
 - stay within constructs the students have already been taught;
 - follow the one-thing-per-line contract in `.opencode/agents/exercise-generation.md` §3.9 in worked examples, starter code and solutions — one named step per line, no maths/casts/calls nested inside `print()` or f-string braces, and direct `print(f"…")` messages with plain variable names from ex009 solutions onward (§3.9 boundary). Authored make code always follows §3.9; student tests enforce it only when the prompt states it.
 
-#### WJEC command words
+## WJEC command words
 
 When a make task naturally implements a WJEC algorithm pattern, weave the command word into the task statement. Do not add a separate `**Command word:**` line; the phrase should read as part of the requirement.
 
@@ -30,13 +30,13 @@ When a make task naturally implements a WJEC algorithm pattern, weave the comman
 **Task:** Ask for three prices, add them together, and output the total of all numbers entered.
 ```
 
-#### From scaffold to final notebook
+## From scaffold to final notebook
 
 `scripts/new_exercise.py --type make` now uses the same non-debug scaffold pattern as `--type modify`. Each tagged code cell starts with the generic output-oriented placeholder `print('TODO: Write your solution here')`, and the generated exercise-local test file uses `run_cell_and_capture_output(...)` placeholder checks. The current CLI requires `--type`; do not rely on construct-specific defaults when scaffolding.
 
 Replace the generic prompt text and `TODO` placeholder with the real task, worked examples, and starter code for the exercise. Mirror the finished implementation in the exercise-local `notebooks/solution.ipynb`. If a later-construct make exercise genuinely asks students to define a function, that is part of the authored exercise content, not a repository-wide scaffolding contract.
 
-#### Expected cell structure
+## Expected cell structure
 
 Below is a minimal JSON example that matches the tagged-cell structure consumed by the grader and tests:
 
@@ -70,7 +70,7 @@ Below is a minimal JSON example that matches the tagged-cell structure consumed 
 
 For multi-part notebooks, add a short markdown prompt before each tagged code cell. Keep the tagged cell self-contained so tests can execute it independently.
 
-#### Testing pattern
+## Testing pattern
 
 Use the same exercise-local output-capture pattern as other non-debug exercises. A typical repository-side test module looks like this:
 

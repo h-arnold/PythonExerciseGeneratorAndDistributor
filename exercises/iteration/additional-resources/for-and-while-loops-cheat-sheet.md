@@ -1,21 +1,20 @@
 # Iteration (For and While Loops) Cheat Sheet
 
 - [Iteration (For and While Loops) Cheat Sheet](#iteration-for-and-while-loops-cheat-sheet)
-    - [1. What is Iteration?](#1-what-is-iteration)
-    - [2. The `for` Loop Structure](#2-the-for-loop-structure)
-    - [3. `range()` — Choosing the Values](#3-range--choosing-the-values)
-    - [4. Worked Example — `for` Loop](#4-worked-example--for-loop)
-    - [5. Accumulators — Remembering a Result Across the Loop](#5-accumulators--remembering-a-result-across-the-loop)
-    - [6. The `while` Loop Structure](#6-the-while-loop-structure)
-    - [7. Worked Example — `while` Loop Countdown](#7-worked-example--while-loop-countdown)
-    - [8. Which Loop Should I Use?](#8-which-loop-should-i-use)
-    - [9. Rogue Values — Stopping `while` Loops with a Sentinel](#9-rogue-values--stopping-while-loops-with-a-sentinel)
-    - [10. Putting an `if` Inside a Loop](#10-putting-an-if-inside-a-loop)
-    - [11. Nested Loops — A Loop Inside a Loop](#11-nested-loops--a-loop-inside-a-loop)
-    - [12. Common Mistakes to Avoid](#12-common-mistakes-to-avoid)
+  - [1. What is Iteration?](#1-what-is-iteration)
+  - [2. The `for` Loop Structure](#2-the-for-loop-structure)
+  - [3. `range()` — Choosing the Values](#3-range--choosing-the-values)
+  - [4. Worked Example — `for` Loop](#4-worked-example--for-loop)
+  - [5. Accumulators — Remembering a Result Across the Loop](#5-accumulators--remembering-a-result-across-the-loop)
+  - [6. The `while` Loop Structure](#6-the-while-loop-structure)
+  - [7. Worked Example — `while` Loop Countdown](#7-worked-example--while-loop-countdown)
+  - [8. Which Loop Should I Use?](#8-which-loop-should-i-use)
+  - [9. Rogue Values — Stopping `while` Loops with a Sentinel](#9-rogue-values--stopping-while-loops-with-a-sentinel)
+  - [10. Putting an `if` Inside a Loop](#10-putting-an-if-inside-a-loop)
+  - [11. Nested Loops — A Loop Inside a Loop](#11-nested-loops--a-loop-inside-a-loop)
+  - [12. Common Mistakes to Avoid](#12-common-mistakes-to-avoid)
 
-
-### 1. What is Iteration?
+## 1. What is Iteration?
 
 Iteration means repeating a block of code. Instead of writing the same lines again and again, you put them in a **loop** and let the computer run them repeatedly.
 
@@ -38,7 +37,8 @@ for number in range(1, 6):
 ```
 
 **Output:**
-```
+
+```text
 1
 2
 3
@@ -47,6 +47,7 @@ for number in range(1, 6):
 ```
 
 Key rules:
+
 - The `for` keyword starts the statement.
 - The **loop variable** (`number` here) goes after `for`, then `in`, then the values to step through.
 - The loop line ends with a colon (`:`).
@@ -79,6 +80,7 @@ for i in range(1, 11):
 ```
 
 **How it works:**
+
 1. `range(1, 11)` produces the values `1` to `10` (the stop value `11` is excluded).
 2. On the first lap `i` is `1`, so `answer` is worked out as `7 * 1` on its own line, and then the finished value is printed.
 3. Each lap `i` increases by 1, the answer is worked out on its own line, and then it is printed.
@@ -94,7 +96,8 @@ for i in range(5, 30, 5):
 ```
 
 **Expected output:**
-```
+
+```text
 5
 10
 15
@@ -127,13 +130,15 @@ print(f"Total: {total}")
 ```
 
 **How it works:**
+
 1. `total` is set to `0` before the loop starts, so it can build up across all three laps.
 2. `range(3)` repeats the prompt, input and update three times — the input block is **inside** the loop because a new number is needed each lap.
 3. Each number is cast with `int()` before it is added, because `input()` always returns text.
 4. After the third lap the loop ends, and the final total is printed once. With inputs `4`, `6` and `5`, the total builds up `4`, then `10`, then `15`.
 
 **Expected output:**
-```
+
+```text
 Enter a number: [Input: 4]
 Enter a number: [Input: 6]
 Enter a number: [Input: 5]
@@ -155,6 +160,7 @@ print("Done!")
 ```
 
 Key rules:
+
 - The condition variable is **initialised before** the loop (`countdown = 3`), so the condition can be tested.
 - The condition comes after `while` and ends with a colon (`:`).
 - The condition is checked **before the first lap too** — if it is false to start with, the body never runs at all.
@@ -188,7 +194,8 @@ print("Liftoff!")
 After lap 5, the condition is checked again: `0 > 0` is **False**, so the body is skipped, the loop ends, and `"Liftoff!"` is printed once.
 
 **Expected output:**
-```
+
+```text
 5
 4
 3
@@ -229,6 +236,7 @@ print(f"Total: {total}")
 ```
 
 **How it works:**
+
 1. A number is read **before** the loop, so the `while` line has a value to test on the first lap.
 2. `while number != -1:` tests that value. If it is the rogue value, the body is skipped and the loop ends straight away.
 3. If it is a real number, it is added to the total, then the **next** number is read at the end of the body — ready for the `while` line to test on the next lap.
@@ -257,6 +265,7 @@ for number in range(1, 16):
 This prints only the odd numbers from 1 to 15: the `print` runs only on laps where the condition is true.
 
 Common uses:
+
 - **Print only matching values** — put the `print` inside the `if`, as above.
 - **Warn immediately** — after reading a value inside the loop, `if reading > 100:` can print a warning straight away, before the reading is recorded.
 - **Count only matching values** — put the total and count updates inside the `if`, so a mean is worked out over only the values that matched (for example, readings above 10).
@@ -275,7 +284,8 @@ for row in range(1, 5):
 ```
 
 **Output:**
-```
+
+```text
 *
 **
 ***
@@ -283,6 +293,7 @@ for row in range(1, 5):
 ```
 
 **How it works:**
+
 1. The outer loop picks the row number (`row` is `1`, then `2`, and so on).
 2. `line = ""` resets the built-up text at the start of **each row**, before the inner loop runs.
 3. The inner loop adds one star per lap, so it builds a line of `row` stars: 1 star on row 1, 2 stars on row 2, and so on.

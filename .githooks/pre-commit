@@ -34,3 +34,18 @@ if ! cmp -s "$before_diff_file" "$after_diff_file"; then
 fi
 
 run_uv ruff check .
+
+# Lint staged Markdown files with markdownlint (pinned CLI via npx; repo rules
+# in .markdownlint.json). Node is provided by the devcontainer image feature.
+mapfile -d '' staged_markdown < <(git diff --cached --name-only --diff-filter=ACM -z -- '*.md')
+if [ "${#staged_markdown[@]}" -gt 0 ]; then
+  if ! command -v npx >/dev/null 2>&1; then
+    echo "[pre-commit] npx not found: install Node.js (see .devcontainer/devcontainer.json) to run markdownlint." >&2
+    exit 1
+  fi
+  echo "[pre-commit] Linting staged Markdown files"
+  if ! npx --yes markdownlint-cli@0.50.1 "${staged_markdown[@]}"; then
+    echo "[pre-commit] Markdown lint failed. Fix the violations, or auto-fix with: npx --yes markdownlint-cli@0.50.1 --fix <files>" >&2
+    exit 1
+  fi
+fi

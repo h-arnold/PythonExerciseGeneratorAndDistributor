@@ -1,6 +1,6 @@
 # Selection (If Statements) Cheat Sheet
 
-### 1. What is Selection?
+## 1. What is Selection?
 
 Selection allows a program to make decisions. It checks a **condition** and runs certain code only when that condition is **true**.
 
@@ -15,6 +15,7 @@ if condition:
 ```
 
 Key rules:
+
 - The `if` keyword starts the statement.
 - The **condition** comes after `if` and ends with a colon (`:`).
 - The code that runs when the condition is true must be **indented** (4 spaces is standard).
@@ -46,6 +47,7 @@ if colour == "blue":
 ```
 
 **How it works:**
+
 1. The program asks the user to type their favourite colour and stores it in the variable `colour`.
 2. The `if` statement checks whether `colour` is equal to `"blue"`.
 3. If the user typed `"blue"`, the condition is **true** and `"Blue is a nice colour!"` is printed.
@@ -62,7 +64,8 @@ if colour == "blue":
 ```
 
 **Expected output** (when the user types `blue`):
-```
+
+```text
 Blue is the best!
 ```
 
@@ -80,6 +83,7 @@ else:
 ```
 
 Key rules:
+
 - `else` comes **after** the `if` block, at the same indentation level as the `if`.
 - The `else` line also ends with a colon (`:`).
 - Only **one** of the two blocks will run — never both.
@@ -97,6 +101,7 @@ else:
 ```
 
 **How it works:**
+
 1. The program asks the user to type their favourite animal and stores it in `animal`.
 2. The `if` checks whether `animal` is equal to `"duck"`.
 3. If the user typed `"duck"`, the condition is **true** and `"Quack! Ducks are the best!"` is printed.
@@ -122,6 +127,7 @@ else:
 ```
 
 Key rules:
+
 - `elif` comes after an `if` block (or another `elif`), at the same indentation level as the `if`.
 - You can have as many `elif` blocks as you need, though in practice keep your chains readable.
 - The `else` block is optional but when included, it must always come last.
@@ -163,6 +169,7 @@ else:
 ```
 
 **How it works:**
+
 1. The program asks for the number of items and stores it in `items`.
 2. Constants `SMALL_LIMIT` and `MEDIUM_LIMIT` are set to `10` and `30`.
 3. The `if` checks whether `items <= SMALL_LIMIT`. If True, it prints "Small order" and skips the rest.
@@ -171,6 +178,7 @@ else:
 6. If both conditions are False (more than `MEDIUM_LIMIT`), the `else` block runs and prints "Large order".
 
 **What happens with different inputs:**
+
 - Input `5` → `items <= SMALL_LIMIT` is True → prints "Small order"
 - Input `20` → `items <= SMALL_LIMIT` is False, then `items <= MEDIUM_LIMIT` is True → prints "Medium order"
 - Input `50` → both conditions are False → prints "Large order"

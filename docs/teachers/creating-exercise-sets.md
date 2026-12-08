@@ -56,6 +56,7 @@ It takes about 10 minutes and explains how all the pieces fit together. You can 
 **When you're done, return here and move to Step 2.**
 
 --
+
 ## Step 2: Open this repository in GitHub Codespaces
 
 1. Open [this page, which is the root of the repository](https://github.com/h-arnold/PythonExerciseGeneratorAndDistributor) in your browser.
@@ -64,10 +65,10 @@ It takes about 10 minutes and explains how all the pieces fit together. You can 
 
 ![A screenshot of the 'Create new Codespace' button.](docs/images/open-in-codespaces.png)
 
-3. Wait a few minutes for the Codespace to build. Once it's built, you should have a working VSCode instance in the browser.
+1. Wait a few minutes for the Codespace to build. Once it's built, you should have a working VSCode instance in the browser.
 
-> 💡**Tip:** Sign up for a GitHub Education account (free) to get 100 extra free hours of CodeSpaces usage. 
-> [Sign up here](https://github.com/education) 
+> 💡**Tip:** Sign up for a GitHub Education account (free) to get 100 extra free hours of CodeSpaces usage.
+> [Sign up here](https://github.com/education)
 
 ---
 

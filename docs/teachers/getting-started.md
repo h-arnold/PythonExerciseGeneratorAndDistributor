@@ -89,8 +89,8 @@ Now you'll turn your chosen template repository into a classroom assignment.
   <figcaption>Selecting a Template Repository on GitHub Classroom</figcaption>
 </figure>
 
-2. **Optional but recommended**: set **Repository visibility** to **Private**. This keeps students from seeing each other's work. Leave **Give students admin access to their repository** unchecked. This prevents students from accidentally deleting their work.
-3. On **Add a supported editor**, select **Codespaces**.
+1. **Optional but recommended**: set **Repository visibility** to **Private**. This keeps students from seeing each other's work. Leave **Give students admin access to their repository** unchecked. This prevents students from accidentally deleting their work.
+2. On **Add a supported editor**, select **Codespaces**.
 
 <figure>
   <img src="../images/selecting-code-spaces-on-github-classroom-assignment.png" alt="Selecting GitHub Codespaces on the 'Add a supported editor' screen">
@@ -115,13 +115,13 @@ This will take you to the Github Classroom Assignment page that you just created
   <figcaption>The GitHub Classroom invite link</figcaption>
 </figure>
 
-2. Share this link with your students in the normal way (e.g. on MS Teams or Google Classroom).
+1. Share this link with your students in the normal way (e.g. on MS Teams or Google Classroom).
 
 ### 3.6 What the students need to do
 
 1. They need to click on the link you gave them. This will invite them to the assignment and if they haven't joined the classroom already, accepting this assignment will add them to the GitHub Classroom.
 2. They need to click 'Accept this assignment'.
-3. They need to click the **Open in Codespaces** button to start their Codespace. 
+3. They need to click the **Open in Codespaces** button to start their Codespace.
 
 > Tip: Opening codespaces will take a few minutes to get started the first time, so tell students to do this at the start of the lesson, not when you say "open your work." By the time you're ready to teach, their environment will be ready.
 
@@ -134,6 +134,7 @@ Your assignment is live and students have accepted the invite. The next guide co
 > **[In the Classroom — Running Exercises with Students](in-the-classroom.md)**
 
 That guide covers:
+
 - Choosing and opening exercises
 - Selecting the Python kernel (a common stumbling block)
 - Running code and using the self-checker

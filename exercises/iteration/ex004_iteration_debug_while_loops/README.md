@@ -1,19 +1,24 @@
 # Debug While Loops — ex004
 
 ## Learning Objective
+
 Debug condition-controlled `while` loops by reading error messages and incorrect output, tracing how a loop condition and loop variable change on each lap, and fixing the common syntax and logic errors beginners make with `while` headers, stopping conditions, update order, accumulator placement, rogue-value reads, and `and`/`or` tests.
 
 ## Notebook Path
+
 - Student: `notebooks/student.ipynb`
 - Solution: `notebooks/solution.ipynb`
 
 ## Tests Path
+
 - Canonical tests: `tests/test_ex004_iteration_debug_while_loops.py`
 
 ## Summary
+
 Ten debug exercises where students run a buggy read-only cell, explain what happened, then fix the same code in a tagged cell. Parts 1–5 each contain a single error (a missing colon, a finish message left inside the loop, a condition that is false before the loop starts, the loop variable increased before it is printed, and a rogue-value read placed before the accumulator update). Parts 6–10 combine two or three coordinated bugs: accumulator and print placement, an uncast input with a replacing total, an `or` range test with a counter reset inside the loop, a positive-even sentinel total with three faults, and a compound `while` condition that uses `or` instead of `and` with a counter starting at the wrong value.
 
 ## Teacher notes
+
 - Created: 2026-12-08
 - Target concepts: `while` loop headers, boolean conditions, comparison operators, updating the loop variable, running totals, `print()` placement inside and outside a loop, rogue-value sentinel loops, casting numeric input with `int()`, and the logical operators `and` and `or`.
 - Prerequisites: Sequence construct (variables, `print()`, `input()`, arithmetic, f-strings, casting with `int()` from sequence ex006/ex007), Selection construct (`if` statements, comparison operators, `%`, and `and`/`or`), and `ex003_iteration_modify_while_loops`, which introduces `while` loops and the rogue-value sentinel pattern. This notebook deliberately does not use `for` loops, lists, dictionaries, or functions.

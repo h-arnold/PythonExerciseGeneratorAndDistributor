@@ -1,6 +1,6 @@
 # Python Fundamentals: Sequence Cheat Sheet
 
-### 1. Variables and Assignment
+## 1. Variables and Assignment
 
 A **variable** is a named storage location in the computer’s memory used to hold data. Think of it as a labelled box where you can store a value to use later.
 **Assignment** is the process of putting data into that variable using the equals sign (`=`).
@@ -19,12 +19,12 @@ year_group = 9
 
 When we store data in a variable, the computer needs to know what *type* of data it is. This dictates what operations we can perform on it.
 
-| **Data Type** | **Description** | **Example in Python** | 
+| **Data Type** | **Description** | **Example in Python** |
 | :--- | :--- | :--- |
-| **String** | Text, characters, or symbols. Always wrapped in speech marks (`""` or `''`). | `"Computer Science"`, `"1234"` | 
-| **Integer** | A whole number, positive or negative. No decimal point. | `14`, `-5`, `0` | 
-| **Float** | A fractional number containing a decimal point. | `3.14`, `9.99`, `-0.5` | 
-| **Boolean** | A logical value that can only be one of two states: True or False. (Note the capital letters in Python). | `True`, `False` | 
+| **String** | Text, characters, or symbols. Always wrapped in speech marks (`""` or `''`). | `"Computer Science"`, `"1234"` |
+| **Integer** | A whole number, positive or negative. No decimal point. | `14`, `-5`, `0` |
+| **Float** | A fractional number containing a decimal point. | `3.14`, `9.99`, `-0.5` |
+| **Boolean** | A logical value that can only be one of two states: True or False. (Note the capital letters in Python). | `True`, `False` |
 
 **Worked Example:**
 

@@ -1,10 +1,12 @@
 # Teaching Notes: Selection Modify Basics (ex001)
 
 ## Prerequisites
+
 - Students should know: variables, `print()`, `input()`, `int()` casting (for numeric input), basic arithmetic
 - Previous construct: Sequence (exercises ex002–ex015)
 
 ## Common Misconceptions
+
 - **`=` vs `==`**: Students often use a single `=` (assignment) in conditions instead of `==` (comparison). Point out this distinction early.
 - **Forgetting the colon**: The `if` statement must end with `:`. Missing colons cause syntax errors.
 - **Indentation**: The code inside the `if` block must be indented (4 spaces). Students may forget to indent or use inconsistent indentation.
@@ -13,6 +15,7 @@
 - **Only one change needed**: For early exercises, students may overcomplicate and change more than needed. Remind them to read the task carefully — sometimes only the threshold number changes.
 
 ## Teaching Approach
+
 1. Demonstrate the worked example from the notebook introduction first.
 2. Let students work through exercises 1–5 independently, checking their understanding of the basic operators.
 3. Pause after exercise 5 to reinforce the difference between `==` and `!=`.
@@ -36,6 +39,7 @@
 | 10 | Password check (if-else) | Inverting logic (`==` → `!=`) with swapped branches |
 
 ## Worked Example (for teaching)
+
 Display this on the board before students begin:
 
 ```python

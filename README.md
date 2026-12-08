@@ -23,27 +23,26 @@ A teaching platform for secondary-school programming that keeps everything in th
    <figcaption>Choosing the template repository to use on GitHub</figcaption>
   </figure>
 
-2. Students click the invite generated in step 1, which opens their repository in GitHub Codespaces with a stripped down VSCode interface and the exercises ready to use.
+1. Students click the invite generated in step 1, which opens their repository in GitHub Codespaces with a stripped down VSCode interface and the exercises ready to use.
 
   <figure>
     <img src="docs/images/student-notebook-opening-window.png" alt="The student VSCode instance has been stripped right back to minimise distractions and opportunities for confusion." width="50%">
     <figcaption>The student VSCode instance has been stripped right back to minimise distractions and opportunities for confusion.</figcaption>
   </figure>
 
-3. Students work through the exercises, running code inline to check their output and (⚒️ coming soon) using the built-in VS Code debugger to step through code and inspect variables.
+1. Students work through the exercises, running code inline to check their output and (⚒️ coming soon) using the built-in VS Code debugger to step through code and inspect variables.
 
    <figure>
      <img src="docs/images/inline-code-execution-example.png" alt="Simply click the play icon on the left hand side to run code in the box beneath the instructions." width="50%">
    </figure>
 
-4. Students run the self-checker cell at the end of each notebook to get feedback on how they're doing. Tests are generated to check that students have got the correct output, used the correct constructs and in debug activities, explained their thinking.
+2. Students run the self-checker cell at the end of each notebook to get feedback on how they're doing. Tests are generated to check that students have got the correct output, used the correct constructs and in debug activities, explained their thinking.
 
 <figure>
   <img src="docs/images/example-self-checker-feedback.png" alt="The output from the notebook self-check tool showing some tests passed and some missing." width="50%">
 </figure>
 
-
-5. When students commit and push their work, they practise good version-control habits while you track progress through notebook self-checks and teacher review.
+1. When students commit and push their work, they practise good version-control habits while you track progress through notebook self-checks and teacher review.
 
 <figure>
   <img src="docs/images/version-control-example.png" alt="Tests are generated to check that students have got the correct output, used the correct constructs and in debug activities, explained their thinking." width="50%">
@@ -53,7 +52,6 @@ Teacher guides:
 
 - **[Getting Started](docs/teachers/getting-started.md)** — quick path: use pre-built template repos with Classroom 50.
 - **[Creating Custom Exercise Sets](docs/teachers/creating-exercise-sets.md)** — full walkthrough for building your own exercise sets.
-
 
 ## Status
 
@@ -89,8 +87,6 @@ See [docs/README.md](docs/README.md) for the complete documentation.
 - [exercise_runtime_support/](exercise_runtime_support/) — shared runtime helpers used by tests and exported templates
 - [scripts/](scripts/) — exercise generator, template‑repo CLI, and the Classroom 50 grader/bundle builder
 - [docs/](docs/) — documentation
-
-
 
 ## License
 

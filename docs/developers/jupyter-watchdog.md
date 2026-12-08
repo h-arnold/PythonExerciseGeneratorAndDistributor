@@ -67,7 +67,7 @@ The student template's startup script writes `$XDG_STATE_HOME/python-tutor/post_
 
 Example log output:
 
-```
+```text
 [2026-07-09 10:15:00] ============================================================
 [2026-07-09 10:15:00] Jupyter kernel watchdog started
 [2026-07-09 10:15:00]   Interval:        30s

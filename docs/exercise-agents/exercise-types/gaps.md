@@ -127,7 +127,7 @@ A shortened JSON excerpt from a two-part gap-fill notebook is shown below. Exerc
 2. **Gap comments describe what to compute, not how**. State the required result or variable name ("store the result in a variable called `total`") but do not name the operator, method, or construct the student should use.
 3. **Each gap cell must error or produce wrong output when unmodified** so the student-variant tests fail until the student acts.
 
-#### WJEC command words
+## WJEC command words
 
 Gap-fill is a strong fit for command words because the gap comment already has to describe *what* to produce, not *how* to produce it.
 
@@ -186,7 +186,7 @@ Early exercises ask for a single assignment or print statement. Their value is i
 
 ### 6. **Do not conflate gap-fill with modify**
 
-In a modify exercise the starter code is _complete and working_; the student changes the behaviour. In a gap-fill exercise the starter code is _incomplete_; the student provides the missing piece to make it work. Both types are useful but serve different cognitive goals. Do not mix the formats within one tagged cell.
+In a modify exercise the starter code is *complete and working*; the student changes the behaviour. In a gap-fill exercise the starter code is *incomplete*; the student provides the missing piece to make it work. Both types are useful but serve different cognitive goals. Do not mix the formats within one tagged cell.
 
 ## Testing Guidance (required)
 

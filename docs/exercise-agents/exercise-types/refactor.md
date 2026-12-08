@@ -234,7 +234,7 @@ part 2 varies the values, which is what makes parameterisation testable.
   For input-driven parts, warn that the program will also be tested with
   different inputs.
 
-#### WJEC command words
+### WJEC command words
 
 Refactoring parts do not, as a rule, carry WJEC algorithm command words:
 the command-word register describes what a program should *do* ("output the

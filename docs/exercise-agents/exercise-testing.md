@@ -655,7 +655,7 @@ CHECKS: list[ExerciseCheckDefinition] = [
 
 **Interleave checks by exercise, not by check type.** Each exercise's output check and explanation check must appear next to each other in the list so the reporting table groups them under a single exercise row:
 
-```
+```text
 ✅ Correct (interleaved):  Ex1 output, Ex1 explanation, Ex2 output, Ex2 explanation, …
 ❌ Wrong (batched by type):  Ex1 output, Ex2 output, …, Ex1 explanation, Ex2 explanation, …
 ```
@@ -683,7 +683,7 @@ The self-check cell selects which notebook surface the checker reads through `PY
 | `notebooks/solution.ipynb` | assigns anything other than `'solution'` | `ERROR` |
 
 > **📋 Contract:** the student cell **may** omit the assignment, because `run_exercise_checks` resolves an unset `PYTUTOR_ACTIVE_VARIANT` to `student`. The solution cell **must** assign `'solution'`, or it reads `student.ipynb`. `scripts/exercise_scaffolder/base.py` emits exactly this shape; do not add a redundant student assignment.
-
+>
 > **⚠️ Important:** the student default only holds when the variable is unset **in that kernel**. After the solution self-checker has run in a kernel, that kernel keeps `PYTUTOR_ACTIVE_VARIANT=solution`, so re-running the student self-checker in it reads `solution.ipynb` and reports 🟢 OK for unfinished work. Remedy: restart the kernel (or give the solution notebook its own kernel session) and re-run. Never edit the notebook to work around this.
 
 #### Verification Checklist for `student_checker_support.py`

@@ -22,7 +22,7 @@ Keep the spec focused on intended behaviour, contracts, constraints, and scope b
 
 ---
 
-# [Feature name] Specification
+## [Feature name] Specification
 
 ## Status
 

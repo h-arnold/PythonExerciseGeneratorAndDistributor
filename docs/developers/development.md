@@ -3,7 +3,7 @@
 This guide is for contributors and maintainers working on the Python Tutor Exercises infrastructure.
 
 > Source of truth: execution and variant contracts are defined in [execution-model.md](execution-model.md). The template CLI follows a canonical-only exercise-local contract with no legacy compatibility paths.
-
+>
 > The source repository has completed the exercise-local layout cutover. Treat `--variant` and `PYTUTOR_ACTIVE_VARIANT` as canonical for selection logic, and treat derived packaging outputs as non-authoring surfaces. See [execution-model.md](execution-model.md) for the full contract.
 
 ## Development Setup
