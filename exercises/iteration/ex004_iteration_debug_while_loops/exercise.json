@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "exercise_key": "ex004_iteration_debug_while_loops",
+  "exercise_id": 4,
+  "slug": "ex004_iteration_debug_while_loops",
+  "title": "Debug While Loops",
+  "construct": "iteration",
+  "exercise_type": "debug",
+  "parts": 10
+}

@@ -1,10 +1,13 @@
 # WJEC GCSE Computer Science (2025)
+
 ## 1.5.1 Principles of Programming
 
 Good programming practices ensure that software is accessible, reliable, and easy for teams of developers to work on over time. For **Unit 1 (1.5.1)**, learners must understand four core principles: **Readability**, **Extensibility**, **Maintainability**, and **Modularity**.
 
 ---
+
 ## 1. Readability
+
 **Definition:** Making source code clear, logical, and well-structured so that other programmers (and your future self) can easily read and understand what it does.
 
 ### Key Techniques

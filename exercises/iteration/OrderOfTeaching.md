@@ -30,3 +30,12 @@ These exercises are intended to be taught in the following order:
 - Focus: Condition-controlled `while` loops that build on sequence and selection patterns — changing a loop condition, updating a loop variable, running totals, `if` statements inside a loop, logical operators in a loop condition, and rogue-value sentinel loops that accumulate a total, count values, compute a mean, or track a largest value.
 - Type: Modification exercises (10 parts) where students edit working programs to meet new requirements.
 - Purpose: Move students from editing fixed-count `for` loops to controlling repetition with a condition. The set starts with a single changed value and gradually adds a warning branch, a compound condition, a rogue-value sentinel, and finally a restructured sentinel loop with an accumulator or an extremum.
+
+4. [**Iteration Debug While Loops**](./ex004_iteration_debug_while_loops/)
+
+[Supporting docs](./ex004_iteration_debug_while_loops/)
+[Notebook](./ex004_iteration_debug_while_loops/notebooks/student.ipynb)
+
+- Focus: Debugging condition-controlled `while` loops — missing colons, conditions that never run, loop-variable update order, off-by-one stopping conditions, accumulator and print placement, rogue-value read order, uncast input, and `and`/`or` mistakes inside loops and compound conditions.
+- Type: Debug exercises (10 parts) where students run buggy code, explain what happened, and fix it. Parts 1–5 contain a single fault each; parts 6–10 combine two or three coordinated faults.
+- Purpose: Consolidate correction of the `while` loop patterns introduced in ex003. The set starts with errors Python reports immediately and ends with logical-operator and compound-condition faults that only show up as wrong output.
