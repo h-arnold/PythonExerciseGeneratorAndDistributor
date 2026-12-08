@@ -30,8 +30,11 @@ dev = [
 ]
 
 [project.scripts]
+
 # Console entrypoint for the template repository CLI. Installs as `template-repo-cli` when the package is
-# installed (e.g., via `uv sync` once the project is packaged).
+
+# installed (e.g., via `uv sync` once the project is packaged)
+
 template-repo-cli = "scripts.template_repo_cli.cli:main"
 template_repo_cli = "scripts.template_repo_cli.cli:main"
 repoman = "scripts.template_repo_cli.cli:main"

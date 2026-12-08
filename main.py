@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+# !/usr/bin/env python3
 """Top-level convenience entrypoint for the template-repo CLI.
 
 This allows invoking the CLI with:

@@ -165,17 +165,20 @@ By default, each tagged cell is executed in isolation. If an exercise explicitly
 > **📋 Contract:** Every line of exercise code — fenced worked examples, student starter code, and solution cells — performs **exactly one named step**: display a prompt, read input into a variable, cast into a variable, calculate into a variable, print a message, update an accumulator, test a condition, or advance a loop. Steps must never be nested inside each other. This is the canonical definition; summaries in the type guides and reviewer/test agents do not override this wording. **Make-scope:** authored make examples and solutions always follow this contract; make *student tests* enforce it only when the prompt states it (see the test creator's Mandatory Rule 4).
 
 Must not:
+
 - Nest a read inside a cast or a calculation: no `int(input(...))`, no `input("prompt")` (§2.4), and no `result = int(number_input) + 1` — cast on one line, calculate on the next.
 - Hide maths, casting or a function call inside the output step: no arithmetic or calls inside f-string braces at any stage, and none in `print(...)` arguments except the pre-milestone concatenation exception below. Calculate into a named variable first — `answer = 7 * i` then `print(f"7 x {i} = {answer}")`, never `print(f"7 x {i} = {7 * i}")`.
 - Chain several transformations into one assignment or one expression.
 
 Allowed as single steps:
+
 - A loop header, including a straightforward stop adjustment: `for i in range(1, count + 1):`.
 - A condition test, including a taught operator inside it: `if number % 2 == 1:`.
 - An accumulator update: `total = total + number`.
 - Interpolating **plain variable names only** in any f-string, printed or assigned — no operations inside the braces anywhere (`message = f"Total: {price * amount}"` is as banned as printing it directly).
 
 F-string milestone:
+
 - Before f-strings are introduced (early sequence exercises), concatenation with `str()` is the taught method and may be used in `print()`: a concatenation chain whose parts are literals, plain variable names, or `str(plain_name)` — nothing else. No arithmetic, casts or other calls in the chain.
 - **Boundary:** `ex009_sequence_modify_fstrings` solutions are the first code that must use direct f-strings (ex009 teaches the conversion). From ex009 solutions onward — including every corrected `ex010_sequence_debug_fstrings` solution and all later constructs — **every printed message containing a variable must be an f-string passed directly to `print()`** (`print(f"Total: {total}")`). Do not build printed messages with concatenation or `str()` from this boundary onward, in `print()` or in a message variable that is then printed. Literal-only messages stay plain strings, and `print(total)` remains a valid single step. The variable in the braces must already hold its finished value — calculate first, then print.
 - Presented code that exists only to be changed is exempt from the direct-f-string rule: the ex009 "before" concatenation code students convert, and ex010 buggy cells. Their solutions/corrected forms must comply.
@@ -338,21 +341,21 @@ Expected output should be shown in a fenced code block within the markdown promp
 
 ### Notating interactive user input in Expected Output
 
-When a notebook prompt requires the user to type input, use the following standard notation: place the user's entry in square brackets immediately after the prompt using the labelled prefix `Input: `. Place all interactive lines inside the same expected-output block as the program output.
+When a notebook prompt requires the user to type input, use the following standard notation: place the user's entry in square brackets immediately after the prompt using the labelled prefix `Input:`. Place all interactive lines inside the same expected-output block as the program output.
 
 Examples:
 
-```
+``` text
 How many apples? [Input: 5]
 You have 10 apples in total
 ```
 
-```
+``` text
 Enter your name: [Input: Alice]
 Hello Alice
 ```
 
-```
+``` text
 Enter first number: [Input: 2]
 Enter second number: [Input: 3]
 The sum is 5
