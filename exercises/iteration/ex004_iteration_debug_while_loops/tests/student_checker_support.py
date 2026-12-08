@@ -21,6 +21,7 @@ from exercise_runtime_support.student_checker.checks.base import (
 _EXERCISE_KEY = "ex004_iteration_debug_while_loops"
 _ex004 = load_exercise_test_module(_EXERCISE_KEY, "expectations")
 _construct_checks = load_exercise_test_module(_EXERCISE_KEY, "construct_checks")
+Ex004InputCase = _ex004.Ex004InputCase
 
 
 def _compare(output: str, expected: str) -> list[str]:
@@ -109,9 +110,9 @@ def _check_static_output(exercise_no: int) -> list[str]:
     return _compare(output, _ex004.EX004_EXPECTED_STATIC_OUTPUTS[exercise_no])
 
 
-def _input_cases(exercise_no: int) -> list[dict]:
+def _input_cases(exercise_no: int) -> list[Ex004InputCase]:
     """Return the primary case plus the supplementary alternate case."""
-    cases = [_ex004.EX004_INPUT_CASES[exercise_no]]
+    cases: list[Ex004InputCase] = [_ex004.EX004_INPUT_CASES[exercise_no]]
     alternate = _ex004.EX004_ALTERNATE_INPUT_CASES.get(exercise_no)
     if alternate is not None:
         cases.append(alternate)

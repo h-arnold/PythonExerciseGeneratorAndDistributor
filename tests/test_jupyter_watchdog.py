@@ -28,7 +28,7 @@ def _raise_stop_loop() -> list[dict[str, str]]:
 
 
 @pytest.fixture(autouse=True)
-def _restore_watchdog_module() -> Generator[None]:
+def restore_watchdog_module() -> Generator[None]:
     """Reload the module after each test so patched paths never leak between tests."""
     yield
     importlib.reload(jupyter_watchdog)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import operator
+from collections.abc import Callable
 from functools import cache
 
 import pytest
@@ -25,9 +26,10 @@ _EXERCISE_KEY = "ex002_iteration_debug_for_loops"
 _NOTEBOOK_PATH = resolve_exercise_notebook_path(_EXERCISE_KEY)
 ex002 = load_exercise_test_module(_EXERCISE_KEY, "expectations")
 construct_checks = load_exercise_test_module(_EXERCISE_KEY, "construct_checks")
+Ex002InputCase = ex002.Ex002InputCase
 _CACHE = RuntimeCache()
 
-_INT_OPS = {
+_INT_OPS: dict[type[ast.operator], Callable[[int, int], int]] = {
     ast.Add: operator.add,
     ast.Sub: operator.sub,
     ast.Mult: operator.mul,
@@ -47,7 +49,7 @@ def _run(exercise_no: int) -> str:
     )
 
 
-def _run_with_case(exercise_no: int, case: dict) -> str:
+def _run_with_case(exercise_no: int, case: Ex002InputCase) -> str:
     return run_cell_with_input(
         _NOTEBOOK_PATH,
         tag=_tag(exercise_no),
@@ -89,6 +91,22 @@ def _for_loops(tree: ast.AST) -> list[ast.For]:
     return [node for node in ast.walk(tree) if isinstance(node, ast.For)]
 
 
+def _range_length(arguments: list[int]) -> int | None:
+    """Return len(range(...)) for one to three integer arguments, or None."""
+    try:
+        match arguments:
+            case [stop]:
+                return len(range(stop))
+            case [start, stop]:
+                return len(range(start, stop))
+            case [start, stop, step]:
+                return len(range(start, stop, step))
+            case _:
+                return None
+    except (TypeError, ValueError):
+        return None
+
+
 def _range_lengths(tree: ast.AST) -> set[int]:
     """Return the iteration counts of every for loop driven by a literal range()."""
     lengths: set[int] = set()
@@ -100,13 +118,16 @@ def _range_lengths(tree: ast.AST) -> set[int]:
             and call.func.id == "range"
         ):
             continue
-        arguments = [_literal_int(argument) for argument in call.args]
-        if any(argument is None for argument in arguments):
-            continue
-        try:
-            lengths.add(len(range(*arguments)))
-        except (TypeError, ValueError):
-            continue
+        arguments: list[int] = []
+        for argument in call.args:
+            value = _literal_int(argument)
+            if value is None:
+                break
+            arguments.append(value)
+        else:
+            length = _range_length(arguments)
+            if length is not None:
+                lengths.add(length)
     return lengths
 
 

@@ -24,6 +24,7 @@ _EXERCISE_KEY = "ex004_iteration_debug_while_loops"
 _NOTEBOOK_PATH = resolve_exercise_notebook_path(_EXERCISE_KEY)
 ex004 = load_exercise_test_module(_EXERCISE_KEY, "expectations")
 construct_checks = load_exercise_test_module(_EXERCISE_KEY, "construct_checks")
+Ex004InputCase = ex004.Ex004InputCase
 _CACHE = RuntimeCache()
 
 
@@ -39,7 +40,7 @@ def _run(exercise_no: int) -> str:
     )
 
 
-def _run_with_case(exercise_no: int, case: dict) -> str:
+def _run_with_case(exercise_no: int, case: Ex004InputCase) -> str:
     return run_cell_with_input(
         _NOTEBOOK_PATH,
         tag=_tag(exercise_no),

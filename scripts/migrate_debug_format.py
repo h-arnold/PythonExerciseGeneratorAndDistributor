@@ -21,7 +21,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 
 def _make_readonly_meta(exercise_tag: str) -> dict[str, Any]:
@@ -126,10 +126,17 @@ def _make_check_answers_cell(exercise_key: str, variant: str) -> dict[str, Any]:
     }
 
 
+def _is_object_list(value: object) -> TypeGuard[list[object]]:
+    """Return whether a parsed value is a list."""
+    return isinstance(value, list)
+
+
 def _get_tags(cell: dict[str, Any]) -> list[str]:
-    """Extract tags from a cell's metadata."""
-    tags = cell.get("metadata", {}).get("tags", [])
-    return tags if isinstance(tags, list) else []
+    """Extract string tags from a cell's metadata, ignoring non-string entries."""
+    tags: object = cell.get("metadata", {}).get("tags", [])
+    if not _is_object_list(tags):
+        return []
+    return [tag for tag in tags if isinstance(tag, str)]
 
 
 def _has_tag(cell: dict[str, Any], pattern: str) -> bool:
@@ -494,7 +501,7 @@ def migrate_notebook(
 def find_debug_exercises(repo_root: Path) -> list[Path]:
     """Find all debug exercise student notebooks in the repo."""
     exercises_dir = repo_root / "exercises"
-    notebooks = []
+    notebooks: list[Path] = []
     for exercise_json in exercises_dir.rglob("exercise.json"):
         with open(exercise_json) as f:
             data = json.load(f)
