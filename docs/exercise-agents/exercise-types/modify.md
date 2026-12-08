@@ -10,7 +10,7 @@ Modification exercises follow the debugging sets once pupils are confident with 
 - [ ] **Expected output must be shown** in a plain fenced code block inside the markdown instruction cell.
 - [ ] **The markdown cell must not reveal the solution or hint at the change mechanism** — describe the *what* (behaviour), not the *how* (implementation).
 - [ ] **Scratch or extension cells must be left untagged** so the grader ignores them.
-- [ ] **Solution notebooks must not use compact one-liners** — prefer stepwise, per-line transformations (see example below).
+- [ ] **All presented code must be one thing per line** — worked code, starter code and solution cells follow `.opencode/agents/exercise-generation.md` §3.9: no compact one-liners, no maths/casts/calls nested inside `print()` or f-string braces, and direct f-string messages from ex009 solutions onward (§3.9 boundary; see example below).
 - [ ] **Any WJEC command word describes the behavioural change, not the code edit** — and is used only where the change matches the pattern.
 
 #### WJEC command words
@@ -38,16 +38,16 @@ The output label should be `Temperature in Celsius:`.
   - **Task** describing the required change.
   - **Expected output** showing the exact stdout the tests check. Use plain fenced blocks so learners can copy the target result.
 - The code cell directly underneath is the student workspace. It contains the unmodified working code and any guiding comments (for example, `# Exercise N — YOUR CODE`). There is **no separate execution cell** for the working solution; students edit this tagged cell in place.
-- In the solutions notebook, prefer stepwise, "slow" implementations that perform one small change per line so learners can trace variable state and see how each transformation affects the program. For example:
+- In worked code, starter code and the solutions notebook, use stepwise, "slow" implementations that perform exactly one thing per line (`.opencode/agents/exercise-generation.md` §3.9) so learners can trace variable state and see how each transformation affects the program. Its post-milestone form is:
 
 ```python
-age = input()
-age = int(age)
+age_input = input()
+age = int(age_input)
 age = age + 1
-print("Next year you will be " + str(age))
+print(f"Next year you will be {age}")
 ```
 
-Avoid compressing multiple operations into a single expression in solution examples, as that hides intermediate steps and reduces learning value.
+Avoid compressing multiple operations into a single expression in solution examples, as that hides intermediate steps and reduces learning value. In particular, never hide the calculation inside the output step (`print(f"Next year you will be {age + 1}")`): calculate into a named variable first, then print the finished value. From ex009 solutions onward (§3.9 boundary), variable messages are direct `print(f"…")` with plain variable names — not concatenation with `str()`.
 
 > **📋 Input and casting convention:** When an exercise requires reading user input and converting it to a numeric type, always split the operation across two lines with clear variable names (e.g., `age_input = input(...)` then `age = int(age_input)`). This makes each step explicit for students: `input()` returns a string, and casting to `int` or `float` is a separate, deliberate operation. Avoid the inline form `age = int(input(...))`, which conflates two concepts in a single expression and can confuse novice learners.
 

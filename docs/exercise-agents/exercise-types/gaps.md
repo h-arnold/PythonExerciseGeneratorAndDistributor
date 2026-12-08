@@ -182,7 +182,7 @@ Early exercises ask for a single assignment or print statement. Their value is i
 ### 5. **Solution notebooks pair corrected code with teaching notes**
 
 - Student notebook (`notebooks/student.ipynb`): partial code with `# YOUR CODE HERE` comments marking each gap, neutral task prompts, expected output.
-- Solution notebook (`notebooks/solution.ipynb`): all gaps resolved, with optional inline comments explaining the choice of operator or construct. As with other exercise types, prefer stepwise implementations — one transformation per line — so learners can trace how each gap contributes to the final result.
+- Solution notebook (`notebooks/solution.ipynb`): all gaps resolved, with optional inline comments explaining the choice of operator or construct. As with other exercise types, follow the one-thing-per-line contract in `.opencode/agents/exercise-generation.md` §3.9 in the partial code and the resolved gaps — one named step per line, no maths/casts/calls nested inside `print()` or f-string braces — so learners can trace how each gap contributes to the final result. From ex009 solutions onward (§3.9 boundary), printed variable messages are direct `print(f"…")` with plain variable names only.
 
 ### 6. **Do not conflate gap-fill with modify**
 
@@ -274,3 +274,4 @@ def test_explanations_have_content(tag: str) -> None:
 - [ ] Any WJEC command word is used only where the gap implements that pattern, and the gap comment still describes what, not how.
 - [ ] Tests verify the corrected behaviour per tagged cell; AST checks are included where the gap requires a specific construct.
 - [ ] The unmodified student scaffold fails its own tests.
+- [ ] Partial code and resolved gaps are one thing per line (§3.9 in `.opencode/agents/exercise-generation.md`), and tests reject compact submissions that nest steps.

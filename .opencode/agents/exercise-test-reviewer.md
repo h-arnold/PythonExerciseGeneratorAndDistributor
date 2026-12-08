@@ -47,7 +47,7 @@ Also read the exercise-type guide relevant to this exercise:
 
 ## Gate D — Tests
 
-All tests must follow the **"Task Completion"** model: (1) code runs without errors, (2) output is correct, (3) required constructs are used.
+All tests must follow the **"Task Completion"** model: (1) code runs without errors, (2) output is correct, (3) required constructs are used, and (4) where §3.9 applies, compact nested-step code is rejected.
 
 ### Performance & Determinism
 - Tests are deterministic (no randomness, timing, or network).
@@ -64,6 +64,7 @@ Tests should answer these questions for each exercise part:
 1. **Does the code run?** (No syntax/runtime/logic errors)
 2. **Does it produce the correct outcome?** (Output matches expectation **strictly** by default)
 3. **Does it use the required constructs?** (e.g., If the lesson teaches `for` loops, a `for` loop is mandatory)
+4. **Does it reject compact code where stepwise style is required?** (Where the one-thing-per-line contract in `.opencode/agents/exercise-generation.md` §3.9 applies, a correct-output one-liner that nests steps — maths or a cast inside `print()`/f-string braces, `int(input())` — must fail an AST style test, mirrored in `student_checker_support.py`)
 
 ### Test Grouping & Granularity
 - Every test must be marked with `@pytest.mark.task(taskno=N)`.
@@ -84,6 +85,8 @@ Tests should use:
 - **Missing construct check**: Tests that only verify output but not the required construct (e.g., accepting hardcoded answers).
 - **Missing negative check**: Modify tasks that don't verify the old value is gone.
 - **Missing input variable check**: Exercises with `input()` that don't verify the variable is used in output.
+- **Missing one-thing-per-line enforcement**: §3.9 applies (debug/modify/gaps by default; make when the prompt states it) but the tests only check output and construct *presence*, so a compact one-liner such as `print(f"Total: {price * amount}")` or `print(int(num) * 2)` passes. Presence assertions (`_has_call(tree, "int")`) never satisfy this — flag as FAIL and require the nested-step AST check from the test creator's Mandatory Rule 4, mirrored in `student_checker_support.py`.
+- **Style check that doesn't bite**: A style test exists but was never shown to fail on compact code. Require the compact-mutation evidence in Validation step 4 below.
 - **Overly loose matching**: Using case-insensitive or whitespace-normalized checks when strict matching is appropriate.
 - **No task marking**: Tests missing `@pytest.mark.task(taskno=N)`.
 
@@ -125,6 +128,8 @@ You must run **all** of these checks:
 
    **Grouping to verify**: The `CHECKS` list must interleave checks by exercise (output check → explanation check for Ex1, then Ex2, …). Batched-by-type ordering (all outputs then all explanations) causes confusing repeated exercise numbers in separate table blocks. Flag this as a **FAIL**.
 
+4. **Compact-mutation check** (where §3.9 applies): Prove the style enforcement bites. Temporarily compress one solution step into a compact one-liner that still produces correct output (e.g. move a calculation into the `print(f"…")` braces, or replace the separate read/cast lines with `int(input())`), run the affected style test, and confirm it **fails** while the behaviour/output test still passes. Restore the expanded solution, re-run, and confirm green. Do not commit the mutated variant. If no style test exists, or it passes on the compact variant, flag a **FAIL** (see Common pitfalls).
+
 ## Output format
 Return a concise verdict:
 - **PASS** (tests are correct and complete)
@@ -149,6 +154,7 @@ For FAIL:
 6. Review the test code against the criteria above.
 7. Run solution-variant verification.
 8. Run student-variant verification to confirm expected failure.
-9. Produce verdict.
+9. Where §3.9 applies, run the compact-mutation check (Validation step 4) and confirm the style test fails on compact-but-correct code; restore the expanded solution afterwards.
+10. Produce verdict.
 
 If the verdict is FAIL, return to `exercise-test-creator` with the full report. Do not attempt to fix the tests yourself unless the issue is trivially small (e.g., a typo or missing import).

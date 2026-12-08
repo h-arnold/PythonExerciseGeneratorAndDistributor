@@ -159,6 +159,28 @@ By default, each tagged cell is executed in isolation. If an exercise explicitly
 
 - Tests should use exercise framework helpers with the canonical `exercise_key`, resolving the notebook path first and then using helpers such as `run_cell_and_capture_output(...)` or `run_cell_with_input(...)` for the tagged cell behaviour under test.
 
+### 3.9 One Thing Per Line
+
+> **📋 Contract:** Every line of exercise code — fenced worked examples, student starter code, and solution cells — performs **exactly one named step**: display a prompt, read input into a variable, cast into a variable, calculate into a variable, print a message, update an accumulator, test a condition, or advance a loop. Steps must never be nested inside each other. This is the canonical definition; summaries in the type guides and reviewer/test agents do not override this wording. **Make-scope:** authored make examples and solutions always follow this contract; make *student tests* enforce it only when the prompt states it (see the test creator's Mandatory Rule 4).
+
+Must not:
+- Nest a read inside a cast or a calculation: no `int(input(...))`, no `input("prompt")` (§2.4), and no `result = int(number_input) + 1` — cast on one line, calculate on the next.
+- Hide maths, casting or a function call inside the output step: no arithmetic or calls inside f-string braces at any stage, and none in `print(...)` arguments except the pre-milestone concatenation exception below. Calculate into a named variable first — `answer = 7 * i` then `print(f"7 x {i} = {answer}")`, never `print(f"7 x {i} = {7 * i}")`.
+- Chain several transformations into one assignment or one expression.
+
+Allowed as single steps:
+- A loop header, including a straightforward stop adjustment: `for i in range(1, count + 1):`.
+- A condition test, including a taught operator inside it: `if number % 2 == 1:`.
+- An accumulator update: `total = total + number`.
+- Interpolating **plain variable names only** in any f-string, printed or assigned — no operations inside the braces anywhere (`message = f"Total: {price * amount}"` is as banned as printing it directly).
+
+F-string milestone:
+- Before f-strings are introduced (early sequence exercises), concatenation with `str()` is the taught method and may be used in `print()`: a concatenation chain whose parts are literals, plain variable names, or `str(plain_name)` — nothing else. No arithmetic, casts or other calls in the chain.
+- **Boundary:** `ex009_sequence_modify_fstrings` solutions are the first code that must use direct f-strings (ex009 teaches the conversion). From ex009 solutions onward — including every corrected `ex010_sequence_debug_fstrings` solution and all later constructs — **every printed message containing a variable must be an f-string passed directly to `print()`** (`print(f"Total: {total}")`). Do not build printed messages with concatenation or `str()` from this boundary onward, in `print()` or in a message variable that is then printed. Literal-only messages stay plain strings, and `print(total)` remains a valid single step. The variable in the braces must already hold its finished value — calculate first, then print.
+- Presented code that exists only to be changed is exempt from the direct-f-string rule: the ex009 "before" concatenation code students convert, and ex010 buggy cells. Their solutions/corrected forms must comply.
+
+Debug exception: a compact line is permitted in a buggy debug cell only where compactness *is* the fault being taught. The corrected code in the solution notebook must still be expanded to one thing per line.
+
 ## 4. Phase 1 — Exercise Authoring Workflow
 
 ### 4.1 Prerequisite: Read the Type-Specific Guide
@@ -225,13 +247,14 @@ Apply the graded cell rules from [Section 3 (General Notebook and Cell Rules)](#
 - Keep each graded cell small (10–20 lines) and focused on a single learning objective.
 - Use meaningful variable names.
 - Apply the WJEC command-word rules from §2.4 where the task naturally implements a WJEC pattern.
+- Write every worked example and starter-code cell one thing per line (§3.9), including the f-string milestone rule.
 - Apply the docstrings policy from §3.6.
 - Follow construct isolation from §2.2.
 - Adhere to the exercise-type-specific number of parts: **10 for Debug/Modify, 3–5 for Make** (see §2.3).
 
 #### Step 5 — Author the Solution Notebook
 
-Once the student notebook is complete, fill in the solution notebook with the correct code for each tagged cell.
+Once the student notebook is complete, fill in the solution notebook with the correct code for each tagged cell. Solution cells must follow the one-thing-per-line contract in §3.9 — expand every read, cast, calculation and print into its own line; do not compress steps into single expressions.
 
 #### Step 6 — Run Quality Gate (Gates A, B, C)
 
@@ -246,6 +269,7 @@ Then use the `subagent` tool with agent ID `exercise-reviewer` to run the **Exer
 - exercise-type compliance (debug/modify/make/gaps format rules)
 - concept sequencing (no later constructs accidentally introduced in prompts/starter code)
 - notebook structure, tags, and metadata (`metadata.language`, `exerciseN` tags)
+- one thing per line (§3.9) in worked examples, starter code, and solution cells, including the f-string milestone rule
 - solution notebook quality and accuracy
 
 Only once both checks pass should you hand off to the teacher.
@@ -280,7 +304,7 @@ uv run python scripts/verify_exercise_quality.py <exercise_key> --construct <con
 Then run the `exercise-reviewer` sub-agent again. This second pass verifies Gates E and F:
 
 - teacher guidance files exist and are filled in (README.md, OVERVIEW.md)
-- solution notebook quality (stepwise examples, no compact one-liners)
+- solution notebook quality (one thing per line per §3.9; no compact one-liners)
 - OrderOfTeaching.md is updated with the new exercise listed
 
 Once both checks pass, the exercise is ready for Phase 2.
@@ -354,6 +378,7 @@ Rules:
 - **Format**: 10 parts for Debug/Modify; 3–5 for Make. Use `exerciseN` tags.
 - **Convention**: Standardise on tagged cells plus output-oriented tests for non-debug exercises; only introduce named functions when the lesson actually teaches them. No docstrings until the Functions construct is reached.
 - **Command words**: New exercises only; use WJEC command words only where the task naturally implements the pattern; write prompts as `print("…")` then `input()`; show entries as `[Input: value]`; use a condition-controlled `while` for rogue values with no `while True` and no `break`.
+- **One thing per line** (§3.9): one named step per line in all exercise code — no nested reads/casts/calculations, no maths or calls inside f-string braces anywhere or in `print()` (pre-milestone concatenation exception aside); from `ex009` solutions onward, variable messages are direct `print(f"…")` with plain variable names only (§3.9 boundary).
 - **Workflow Phase 1**: Scaffold with `scripts/new_exercise.py` → author notebooks → run `exercise-reviewer` → teacher approves → generate supporting docs → run `exercise-reviewer` again.
 - **Workflow Phase 2**: Delegate to `exercise-test-creator` → `exercise-test-reviewer` loop.
 - **Language**: Use British English (e.g. *initialise*, *colour*, *behaviour*).

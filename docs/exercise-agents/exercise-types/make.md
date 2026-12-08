@@ -11,7 +11,8 @@ We normally include three to five make exercises per notebook. Each graded part 
 - explain the task clearly in nearby markdown;
 - state the expected output or behaviour with one or two examples;
 - keep the student work inside a tagged code cell (`exercise1`, `exercise2`, ...);
-- stay within constructs the students have already been taught.
+- stay within constructs the students have already been taught;
+- follow the one-thing-per-line contract in `.opencode/agents/exercise-generation.md` §3.9 in worked examples, starter code and solutions — one named step per line, no maths/casts/calls nested inside `print()` or f-string braces, and direct `print(f"…")` messages with plain variable names from ex009 solutions onward (§3.9 boundary). Authored make code always follows §3.9; student tests enforce it only when the prompt states it.
 
 #### WJEC command words
 

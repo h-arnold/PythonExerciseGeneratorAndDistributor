@@ -135,7 +135,7 @@ For `--parts N`, creates N sets of the above cells.
 
 Initially identical to the student notebook. You should:
 
-- Fill in the exercise cells with correct solutions
+- Fill in the exercise cells with correct solutions, one thing per line (`.opencode/agents/exercise-generation.md` §3.9)
 - Verify tests pass: `uv run python scripts/run_pytest_variant.py --variant solution exercises/<construct>/<exercise_key>/tests/test_<exercise_key>.py -q`
 
 #### 4. Exercise Test File
@@ -159,7 +159,7 @@ After running `new_exercise.py`, follow these two phases. **Phase 2 must not sta
 
 | Step | Action | Go/no-go |
 | --- | --- | --- |
-| 1 | **Author the notebook**: edit `exercises/<construct>/<exercise_key>/notebooks/student.ipynb`. Add context (goal + 1–2 examples). Keep cells tagged correctly (`exercise1`, `exercise2`, etc.). Replace placeholder `print(...)` with starter code or buggy snippet. Each cell must target one learning objective. | — |
+| 1 | **Author the notebook**: edit `exercises/<construct>/<exercise_key>/notebooks/student.ipynb`. Add context (goal + 1–2 examples). Keep cells tagged correctly (`exercise1`, `exercise2`, etc.). Replace placeholder `print(...)` with starter code or buggy snippet. Each cell must target one learning objective. Write examples and starter code one thing per line (`.opencode/agents/exercise-generation.md` §3.9). | — |
 | 2 | **Verify notebook structure** matches the required layout below. | Must match exactly |
 | 3 | **Run quality gate**: invoke the **Exercise Reviewer** (`.opencode/agents/exercise-reviewer.md`) to check Gates A (type compliance), B (sequencing), C (tags/metadata). | PASS or PASS WITH NITS |
 | 4 | **Teacher handoff**: present notebooks (student + solution) to the teacher for review and approval. Ensure `README.md`, `OVERVIEW.md`, and `OrderOfTeaching.md` are in place. | Teacher approves |
@@ -183,7 +183,7 @@ After running `new_exercise.py`, follow these two phases. **Phase 2 must not sta
 | Step | Action | Go/no-go |
 | --- | --- | --- |
 | 5 | **Write tests** in `exercises/<construct>/<exercise_key>/tests/test_<exercise_key>.py`. Replace placeholder assertions with real tests (see pattern below). | All tests pass on solution variant |
-| 6 | **Fill in solution notebook** at `notebooks/solution.ipynb`. Keep same tags. Use stepwise, per-line transformations (avoid compact one-liners). | — |
+| 6 | **Fill in solution notebook** at `notebooks/solution.ipynb`. Keep same tags. Follow one thing per line (`.opencode/agents/exercise-generation.md` §3.9; avoid compact one-liners). | — |
 | 7 | **Verify**: run commands below and confirm green. | All pass |
 
 **Required test criteria:**
