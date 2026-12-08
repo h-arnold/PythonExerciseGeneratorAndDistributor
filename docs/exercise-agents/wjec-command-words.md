@@ -284,6 +284,7 @@ Track new command-word exercises here as they are added. Do not add existing exe
 | ex003_iteration_debug_for_loops | Iteration | debug | *"prompt the user to input…"*, *"output the total of all numbers entered"*, *"output the mean of the readings entered"* |
 | ex005_selection_gaps_recap | Selection | gaps | *"warn the user if the temperature is above 30"*, *"if free entry has been earned, output the free-entry message"*, *"warn the user if the homework has not been handed in"*, *"if a discount has been earned, output the discounted message"* |
 | ex006_selection_make_consolidation | Selection | make | *"warn the user if…"*, *"if a child discount has been earned…"*, *"output the grade…"*, *"if free entry has been earned…"*, *"if a discount has been earned, output the discounted total"*, *"output the total number of coaches needed"*, *"output the total cost of the turf"*, *"output the total cost and the pass type"* |
+| ex004_iteration_modify_while_loops | Iteration | modify | *"output the total…"*, *"warn the user if…"*, *"stop when a rogue value…"*, *"output the mean…"*, *"output the largest…"* |
 
 ## Checklist for new exercises
 
