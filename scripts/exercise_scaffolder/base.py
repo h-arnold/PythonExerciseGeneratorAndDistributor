@@ -1,7 +1,8 @@
 """Abstract base class for exercise scaffolding.
 
-Each exercise type (debug, modify, make, gaps) gets its own concrete subclass
-that inherits from ``ExerciseScaffold`` and overrides the type-specific hooks.
+Each exercise type (debug, modify, make, gaps, refactor) gets its own concrete
+subclass that inherits from ``ExerciseScaffold`` and overrides the
+type-specific hooks.
 """
 
 from __future__ import annotations
@@ -60,8 +61,8 @@ class ExerciseScaffold(ABC):
             ``"student"`` or ``"solution"`` — controls the
             ``PYTUTOR_ACTIVE_VARIANT`` value in the self-check cell.
         exercise_type : str
-            One of ``"debug"``, ``"modify"``, ``"make"``, ``"gaps"`` — used
-            to select the appropriate header instructions.
+            One of ``"debug"``, ``"modify"``, ``"make"``, ``"gaps"``,
+            ``"refactor"`` — used to select the appropriate header instructions.
         """
         cells: list[dict[str, Any]] = []
 
@@ -124,6 +125,15 @@ class ExerciseScaffold(ABC):
                     "- Check whether you got it right by "
                     "[running the self checker](#check-your-work) below. \U0001f447\n",
                 ]
+        elif exercise_type == "refactor":
+            instructions = [
+                "## Instructions\n",
+                "- Run the code in each exercise cell first — it already works\n",
+                "- Refactor the code in place: rewrite it in a more ideal manner\n",
+                "- The output must not change\n",
+                "- Check whether you got it right by "
+                "[running the self checker](#check-your-work) below. \U0001f447\n",
+            ]
         else:
             instructions = [
                 "## Instructions\n",

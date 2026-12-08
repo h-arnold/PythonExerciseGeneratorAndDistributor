@@ -20,7 +20,7 @@ VALID_CONSTRUCTS = {
 }
 
 # Valid exercise types based on CLI_PLAN.md
-VALID_TYPES = {"debug", "modify", "make", "gaps"}
+VALID_TYPES = {"debug", "modify", "make", "gaps", "refactor"}
 
 
 def validate_construct_name(construct: str) -> bool:

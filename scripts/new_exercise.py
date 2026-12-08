@@ -104,7 +104,7 @@ def _validate_and_parse_args() -> argparse.Namespace:
         "--type",
         dest="exercise_type",
         required=True,
-        choices=["debug", "modify", "make", "gaps"],
+        choices=["debug", "modify", "make", "gaps", "refactor"],
         help="Exercise type for the scaffold.",
     )
     parser.add_argument(
@@ -173,6 +173,7 @@ def main() -> int:
         GapsScaffold,
         MakeScaffold,
         ModifyScaffold,
+        RefactorScaffold,
     )
 
     args = _validate_and_parse_args()
@@ -206,6 +207,7 @@ def main() -> int:
         "modify": ModifyScaffold,
         "make": MakeScaffold,
         "gaps": GapsScaffold,
+        "refactor": RefactorScaffold,
     }[args.exercise_type]
     scaffold = scaffold_class(
         title=args.title,

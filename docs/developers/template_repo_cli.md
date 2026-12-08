@@ -323,7 +323,7 @@ Run `gh auth login` and follow the prompts to authenticate.
 Make sure:
 
 - The construct name is spelled correctly (lowercase)
-- The exercise type is valid (`debug`, `modify`, or `make`)
+- The exercise type is valid (`debug`, `modify`, `make`, `gaps`, or `refactor`)
 - Exercises exist for the specified criteria
 
 ### Validation Errors

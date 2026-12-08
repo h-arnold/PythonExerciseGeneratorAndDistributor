@@ -80,6 +80,7 @@ The agent tailors the notebook format depending on the exercise type. You can mi
 | [**Modify**](../exercise-agents/exercise-types/modify.md) | Change working code to meet new requirements |
 | [**Gap-fill**](../exercise-agents/exercise-types/gaps.md) | Write missing lines inside a partially written program |
 | [**Make**](../exercise-agents/exercise-types/make.md) | Write a solution from scratch |
+| [**Refactor**](../exercise-agents/exercise-types/refactor.md) | Rewrite working code in a better way without changing what it does |
 
 ---
 

@@ -82,14 +82,15 @@ To achieve the best possible understanding, students are given exercises that fo
 - Modify existing code to achieve something different
 - Fill in missing lines inside a partially written program (gap-fill)
 - Make new code using the constructs to achieve something new.
+- Refactor working code to a more ideal manner without changing what it does (introduced alongside functions and procedures; ask for it when a focus is appropriate — there is no fixed construct placement)
 
 In all cases, exercises should start simple, requiring only single changes and then gradually increase in difficulty.
 
 > **⚠️ Important:** These exercises are designed for students aged 14–18 who are in school and learning Python for the first time. They will require more instruction, more scaffolding, and more practice than mature adult learners. Pace the difficulty accordingly — early exercises should be very explicit and forgiving, with complexity introduced in small, manageable increments.
 
-A standard notebook will usually only contain one type of activity (debug, modify, gaps, or make). The number of tagged cells depends on exercise type:
+A standard notebook will usually only contain one type of activity (debug, modify, gaps, make, or refactor). The number of tagged cells depends on exercise type:
 
-- **Debug / Modify**: 10 parts (`exercise1` through `exercise10`).
+- **Debug / Modify / Refactor**: 10 parts (`exercise1` through `exercise10`). For refactor, use fewer only when the teacher explicitly asks for a shorter set.
 - **Make**: 3–5 parts.
 - **Gap-fill**: follows the same convention as the nearest analogous type; keep the count realistic for the construct.
 
@@ -191,6 +192,7 @@ Debug exception: a compact line is permitted in a buggy debug cell only where co
 - For a modify exercise: open and follow `docs/exercise-agents/exercise-types/modify.md`.
 - For a make exercise: open and follow `docs/exercise-agents/exercise-types/make.md`.
 - For a gap-fill exercise: open and follow `docs/exercise-agents/exercise-types/gaps.md`.
+- For a refactor exercise: open and follow `docs/exercise-agents/exercise-types/refactor.md`.
 
 If the required guide is missing or cannot be read, the agent must stop and ask for clarification before proceeding.
 
@@ -250,7 +252,7 @@ Apply the graded cell rules from [Section 3 (General Notebook and Cell Rules)](#
 - Write every worked example and starter-code cell one thing per line (§3.9), including the f-string milestone rule.
 - Apply the docstrings policy from §3.6.
 - Follow construct isolation from §2.2.
-- Adhere to the exercise-type-specific number of parts: **10 for Debug/Modify, 3–5 for Make** (see §2.3).
+- Adhere to the exercise-type-specific number of parts: **10 for Debug/Modify/Refactor, 3–5 for Make** (see §2.3).
 
 #### Step 5 — Author the Solution Notebook
 
@@ -266,7 +268,7 @@ uv run python scripts/verify_exercise_quality.py <exercise_key> --construct <con
 
 Then use the `subagent` tool with agent ID `exercise-reviewer` to run the **Exercise Reviewer** sub-agent. The reviewer checks:
 
-- exercise-type compliance (debug/modify/make/gaps format rules)
+- exercise-type compliance (debug/modify/make/gaps/refactor format rules)
 - concept sequencing (no later constructs accidentally introduced in prompts/starter code)
 - notebook structure, tags, and metadata (`metadata.language`, `exerciseN` tags)
 - one thing per line (§3.9) in worked examples, starter code, and solution cells, including the f-string milestone rule
@@ -375,7 +377,7 @@ Rules:
 
 - **Always read the necessary instructions**: Always open and read (`read` tool) the entire set of instructions for a given coding exercise type.
 - **Pedagogy**: Use only previously taught constructs. Follow the progression: Sequence → Selection → Iteration → Data Types → Lists → Dictionaries → Functions → File Handling → Exception Handling → Libraries → OOP.
-- **Format**: 10 parts for Debug/Modify; 3–5 for Make. Use `exerciseN` tags.
+- **Format**: 10 parts for Debug/Modify/Refactor; 3–5 for Make. Use `exerciseN` tags.
 - **Convention**: Standardise on tagged cells plus output-oriented tests for non-debug exercises; only introduce named functions when the lesson actually teaches them. No docstrings until the Functions construct is reached.
 - **Command words**: New exercises only; use WJEC command words only where the task naturally implements the pattern; write prompts as `print("…")` then `input()`; show entries as `[Input: value]`; use a condition-controlled `while` for rogue values with no `while True` and no `break`.
 - **One thing per line** (§3.9): one named step per line in all exercise code — no nested reads/casts/calculations, no maths or calls inside f-string braces anywhere or in `print()` (pre-milestone concatenation exception aside); from `ex009` solutions onward, variable messages are direct `print(f"…")` with plain variable names only (§3.9 boundary).

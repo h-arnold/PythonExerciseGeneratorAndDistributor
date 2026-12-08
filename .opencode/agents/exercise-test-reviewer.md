@@ -44,6 +44,7 @@ Also read the exercise-type guide relevant to this exercise:
 - Modify: `docs/exercise-agents/exercise-types/modify.md`
 - Make: `docs/exercise-agents/exercise-types/make.md`
 - Gap-fill: `docs/exercise-agents/exercise-types/gaps.md`
+- Refactor: `docs/exercise-agents/exercise-types/refactor.md`
 
 ## Gate D — Tests
 
@@ -80,12 +81,12 @@ Tests should use:
 - Helper modules in `exercises/<construct>/<exercise_key>/tests/` for expected outputs rather than hard-coding
 
 ### Common pitfalls to flag
-- **Missing `student_checker_support.py`**: Exercise has no self-check verification module. The generic fallback silently passes logic bugs. This is a blocking FAIL for debug, modify, and gaps exercises.
+- **Missing `student_checker_support.py`**: Exercise has no self-check verification module. The generic fallback silently passes logic bugs. This is a blocking FAIL for debug, modify, gaps, and refactor exercises.
 - **Batched `CHECKS` ordering**: Output checks and explanation checks are grouped by type instead of interleaved by exercise. Causes confusing repeated exercise numbers in the self-check table.
 - **Missing construct check**: Tests that only verify output but not the required construct (e.g., accepting hardcoded answers).
 - **Missing negative check**: Modify tasks that don't verify the old value is gone.
 - **Missing input variable check**: Exercises with `input()` that don't verify the variable is used in output.
-- **Missing one-thing-per-line enforcement**: §3.9 applies (debug/modify/gaps by default; make when the prompt states it) but the tests only check output and construct *presence*, so a compact one-liner such as `print(f"Total: {price * amount}")` or `print(int(num) * 2)` passes. Presence assertions (`_has_call(tree, "int")`) never satisfy this — flag as FAIL and require the nested-step AST check from the test creator's Mandatory Rule 4, mirrored in `student_checker_support.py`.
+- **Missing one-thing-per-line enforcement**: §3.9 applies (debug/modify/gaps/refactor by default; make when the prompt states it) but the tests only check output and construct *presence*, so a compact one-liner such as `print(f"Total: {price * amount}")` or `print(int(num) * 2)` passes. Presence assertions (`_has_call(tree, "int")`) never satisfy this — flag as FAIL and require the nested-step AST check from the test creator's Mandatory Rule 4, mirrored in `student_checker_support.py`.
 - **Style check that doesn't bite**: A style test exists but was never shown to fail on compact code. Require the compact-mutation evidence in Validation step 4 below.
 - **Overly loose matching**: Using case-insensitive or whitespace-normalized checks when strict matching is appropriate.
 - **No task marking**: Tests missing `@pytest.mark.task(taskno=N)`.
@@ -106,6 +107,7 @@ You must run **all** of these checks:
    Expected failure modes:
    - For debug: buggy student code should fail behaviour tests.
    - For modify/make/gaps: incomplete/placeholder code should fail behaviour tests.
+   - For refactor: the starter code already produces the correct output, so output-only tests pass on the untouched notebook — a FAIL (initial-failure rule). Behaviour tests must combine the structural AST condition with the unchanged output (following the ex003 pure-refactor precedent), and parameterised functions should additionally be probed with novel arguments via `exec_tagged_code()`.
 
 3. **Self-check cell must exist and be correct** (mandatory):
    Verify `tests/student_checker_support.py` exists and works against both variants:

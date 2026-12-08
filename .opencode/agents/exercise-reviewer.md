@@ -52,6 +52,7 @@ Always open and follow the relevant exercise-type guide **in full** before revie
 - Modify: `docs/exercise-agents/exercise-types/modify.md`
 - Make: `docs/exercise-agents/exercise-types/make.md`
 - Gap-fill: `docs/exercise-agents/exercise-types/gaps.md`
+- Refactor: `docs/exercise-agents/exercise-types/refactor.md`
 
 Also keep these repo rules in mind:
 - Tag-based extraction: the exercise framework runtime uses `cell.metadata.tags`.
@@ -106,6 +107,14 @@ Check new exercises against [WJEC Algorithm Command Words](../../docs/exercise-a
 - Gap complexity escalates deliberately across the exercise: earlier parts have one missing line; later parts have multiple lines or revisit prior constructs alongside the new one.
 - Solution notebook mirrors the tag structure with all gaps resolved.
 
+### Refactor exercises
+- The starter code in each tagged `exerciseN` cell **runs correctly** and produces the expected output before any edit — a crashing or wrong-output starter is a debug exercise, not refactor.
+- Each part targets exactly **one smell** (meaningful names, magic numbers → constants, duplication, hard-coded values → parameters, and so on); the rest of the starter code is exemplary.
+- Exercise titles are neutral (the program's purpose), but the task **does** name the required end state precisely — prescribed names/signatures and required absences. This is the deliberate exception to the "must not reveal the technique" rule above: tests grade structure, so an unannounced structural requirement is a FAIL, as is a task that does not state the output must not change.
+- There are **no `explanationN` cells** in refactor notebooks; reflection cells belong to debug. Flag any `explanationN` tag in a refactor notebook.
+- Expected output shown is the **unchanged** output of the original program.
+- Solution cells are fully refactored and follow §3.9.
+
 ## Gate B — Sequencing / concept progression
 Use the construct ordering:
 1. Sequence
@@ -149,7 +158,7 @@ If you find a progression violation:
 - Propose the smallest change that removes the advanced concept.
 
 **Automation helper:** run the repo script to catch common progression slips:
-`uv run python scripts/verify_exercise_quality.py <exercise_key> --construct <construct> --type <debug|modify|make|gaps> --skip-empty-checks`
+`uv run python scripts/verify_exercise_quality.py <exercise_key> --construct <construct> --type <debug|modify|make|gaps|refactor> --skip-empty-checks`
 
 The scanner reports a later construct only where it is **executable** in a tagged `exerciseN` code cell, on either the student or the solution notebook. Comment text, ordinary string literals and f-string literal text are ignored (an f-string replacement expression is still scanned), and a tagged debug cell that does not parse is still scanned rather than skipped. One consequence of that rule: prose left inside an **unterminated** string literal in a broken debug cell is not reported, and neither is any code after it in that cell — check the solution notebook, whose cells must parse, before ruling a construct out. `int(`, `float(` and `str(` casting is a documented prerequisite for the `sequence` and `selection` constructs — it is taught in sequence ex006/ex007 and the selection strand compares values read from `input()` — so it is never a violation there; every other later construct stays flagged.
 
@@ -167,7 +176,7 @@ Note: existing notebooks may also include a top-level `id` field on cells; prese
 
 When reviewing saved notebook outputs, distinguish stale stored tracebacks from live runtime failures.
 
-**Automation helper:** `uv run python scripts/verify_exercise_quality.py <exercise_key> --type <debug|modify|make|gaps> --skip-empty-checks`
+**Automation helper:** `uv run python scripts/verify_exercise_quality.py <exercise_key> --type <debug|modify|make|gaps|refactor> --skip-empty-checks`
 
 ## Gate E — Teacher guidance and solution quality
 Verify teacher materials exist and are useful (this is a Pass 2 check, run after supporting docs are generated):
@@ -180,7 +189,7 @@ Verify teacher materials exist and are useful (this is a Pass 2 check, run after
 
 Also verify the canonical solution notebook mirror is accurate and is a good teacher reference:
 - For debug: it's OK (and encouraged) to include extra teacher-facing markdown explaining the bug(s) and correct fix.
-- For modify/make: solution cells should be clean and not use unnecessary advanced tricks.
+- For modify/make/refactor: solution cells should be clean and not use unnecessary advanced tricks.
 - Solution cells **must** follow the one-thing-per-line contract (`.opencode/agents/exercise-generation.md` §3.9) so learners can follow variable state changes. Compact one-liners that combine steps — reading, casting, computing and printing in a single expression (e.g., `print("Next year you will be " + str(int(input()) + 1))`, or maths hidden in an f-string such as `print(f"Total: {price * amount}")`) — are a **FAIL**: quote the line, state which steps it nests, and give the expanded form as the minimal fix.
 - Scan procedure for the contract (apply in Gate A to worked examples/starter code and here to solution cells): for each code line, check for (0) `input()` called with an argument in new exercises (§2.4 — also covered by the WJEC prompt check above); (1) a call nested inside another call's arguments (`int(input())`, `str(x + 1)` inside `print()`) — except pre-milestone `str(plain_name)` inside an allowed concatenation chain in `print()`; (2) any operation inside f-string braces **anywhere in the cell**, printed or assigned — every `FormattedValue` must be a plain variable name — and any `BinOp`/`Call`/`UnaryOp` in a `print()` argument (including keyword arguments), except that same pre-milestone concatenation chain (literals, plain names, `str(plain_name)`); from the §3.9 boundary onward no such chain is allowed anywhere; (3) an assignment (including annotated/augmented forms) whose value contains both a `BinOp` and a `Call` — or, for augmented assignment, any `Call` (`result = int(number_input) + 1`, `total += int(number_input)`) — except a pre-milestone allowed concatenation chain building a message; post-milestone, also flag a printed message built in a variable first (`msg = f"Total: {total}"` then `print(msg)`), exempting self-referential accumulators (`line = line + "*"`). Note the AST cannot distinguish a numeric `a + b` from concatenation — judge pre-milestone operands from context. Do not flag the allowed single steps listed in §3.9 (loop headers, condition tests, accumulator updates, plain-variable interpolation).
 
@@ -188,7 +197,7 @@ Also verify the canonical solution notebook mirror is accurate and is a good tea
 The exercise must be listed in the construct-level teaching order file:
 - `exercises/<construct>/OrderOfTeaching.md`
 
-**Automation helper:** `uv run python scripts/verify_exercise_quality.py <exercise_key> --type <debug|modify|make|gaps> --skip-empty-checks`
+**Automation helper:** `uv run python scripts/verify_exercise_quality.py <exercise_key> --type <debug|modify|make|gaps|refactor> --skip-empty-checks`
 
 ## Output format (what you report back)
 Return a concise verdict:

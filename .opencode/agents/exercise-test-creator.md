@@ -48,6 +48,7 @@ Your job is to write tests that accurately assess whether a student has achieved
    - Modify: `docs/exercise-agents/exercise-types/modify.md`
    - Make: `docs/exercise-agents/exercise-types/make.md`
    - Gap-fill: `docs/exercise-agents/exercise-types/gaps.md`
+   - Refactor: `docs/exercise-agents/exercise-types/refactor.md`
 
 4. Read the student notebook and solution notebook to understand the expected behaviour.
 5. Read the supporting docs (README.md, OVERVIEW.md) for teacher context on common misconceptions.
@@ -76,7 +77,7 @@ Follow the **"Task Completion"** testing model:
 Most exercises are designed to teach specific constructs. Enforce them.
 
 - **Enforce the lesson construct**: If the lesson covers Iteration, code that manually prints 10 times instead of looping is **incorrect**.
-- **Enforce stepwise style where the exercise requires it**: If the prompt or starter code requires one thing per line (`.opencode/agents/exercise-generation.md` §3.9 — the default for debug/modify/gaps, and for make tasks only when the prompt states it), tests must reject compact submissions **even when the output is correct**. Checking that a construct is merely present (e.g. an `int()` call exists somewhere) never satisfies this.
+- **Enforce stepwise style where the exercise requires it**: If the prompt or starter code requires one thing per line (`.opencode/agents/exercise-generation.md` §3.9 — the default for debug/modify/gaps/refactor, and for make tasks only when the prompt states it), tests must reject compact submissions **even when the output is correct**. Checking that a construct is merely present (e.g. an `int()` call exists somewhere) never satisfies this.
 - **Use AST checks**: Verify that the required syntax (`for`, `if`, etc.) is present, and that no step is nested inside another where §3.9 applies (see Mandatory Rule 4).
 - **Student notebook tests must fail before being attempted**: All tests must fail against the unmodified student notebook.
 - **Allow flexibility in "Make" tasks**: "Make" tasks are strictly about the outcome; be more permissive with implementation details.
@@ -427,7 +428,7 @@ Where Mandatory Rule 4 applies, also prove the style test bites: temporarily com
 
 Every exercise **must** ship a `tests/student_checker_support.py` module alongside the canonical test file. This module powers the self-check cell (`run_notebook_checks('<exercise_key>')`) that students see before running pytest.
 
-**Why this is mandatory**: The generic fallback only verifies execution success (no crashes). It cannot detect logic bugs that produce wrong-but-crash-free output — a common scenario in debug, modify, and gaps exercises. Without this module, buggy student code can show 🟢 OK in the self-check, misleading students into thinking their work is correct.
+**Why this is mandatory**: The generic fallback only verifies execution success (no crashes). It cannot detect logic bugs that produce wrong-but-crash-free output — a common scenario in debug, modify, gaps, and refactor exercises — and for refactor it is worse: the generic fallback (and any output-only check) shows 🟢 OK on the *untouched* starter code, because the original already produces the expected output. Refactor tests and checker rows must therefore combine the structural AST condition with the unchanged-output check so unrefactored code fails. Without this module, buggy student code can show 🟢 OK in the self-check, misleading students into thinking their work is correct.
 
 #### Module structure
 

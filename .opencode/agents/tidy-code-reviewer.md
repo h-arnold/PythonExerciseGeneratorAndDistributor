@@ -66,7 +66,7 @@ You are the post-change reviewer for PythonExerciseGeneratorAndDistributor. Veri
   - Use the student variant only when the review needs to confirm classroom failure behaviour.
   - `PYTUTOR_ACTIVE_VARIANT` is the runtime contract for downstream selection.
 - Use `uv run ruff check` and `uv run ruff format` for linting and formatting.
-- Use `uv run --with pyright pyright <paths>` when typing diagnostics are relevant.
+- Use `uv run --with 'pyright[nodejs]' pyright <paths>` when typing diagnostics are relevant (the `[nodejs]` extra bundles the Node runtime pyright needs in node-less environments).
 - Do not treat expected student-variant failures as defects.
 - Do not rely on generated files, packaging outputs, or flattened mirrors as source-of-truth authoring surfaces.
 - Any behavioural change should be reflected in the relevant docs or docstrings.
