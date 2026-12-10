@@ -142,7 +142,7 @@ only:
   cast.
 
 The waiver is narrow: iteration, exceptions, and every other later construct
-(lists, dictionaries, functions, file handling, libraries, oop) stay exactly as
+(lists, dictionaries, subroutines, file handling, libraries, oop) stay exactly as
 strict as before.
 
 > **📋 Verdict policy:** a progression finding is a prompt for review, not an

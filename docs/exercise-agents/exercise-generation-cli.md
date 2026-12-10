@@ -89,7 +89,7 @@ The generated `exercise_key` is `exNNN_<construct>_<type>_<slug>`, so a modify e
 
 Relevant metadata values:
 
-- **CONSTRUCT**: `sequence`, `selection`, `iteration`, `data_types`, `lists`, `dictionaries`, `functions`, `file_handling`, `exceptions`, `libraries`, `oop`
+- **CONSTRUCT**: `sequence`, `selection`, `iteration`, `data_types`, `lists`, `dictionaries`, `subroutines`, `file_handling`, `exceptions`, `libraries`, `oop`
 - **TYPE**: `debug`, `modify`, `make`, `gaps`, `refactor`
 
 Created files:

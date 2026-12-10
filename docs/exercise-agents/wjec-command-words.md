@@ -90,11 +90,11 @@ Rules:
 - Use `while <condition>:`.
 - Do **not** use `while True:`.
 - Do **not** use `break`. The loop condition should be the single, visible exit.
-- Read once before the loop, and read again at the end of the loop body. The repeated read is deliberate: helper functions are not available until the Functions construct.
+- Read once before the loop, and read again at the end of the loop body. The repeated read is deliberate: helper functions are not available until the Subroutines construct.
 - Do **not** process the sentinel value. Read it, test it, and leave the loop without adding it to the total.
 - Introduce rogue-value exercises only after `while` loops have been taught in the Iteration strand.
 
-> **ℹ️ Note:** the repeated prompt/read block is intentional duplication. Replacing it with a helper function would introduce the Functions construct too early.
+> **ℹ️ Note:** the repeated prompt/read block is intentional duplication. Replacing it with a helper function would introduce the Subroutines construct too early.
 
 ## Command word register
 
@@ -285,7 +285,8 @@ Track new command-word exercises here as they are added. Do not add existing exe
 | ex006_selection_make_consolidation | Selection | make | *"warn the user if…"*, *"if a child discount has been earned…"*, *"output the grade…"*, *"if free entry has been earned…"*, *"if a discount has been earned, output the discounted total"*, *"output the total number of coaches needed"*, *"output the total cost of the turf"*, *"output the total cost and the pass type"* |
 | ex003_iteration_modify_while_loops | Iteration | modify | *"output the total…"*, *"warn the user if…"*, *"stop when a rogue value…"*, *"output the mean…"*, *"output the largest…"* |
 | ex006_iteration_make_for_and_while | Iteration | make | *"prompt the user to input…"*, *"accept the input of…"*, *"output the total…"*, *"output the mean…"*, *"warn the user if…"*, *"stop when a rogue value (-1) is entered…"*, *"output the largest…"* |
-| ex001_functions_modify_basics | Functions | modify | *"prompt the user to input…"* |
+| ex001_subroutines_modify_basics | Subroutines | modify | *"prompt the user to input…"* |
+| ex001_subroutines_refactor_procedures_and_functions | Subroutines | refactor | *"output the total…"*, *"warn the user if…"*, *"output the grade…"*, *"prompt the user to input…"*, *"output the mean…"*, *"if a discount has been earned…"*, *"stop when a rogue value (-1) is entered…"* |
 
 ## Checklist for new exercises
 

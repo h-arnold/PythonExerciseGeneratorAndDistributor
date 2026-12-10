@@ -27,9 +27,9 @@ class TestValidateConstructName:
         """Test validation of valid construct 'iteration'."""
         assert validate_construct_name("iteration") is True
 
-    def test_validate_valid_construct_functions(self) -> None:
-        """Test validation of valid construct 'functions'."""
-        assert validate_construct_name("functions") is True
+    def test_validate_valid_construct_subroutines(self) -> None:
+        """Test validation of valid construct 'subroutines'."""
+        assert validate_construct_name("subroutines") is True
 
     def test_validate_invalid_construct(self) -> None:
         """Test validation rejects invalid construct."""
