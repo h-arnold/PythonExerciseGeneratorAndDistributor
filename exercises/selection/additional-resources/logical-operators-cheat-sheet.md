@@ -1,6 +1,6 @@
 # Logical Operators (AND, OR, NOT) Cheat Sheet
 
-### 1. What Are Logical Operators?
+## 1. What Are Logical Operators?
 
 A comparison such as `age >= 11` asks one true-or-false question. Logical operators join two or more of these questions into a bigger condition:
 
@@ -27,6 +27,7 @@ The whole condition is true only when **both** sides are true:
 | False       | False       | **False**                 |
 
 **What happens with different values:**
+
 - Age `14` → both sides true → prints "You can join the club!"
 - Age `20` → second side false → nothing is printed
 - Age `8` → first side false → nothing is printed
@@ -48,6 +49,7 @@ The whole condition is true when **at least one** side is true (both being true 
 | False               | False             | **False**          |
 
 **What happens with different values:**
+
 - Day `"Sunday"` → second side true → prints "Lie-in day!"
 - Day `"Saturday"` → first side true → prints "Lie-in day!"
 - Day `"Monday"` → both sides false → nothing is printed
@@ -70,6 +72,7 @@ else:
 | 72      | True          | **False**           |
 
 Key rules:
+
 - The behaviour is identical to writing the check the other way round (`score < 50` here) — only the wording changes.
 - Always put brackets around the question being flipped: `not (age < 5)` is much easier to read than `not age < 5`.
 
@@ -87,6 +90,7 @@ else:
 ```
 
 **How it works:**
+
 1. The program asks for the age, converts it to an integer, and stores it in `age`.
 2. The `if` asks two questions at once: is `age` 11 or older, **and** is `age` 16 or younger?
 3. If the user types `14`, both questions are true, so `"In range: age 14 fits the club"` is printed.
@@ -106,7 +110,8 @@ else:
 ```
 
 **Expected output** (when the user types `20`):
-```
+
+```text
 Enter your age: 20
 Out of range: age 20 does not fit
 ```
@@ -124,6 +129,7 @@ else:
 ```
 
 **How it works:**
+
 1. The program asks for the day and stores it in `day`.
 2. The `if` asks whether `day` is Saturday **or** Sunday — either answer counts.
 3. If the user types `"Sunday"`, the second question is true, so `"Weekend! Sunday is a lie-in day"` is printed.
@@ -145,6 +151,7 @@ else:
 ```
 
 **How it works:**
+
 1. The program reads the age (converting it to an integer) and the scared answer separately — one action per line.
 2. The `if` needs two things together: old enough, **and** not scared.
 3. Age `12` with `"no"` → old enough is true and `not (scared == "yes")` is true → `"Come in! Age 12, scared no"`.
@@ -170,6 +177,7 @@ else:
 ```
 
 **How it works:**
+
 1. The brackets are checked first: is the spend high enough, **or** is the visitor senior?
 2. Then `and` combines that answer with membership: members **plus** one qualifying extra get the discount.
 3. `yes`, `10`, `20` → member but neither extra → `"Full price. Spend £10, age 20"`.

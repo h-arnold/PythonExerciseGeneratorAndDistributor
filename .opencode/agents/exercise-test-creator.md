@@ -48,6 +48,7 @@ Your job is to write tests that accurately assess whether a student has achieved
    - Modify: `docs/exercise-agents/exercise-types/modify.md`
    - Make: `docs/exercise-agents/exercise-types/make.md`
    - Gap-fill: `docs/exercise-agents/exercise-types/gaps.md`
+   - Refactor: `docs/exercise-agents/exercise-types/refactor.md`
 
 4. Read the student notebook and solution notebook to understand the expected behaviour.
 5. Read the supporting docs (README.md, OVERVIEW.md) for teacher context on common misconceptions.
@@ -61,6 +62,7 @@ Follow the **"Task Completion"** testing model:
 1. **Does the code run?** (No syntax/runtime/logic errors)
 2. **Does it produce the correct outcome?** (Output matches expectation **strictly** by default)
 3. **Does it use the required constructs?** (e.g., If the lesson teaches `for` loops, a `for` loop is mandatory)
+4. **Does it keep one thing per line where §3.9 applies?** (Compact-but-correct code that nests steps must fail a style test — see Mandatory Rule 4)
 
 ## Core Testing Rules
 
@@ -75,7 +77,8 @@ Follow the **"Task Completion"** testing model:
 Most exercises are designed to teach specific constructs. Enforce them.
 
 - **Enforce the lesson construct**: If the lesson covers Iteration, code that manually prints 10 times instead of looping is **incorrect**.
-- **Use AST checks**: Verify that the required syntax (`for`, `if`, etc.) is present.
+- **Enforce stepwise style where the exercise requires it**: If the prompt or starter code requires one thing per line (`.opencode/agents/exercise-generation.md` §3.9 — the default for debug/modify/gaps/refactor, and for make tasks only when the prompt states it), tests must reject compact submissions **even when the output is correct**. Checking that a construct is merely present (e.g. an `int()` call exists somewhere) never satisfies this.
+- **Use AST checks**: Verify that the required syntax (`for`, `if`, etc.) is present, and that no step is nested inside another where §3.9 applies (see Mandatory Rule 4).
 - **Student notebook tests must fail before being attempted**: All tests must fail against the unmodified student notebook.
 - **Allow flexibility in "Make" tasks**: "Make" tasks are strictly about the outcome; be more permissive with implementation details.
 
@@ -113,6 +116,19 @@ When an exercise uses a WJEC command word, test the behaviour the phrase implies
 - **Rogue value** → include the sentinel in the input list and assert it is excluded from the result.
 - Keep prompt text and input cases in the exercise-local `expectations.py`; do not duplicate them in the test file.
 
+**Rule 4: Enforce one thing per line where the exercise requires it**
+
+Where §3.9 applies (see §2 above), add an AST style test per affected part that rejects nested steps, using `extract_tagged_code` + `ast` on the tagged cell:
+
+- Reject `input()` called with an argument in new exercises (`input("…")` is banned by §2.4/§3.9 — prompts are a separate `print()` line).
+- Reject a call nested inside another call's arguments (`int(input())`, `str(x + 1)` inside `print()`).
+- Reject any operation inside f-string braces **anywhere in the cell**, printed or assigned first (`message = f"Total: {price * amount}"` then `print(message)` must fail just as printing it directly does) — every `FormattedValue` must be a plain `Name`. Reject any `BinOp`, `Call` or `UnaryOp` in a `print()` argument (including keyword arguments such as `sep=`), subject to the single pre-milestone exception below.
+- Reject an assignment whose value contains both a `BinOp` and a `Call` (`result = int(number_input) + 1`, `total = total + int(number_input)`), subject to the same exception; likewise reject an augmented assignment whose value contains a call (`total += int(number_input)`). A lone cast (`num = int(number_input)`) and a lone calculation (`result = num * 2`) each pass. Post-milestone, also reject building a printed message in a variable first (`msg = "Hello " + name` or `msg = f"Total: {total}"`, then `print(msg)`) — printed messages are direct `print(f"…")`; self-referential accumulators (`line = line + "*"`) are exempt.
+
+Pre-/post-milestone handling: pass `fstrings_taught` to the helper (see Test File Structure). Before the §3.9 boundary (`ex009` solutions onward), one pattern is allowed in `print()` and in message-building assignments: a concatenation chain of literals, plain names and `str(plain_name)` — and nothing else. From the boundary onward that exception disappears: no `+`/`str()` message-building anywhere, and printed variable messages are direct `print(f"…")`. Calculate into a named variable first, then print that variable (directly or by plain name in an f-string). Note: pre-milestone, the AST cannot distinguish a numeric `a + b` from string concatenation — the reviewer judges from context whether the operands are message parts.
+
+Do not flag the allowed single steps from §3.9 (loop headers, condition tests, accumulator updates, plain-variable f-string interpolation). Presence-only assertions such as "an `int()` call exists" do **not** satisfy this rule: `print(int(num) * 2)` must fail both the style test and — via the round-trip in Verification — be shown to do so.
+
 ### 5. Test Grouping & Granularity
 
 - Every test must be marked with `@pytest.mark.task(taskno=N)`.
@@ -145,7 +161,8 @@ Ask these questions in order:
 2. **Does it modify existing code?** → YES = Add negative assertion (old value absent)
 3. **Does output format matter (exact whitespace/punctuation)?** → YES = Add formatting test
 4. **Does it accept input?** → YES = Check prompt text + variable usage
-5. **Does it produce output?** → YES = Add logic test
+5. **Does §3.9 apply to this exercise?** → YES = Add the one-thing-per-line AST style test (Mandatory Rule 4) and mirror it in `student_checker_support.py`
+6. **Does it produce output?** → YES = Add logic test
 
 ## Common Missing Test Patterns
 
@@ -154,11 +171,14 @@ Ask these questions in order:
 **Exercise:** Cast the input to int and multiply by 2
 
 ```python
-# Student code
-num = input()
-print(int(num) * 2)
+# Student code in the required stepwise style (one thing per line, §3.9):
+number_input = input()
+num = int(number_input)
+result = num * 2
+print(result)
 
-# Inadequate test (only checks output):
+# Inadequate test (only checks output — also accepts the one-liner
+# print(int(num) * 2), which nests the cast and maths inside print):
 @pytest.mark.task(taskno=1)
 def test_exercise1_logic():
     output = run_with_input(["5"])
@@ -175,6 +195,11 @@ def test_exercise1_construct():
     tree = _ast(1)
     assert _has_call(tree, "int")  # Required cast is present
     assert _has_binop(tree, ast.Mult)  # Multiplication is used
+
+@pytest.mark.task(taskno=1)
+def test_exercise1_one_thing_per_line():
+    tree = _ast(1)
+    _assert_one_thing_per_line(tree, fstrings_taught=True)  # No nested steps (Rule 4); pass True from the §3.9 boundary onward, omit it only for pre-milestone exercises
 ```
 
 ### Missing Input Variable Check
@@ -272,6 +297,96 @@ def _has_binop(tree: ast.AST, op_type: type) -> bool:
     return False
 
 
+def _assert_one_thing_per_line(tree: ast.AST, *, fstrings_taught: bool = False) -> None:
+    """Reject nested steps (§3.9). Pass fstrings_taught=True from the §3.9
+    boundary (ex009 solutions onward); before it, a concatenation chain of
+    literals, plain names and str(plain_name) in print()/message-building
+    assignments is allowed. Everything else nested must fail. Note: the
+    template cannot distinguish a numeric Add of names from string
+    concatenation (identical AST) — judge pre-milestone operands in context."""
+    def _is_plain_str_call(node: ast.AST) -> bool:
+        return (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "str"
+            and len(node.args) == 1
+            and isinstance(node.args[0], ast.Name)
+            and not node.keywords
+        )
+
+    def _is_allowed_concat(node: ast.AST) -> bool:
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            return _is_allowed_concat(node.left) and _is_allowed_concat(node.right)
+        return isinstance(node, (ast.Constant, ast.Name)) or _is_plain_str_call(node)
+
+    printed_names = {
+        part.id
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "print"
+        for arg in node.args
+        for part in ast.walk(arg)
+        if isinstance(part, ast.Name)
+    }
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.JoinedStr):
+            for part in node.values:
+                if isinstance(part, ast.FormattedValue):
+                    assert isinstance(part.value, ast.Name)
+        if isinstance(node, ast.Call):
+            is_input = isinstance(node.func, ast.Name) and node.func.id == "input"
+            if is_input:
+                assert not node.args and not node.keywords
+            is_print = isinstance(node.func, ast.Name) and node.func.id == "print"
+            for arg in node.args:
+                for part in ast.walk(arg):
+                    if isinstance(part, ast.Call):
+                        allowed = (
+                            not fstrings_taught and is_print and _is_plain_str_call(part)
+                        )
+                        assert allowed
+            for keyword in node.keywords:
+                assert all(
+                    not isinstance(part, ast.Call) for part in ast.walk(keyword.value)
+                )
+            if is_print:
+                for arg in node.args:
+                    if fstrings_taught:
+                        assert all(
+                            not isinstance(part, (ast.BinOp, ast.Call, ast.UnaryOp))
+                            for part in ast.walk(arg)
+                        )
+                    else:
+                        assert _is_allowed_concat(arg) or isinstance(arg, ast.JoinedStr)
+                for keyword in node.keywords:
+                    assert isinstance(keyword.value, (ast.Constant, ast.Name))
+        if isinstance(node, ast.AugAssign):
+            assert all(not isinstance(part, ast.Call) for part in ast.walk(node.value))
+        if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
+            has_binop = any(isinstance(part, ast.BinOp) for part in ast.walk(node.value))
+            has_call = any(isinstance(part, ast.Call) for part in ast.walk(node.value))
+            if has_binop and has_call:
+                assert not fstrings_taught and _is_allowed_concat(node.value)
+            target = node.targets[0] if isinstance(node, ast.Assign) else node.target
+            if fstrings_taught and isinstance(target, ast.Name) and target.id in printed_names:
+                self_referential = isinstance(node.value, ast.BinOp) and any(
+                    isinstance(part, ast.Name) and part.id == target.id
+                    for part in ast.walk(node.value)
+                )
+                is_string_concat = (
+                    isinstance(node.value, ast.BinOp)
+                    and isinstance(node.value.op, ast.Add)
+                    and any(
+                        isinstance(part, ast.Constant) and isinstance(part.value, str)
+                        for part in ast.walk(node.value)
+                    )
+                )
+                if not self_referential:
+                    assert not isinstance(node.value, ast.JoinedStr) and not is_string_concat
+
+
 @pytest.mark.parametrize(
     ("tag", "expected"),
     [
@@ -307,11 +422,13 @@ uv run python scripts/run_pytest_variant.py --variant solution exercises/<constr
 All **solutions** MUST pass. If they fail, the tests are broken.
 All **student** tests MUST fail. If they pass, the tests are too loose and need to be tightened. Remember that as well as testing the output you can also test the AST to ensure that the student has used the correct constructs, that they have changed the code and so on.
 
+Where Mandatory Rule 4 applies, also prove the style test bites: temporarily compress one solution step into a compact one-liner that still produces correct output (e.g. move the maths into the `print(f"…")` braces), run the style test, and confirm it **fails**; then restore the expanded solution and confirm it passes. Do not commit the compressed variant. Output-only tests cannot detect this — the AST style test must.
+
 ### 8. Create `student_checker_support.py` (mandatory)
 
 Every exercise **must** ship a `tests/student_checker_support.py` module alongside the canonical test file. This module powers the self-check cell (`run_notebook_checks('<exercise_key>')`) that students see before running pytest.
 
-**Why this is mandatory**: The generic fallback only verifies execution success (no crashes). It cannot detect logic bugs that produce wrong-but-crash-free output — a common scenario in debug, modify, and gaps exercises. Without this module, buggy student code can show 🟢 OK in the self-check, misleading students into thinking their work is correct.
+**Why this is mandatory**: The generic fallback only verifies execution success (no crashes). It cannot detect logic bugs that produce wrong-but-crash-free output — a common scenario in debug, modify, gaps, and refactor exercises — and for refactor it is worse: the generic fallback (and any output-only check) shows 🟢 OK on the *untouched* starter code, because the original already produces the expected output. Refactor tests and checker rows must therefore combine the structural AST condition with the unchanged-output check so unrefactored code fails. Without this module, buggy student code can show 🟢 OK in the self-check, misleading students into thinking their work is correct.
 
 #### Module structure
 
@@ -352,6 +469,7 @@ CHECKS: list[ExerciseCheckDefinition] = [
 - **Do not batch by check type**: Putting all output checks first then all explanation checks causes every exercise number to appear twice in separate blocks — confusing to scan.
 - **Use `load_exercise_test_module` for expectations**: Do not use relative imports (`from .expectations import …`); the module is loaded flat and relative imports fail.
 - **Do not pass `variant="student"` explicitly**: The `run_exercise_checks` context manager sets the variant. Explicit variants break the solution notebook's self-check.
+- **Mirror any one-thing-per-line enforcement**: If the pytest tests reject compact code (Mandatory Rule 4), the self-check must apply the same AST style check. A green self-check followed by a red pytest run for style alone misleads students in exactly the way this module exists to prevent.
 
 #### Verification
 

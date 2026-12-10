@@ -12,7 +12,7 @@ These exercises are intended to be taught in the following order:
 - Purpose: Introduce selection as a way to make decisions in code. Students learn how changing a condition or message affects program behaviour without the complexity of writing from scratch.
 - Comparison operators covered: `==` (ex1, ex7, ex9), `!=` (ex3, ex5, ex10), `<` (ex4), `>` (ex2, ex6, ex8)
 
-3. [**Selection Modify: Elif Chains, Boundaries and Constants**](./ex003_selection_modify_elif_boundaries/)
+1. [**Selection Modify: Elif Chains, Boundaries and Constants**](./ex003_selection_modify_elif_boundaries/)
 
 [Supporting docs](./ex003_selection_modify_elif_boundaries/)
 [Notebook](./ex003_selection_modify_elif_boundaries/notebooks/student.ipynb)
@@ -23,7 +23,7 @@ These exercises are intended to be taught in the following order:
 - Purpose: Extend selection beyond `==`/`!=`/`<`/`>` and build good practice around named constants before students meet functions. Builds directly on `ex001`.
 - Prerequisite reading: [Introduction to Constants](./additional-resources/constants-intro.md)
 
-2. [**Selection Debug If Then Else**](./ex002_selection_debug_if_then_else/)
+1. [**Selection Debug If Then Else**](./ex002_selection_debug_if_then_else/)
 
 [Supporting docs](./ex002_selection_debug_if_then_else/)
 [Notebook](./ex002_selection_debug_if_then_else/notebooks/student.ipynb)
@@ -32,7 +32,7 @@ These exercises are intended to be taught in the following order:
 - Type: Debug exercise (20 parts) with graduated difficulty: 1 error → 5 errors per exercise.
 - Purpose: Build debugging skills by having students identify and fix common beginner mistakes in selection statements.
 
-4. [**Selection Modify: Logical Operators**](./ex004_selection_modify_logical_operators/)
+1. [**Selection Modify: Logical Operators**](./ex004_selection_modify_logical_operators/)
 
 [Supporting docs](./ex004_selection_modify_logical_operators/)
 [Notebook](./ex004_selection_modify_logical_operators/notebooks/student.ipynb)
@@ -41,7 +41,7 @@ These exercises are intended to be taught in the following order:
 - Type: Modification exercises (10 parts) where students extend a simpler single-check starter into a combined check and rewrite both messages.
 - Purpose: Teach pupils to express "both", "either", and "not" conditions in code. Builds directly on `ex001` and `ex003`.
 
-5. [**Selection Gaps: Recap**](./ex005_selection_gaps_recap/)
+1. [**Selection Gaps: Recap**](./ex005_selection_gaps_recap/)
 
 [Supporting docs](./ex005_selection_gaps_recap/)
 [Notebook](./ex005_selection_gaps_recap/notebooks/student.ipynb)
@@ -51,7 +51,7 @@ These exercises are intended to be taught in the following order:
 - Purpose: Consolidate the selection strand before moving on to iteration. Students compose complete decision constructs rather than only editing existing ones, and the early introduction of `else` avoids leaving a branch unhandled.
 - Prerequisite reading: [Selection cheat sheet](./additional-resources/selection-cheat-sheet.md), [Constants introduction](./additional-resources/constants-intro.md), [Logical operators cheat sheet](./additional-resources/logical-operators-cheat-sheet.md)
 
-6. [**Selection Make: Consolidation**](./ex006_selection_make_consolidation/)
+1. [**Selection Make: Consolidation**](./ex006_selection_make_consolidation/)
 
 [Supporting docs](./ex006_selection_make_consolidation/)
 [Notebook](./ex006_selection_make_consolidation/notebooks/student.ipynb)

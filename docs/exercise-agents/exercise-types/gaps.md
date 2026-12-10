@@ -127,7 +127,7 @@ A shortened JSON excerpt from a two-part gap-fill notebook is shown below. Exerc
 2. **Gap comments describe what to compute, not how**. State the required result or variable name ("store the result in a variable called `total`") but do not name the operator, method, or construct the student should use.
 3. **Each gap cell must error or produce wrong output when unmodified** so the student-variant tests fail until the student acts.
 
-#### WJEC command words
+## WJEC command words
 
 Gap-fill is a strong fit for command words because the gap comment already has to describe *what* to produce, not *how* to produce it.
 
@@ -182,11 +182,11 @@ Early exercises ask for a single assignment or print statement. Their value is i
 ### 5. **Solution notebooks pair corrected code with teaching notes**
 
 - Student notebook (`notebooks/student.ipynb`): partial code with `# YOUR CODE HERE` comments marking each gap, neutral task prompts, expected output.
-- Solution notebook (`notebooks/solution.ipynb`): all gaps resolved, with optional inline comments explaining the choice of operator or construct. As with other exercise types, prefer stepwise implementations — one transformation per line — so learners can trace how each gap contributes to the final result.
+- Solution notebook (`notebooks/solution.ipynb`): all gaps resolved, with optional inline comments explaining the choice of operator or construct. As with other exercise types, follow the one-thing-per-line contract in `.opencode/agents/exercise-generation.md` §3.9 in the partial code and the resolved gaps — one named step per line, no maths/casts/calls nested inside `print()` or f-string braces — so learners can trace how each gap contributes to the final result. From ex009 solutions onward (§3.9 boundary), printed variable messages are direct `print(f"…")` with plain variable names only.
 
 ### 6. **Do not conflate gap-fill with modify**
 
-In a modify exercise the starter code is _complete and working_; the student changes the behaviour. In a gap-fill exercise the starter code is _incomplete_; the student provides the missing piece to make it work. Both types are useful but serve different cognitive goals. Do not mix the formats within one tagged cell.
+In a modify exercise the starter code is *complete and working*; the student changes the behaviour. In a gap-fill exercise the starter code is *incomplete*; the student provides the missing piece to make it work. Both types are useful but serve different cognitive goals. Do not mix the formats within one tagged cell.
 
 ## Testing Guidance (required)
 
@@ -274,3 +274,4 @@ def test_explanations_have_content(tag: str) -> None:
 - [ ] Any WJEC command word is used only where the gap implements that pattern, and the gap comment still describes what, not how.
 - [ ] Tests verify the corrected behaviour per tagged cell; AST checks are included where the gap requires a specific construct.
 - [ ] The unmodified student scaffold fails its own tests.
+- [ ] Partial code and resolved gaps are one thing per line (§3.9 in `.opencode/agents/exercise-generation.md`), and tests reject compact submissions that nest steps.

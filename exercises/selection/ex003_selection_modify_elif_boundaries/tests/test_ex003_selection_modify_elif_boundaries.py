@@ -9,13 +9,13 @@ from exercise_runtime_support.exercise_test_support import load_exercise_test_mo
 from exercise_runtime_support.exercise_framework import (
     RuntimeCache,
     extract_tagged_code,
-    run_cell_and_capture_output,
     run_cell_with_input,
 )
 
 
 _EXERCISE_KEY = "ex003_selection_modify_elif_boundaries"
 ex003 = load_exercise_test_module(_EXERCISE_KEY, "expectations")
+Ex003InputCase = ex003.Ex003InputCase
 _CACHE = RuntimeCache()
 
 
@@ -25,11 +25,6 @@ _CACHE = RuntimeCache()
 def _tag(n: int) -> str:
     """Return the cell tag for exercise *n*."""
     return f"exercise{n}"
-
-
-def _run(n: int) -> str:
-    """Execute the tagged cell and capture output (no input)."""
-    return run_cell_and_capture_output(_EXERCISE_KEY, tag=_tag(n), cache=_CACHE)
 
 
 def _run_with_inputs(n: int, inputs: list[str]) -> str:
@@ -45,20 +40,6 @@ def _ast(n: int) -> ast.Module:
 def _code(n: int) -> str:
     """Return the raw source code of the tagged cell."""
     return extract_tagged_code(_EXERCISE_KEY, tag=_tag(n), cache=_CACHE)
-
-
-def _has_if(tree: ast.AST) -> bool:
-    """Return True when the AST contains an ``if`` statement."""
-    return any(isinstance(node, ast.If) for node in ast.walk(tree))
-
-
-def _string_constants(tree: ast.AST) -> set[str]:
-    """Return all string literal values found in the AST."""
-    return {
-        node.value
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Constant) and isinstance(node.value, str)
-    }
 
 
 def _has_upper_case_assignment(tree: ast.AST, name: str) -> bool:
@@ -240,7 +221,6 @@ def _assert_ex8_construct() -> None:
 
 def _assert_ex9_construct() -> None:
     tree = _ast(9)
-    code = _code(9)
     assert _assignment_value(tree, "GRADE_A") == 85, (
         "GRADE_A must be changed from 90 to 85"
     )
@@ -602,10 +582,10 @@ def test_exercise10_construct() -> None:
 # ── Edge-case logic tests (probe the new boundary operators) ──────────────────
 
 
-def _assert_edge_output(exercise_no: int, case: dict[str, object]) -> None:
+def _assert_edge_output(exercise_no: int, case: Ex003InputCase) -> None:
     """Run an edge-case input set and assert the exact expected output."""
-    inputs = list(case["inputs"])  # type: ignore[arg-type]
-    expected = case["expected_output"]  # type: ignore[assignment]
+    inputs = case["inputs"]
+    expected = case["expected_output"]
     output = _run_with_inputs(exercise_no, inputs)
     assert output == expected, (
         f"Exercise {exercise_no} with inputs {inputs}: "
@@ -613,74 +593,76 @@ def _assert_edge_output(exercise_no: int, case: dict[str, object]) -> None:
     )
 
 
-_ID = lambda case: ",".join(case["inputs"])  # type: ignore[attr-defined]
+def _case_id(case: Ex003InputCase) -> str:
+    """Return a comma-joined identifier for one parametrized edge case."""
+    return ",".join(case["inputs"])
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[1], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[1], ids=_case_id)
 @pytest.mark.task(taskno=1)
-def test_exercise1_edge_cases(case: dict[str, object]) -> None:
+def test_exercise1_edge_cases(case: Ex003InputCase) -> None:
     _assert_refactor(1, ["FREE_DELIVERY_THRESHOLD", "STANDARD_DELIVERY_THRESHOLD"], [50, 20])
     _assert_edge_output(1, case)
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[2], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[2], ids=_case_id)
 @pytest.mark.task(taskno=2)
-def test_exercise2_edge_cases(case: dict[str, object]) -> None:
+def test_exercise2_edge_cases(case: Ex003InputCase) -> None:
     _assert_refactor(2, ["SMALL_VAN_LIMIT", "MINIBUS_LIMIT"], [4, 8])
     _assert_edge_output(2, case)
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[3], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[3], ids=_case_id)
 @pytest.mark.task(taskno=3)
-def test_exercise3_edge_cases(case: dict[str, object]) -> None:
+def test_exercise3_edge_cases(case: Ex003InputCase) -> None:
     _assert_refactor(3, ["LARGE_TOTAL", "MEDIUM_TOTAL"], [100, 50])
     _assert_edge_output(3, case)
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[4], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[4], ids=_case_id)
 @pytest.mark.task(taskno=4)
-def test_exercise4_edge_cases(case: dict[str, object]) -> None:
+def test_exercise4_edge_cases(case: Ex003InputCase) -> None:
     _assert_ex4_construct()
     _assert_edge_output(4, case)
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[5], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[5], ids=_case_id)
 @pytest.mark.task(taskno=5)
-def test_exercise5_edge_cases(case: dict[str, object]) -> None:
+def test_exercise5_edge_cases(case: Ex003InputCase) -> None:
     _assert_ex5_construct()
     _assert_edge_output(5, case)
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[6], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[6], ids=_case_id)
 @pytest.mark.task(taskno=6)
-def test_exercise6_edge_cases(case: dict[str, object]) -> None:
+def test_exercise6_edge_cases(case: Ex003InputCase) -> None:
     _assert_ex6_construct()
     _assert_edge_output(6, case)
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[7], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[7], ids=_case_id)
 @pytest.mark.task(taskno=7)
-def test_exercise7_edge_cases(case: dict[str, object]) -> None:
+def test_exercise7_edge_cases(case: Ex003InputCase) -> None:
     _assert_ex7_construct()
     _assert_edge_output(7, case)
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[8], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[8], ids=_case_id)
 @pytest.mark.task(taskno=8)
-def test_exercise8_edge_cases(case: dict[str, object]) -> None:
+def test_exercise8_edge_cases(case: Ex003InputCase) -> None:
     _assert_ex8_construct()
     _assert_edge_output(8, case)
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[9], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[9], ids=_case_id)
 @pytest.mark.task(taskno=9)
-def test_exercise9_edge_cases(case: dict[str, object]) -> None:
+def test_exercise9_edge_cases(case: Ex003InputCase) -> None:
     _assert_ex9_construct()
     _assert_edge_output(9, case)
 
 
-@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[10], ids=_ID)
+@pytest.mark.parametrize("case", ex003.EX003_EDGE_CASES[10], ids=_case_id)
 @pytest.mark.task(taskno=10)
-def test_exercise10_edge_cases(case: dict[str, object]) -> None:
+def test_exercise10_edge_cases(case: Ex003InputCase) -> None:
     _assert_ex10_construct()
     _assert_edge_output(10, case)

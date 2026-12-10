@@ -23,7 +23,7 @@ These rules apply to **every** exercise test and must not be skipped:
 
 - **[Initial-Failure Rule](#3-the-initial-failure-rule)**: All tests must fail before the student writes any code. If a test passes on the untouched notebook, tighten it or remove it.
 - **[Construct testing](#5-mandatory-testing-rules)**: If the lesson teaches a specific Python feature (loop, cast, conditional, etc.), you **must** include a test that verifies the construct is present.
-- **[`student_checker_support.py` requirement](#required-pattern-student_checker_supportpy)**: Every exercise with expected outputs must provide a self-check module with output-verification checks. The generic fallback (execution-only) is **not sufficient** for debug, modify, gap-fill, or make exercises.
+- **[`student_checker_support.py` requirement](#required-pattern-student_checker_supportpy)**: Every exercise with expected outputs must provide a self-check module with output-verification checks. The generic fallback (execution-only) is **not sufficient** for debug, modify, gap-fill, make, or refactor exercises. For refactor it is actively misleading: the untouched starter code already produces the expected output, so checker rows must require the structural refactor condition as well as correct output.
 - **[Single expectations module](#expectations-modules)**: Expected outputs, prompts, and input data live once in `exercises/<construct>/<exercise_key>/tests/expectations.py`. The test file and the checker both load it; **neither** may re-declare its literals.
 - **[`@pytest.mark.task` annotation](#task-markers)**: Every grading test must be annotated with `@pytest.mark.task(taskno=N)`.
 
@@ -208,6 +208,7 @@ Each exercise should have tests for its **distinct success criteria**. Every tes
 | Input/output with construct | 3 | Logic + Formatting + Construct |
 | Debug with explanation | 4+ | Logic + Formatting + Construct + Explanation |
 | Pure "Make" task | 1-2 | Logic (+ Construct if applicable) |
+| Refactor | 2-3 | Structure (combined with unchanged-output logic) + Construct |
 
 **How Many Tests Should an Exercise Have?**
 
@@ -547,7 +548,7 @@ full_groups = students / group_size    # uses / instead of //
 print(f"Full groups: {full_groups}")   # prints 6.25, not 6
 ```
 
-This code executes without error, so the generic fallback shows 🟢 OK despite the bug. This is unacceptable for debug, modify, and gaps exercises — all of which rely on the student producing **correct output**, not just crash-free code.
+This code executes without error, so the generic fallback shows 🟢 OK despite the bug. This is unacceptable for debug, modify, and gaps exercises — all of which rely on the student producing **correct output**, not just crash-free code. For refactor exercises it is worse still: the starter code produces the *expected* output by design, so an execution-only (or output-only) check shows 🟢 OK before the student has refactored anything. Refactor checker rows must combine the output check with the structural condition (see the ex003 pure-refactor precedent).
 
 **Do not ship an exercise without `student_checker_support.py` when any exercise part can produce wrong-but-crash-free output.** This includes:
 
@@ -654,7 +655,7 @@ CHECKS: list[ExerciseCheckDefinition] = [
 
 **Interleave checks by exercise, not by check type.** Each exercise's output check and explanation check must appear next to each other in the list so the reporting table groups them under a single exercise row:
 
-```
+```text
 ✅ Correct (interleaved):  Ex1 output, Ex1 explanation, Ex2 output, Ex2 explanation, …
 ❌ Wrong (batched by type):  Ex1 output, Ex2 output, …, Ex1 explanation, Ex2 explanation, …
 ```
@@ -682,7 +683,7 @@ The self-check cell selects which notebook surface the checker reads through `PY
 | `notebooks/solution.ipynb` | assigns anything other than `'solution'` | `ERROR` |
 
 > **📋 Contract:** the student cell **may** omit the assignment, because `run_exercise_checks` resolves an unset `PYTUTOR_ACTIVE_VARIANT` to `student`. The solution cell **must** assign `'solution'`, or it reads `student.ipynb`. `scripts/exercise_scaffolder/base.py` emits exactly this shape; do not add a redundant student assignment.
-
+>
 > **⚠️ Important:** the student default only holds when the variable is unset **in that kernel**. After the solution self-checker has run in a kernel, that kernel keeps `PYTUTOR_ACTIVE_VARIANT=solution`, so re-running the student self-checker in it reads `solution.ipynb` and reports 🟢 OK for unfinished work. Remedy: restart the kernel (or give the solution notebook its own kernel session) and re-run. Never edit the notebook to work around this.
 
 #### Verification Checklist for `student_checker_support.py`

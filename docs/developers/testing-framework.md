@@ -5,11 +5,11 @@ This document describes the testing framework for the **codebase itself**, ensur
 For details on **testing student notebooks**, see [Exercise Testing](../exercise-agents/exercise-testing.md).
 
 > Source of truth: execution/discovery/runtime contracts are defined in [docs/developers/execution-model.md](execution-model.md).
-
+>
 > Canonical exercise-specific tests belong in `exercises/<construct>/<exercise_key>/tests/`. Exported Classroom repositories preserve exercise-local tests and student notebooks at their canonical paths. Packaged templates ship the metadata-backed runtime surface (`exercise_metadata/`, per-exercise `exercise.json`, canonical student notebooks, and canonical exercise-local tests) with no solution notebooks or flattened mirrors. See [execution-model.md](execution-model.md) for the full contract.
-
+>
 > The generic teacher-side Classroom 50 grader and bundle builder are documented in [classroom50-autograder.md](classroom50-autograder.md).
-
+>
 > Notebook readability self-checks are part of the student-facing notebook
 > orchestrator, not functional pytest grading or the exercise quality gates.
 > [execution-model.md](execution-model.md) is the canonical execution, variant

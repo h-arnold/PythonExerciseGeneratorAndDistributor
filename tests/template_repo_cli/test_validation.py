@@ -59,6 +59,14 @@ class TestValidateTypeName:
         """Test validation of valid type 'make'."""
         assert validate_type_name("make") is True
 
+    def test_validate_valid_type_gaps(self) -> None:
+        """Test validation of valid type 'gaps'."""
+        assert validate_type_name("gaps") is True
+
+    def test_validate_valid_type_refactor(self) -> None:
+        """Test validation of valid type 'refactor'."""
+        assert validate_type_name("refactor") is True
+
     def test_validate_invalid_type(self) -> None:
         """Test validation rejects invalid type."""
         assert validate_type_name("invalid_type") is False

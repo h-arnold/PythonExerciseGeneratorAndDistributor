@@ -60,7 +60,7 @@ You verify repository tests and notebook-grading behaviour for PythonExerciseGen
 - Use `uv run python scripts/run_pytest_variant.py --variant solution <canonical exercise-local test path> -q` for exercise notebook validation against the solution surface.
 - Use the same variant command with `--variant student` only when you need to confirm classroom failure behaviour.
 - Use `uv run ./scripts/verify_solutions.sh -q` when you need a broader solution pass across exercises.
-- Use `uv run python scripts/verify_exercise_quality.py <exercise_key> --construct <construct> --type <debug|modify|make>` when the issue is exercise structure, tags, metadata, or canonical layout.
+- Use `uv run python scripts/verify_exercise_quality.py <exercise_key> --construct <construct> --type <debug|modify|make|gaps|refactor>` when the issue is exercise structure, tags, metadata, or canonical layout.
 - Use `uv run ruff check .` for lint or import hygiene after code changes.
 - If the environment looks stale, run `uv sync` once, then retry through `uv`.
 

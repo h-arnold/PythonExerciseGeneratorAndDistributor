@@ -460,6 +460,81 @@ def test_main_creates_canonical_make_scaffold(
     assert checker_support_path.exists(), "student_checker_support.py should exist"
 
 
+def test_main_creates_canonical_refactor_scaffold(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    exercise_key = _run_main(
+        "ex099",
+        "Refactor Example",
+        "functions",
+        "refactor",
+        slug="extract_function",
+        tmp_path=tmp_path,
+        monkeypatch=monkeypatch,
+    )
+    exercise_dir = tmp_path / "exercises" / "functions" / exercise_key
+    student_notebook_path = exercise_dir / "notebooks" / "student.ipynb"
+    test_path = exercise_dir / "tests" / f"test_{exercise_key}.py"
+
+    assert exercise_dir.exists()
+    assert student_notebook_path.exists()
+    assert (exercise_dir / "notebooks" / "solution.ipynb").exists()
+    assert test_path.exists()
+
+    exercise_metadata = json.loads((exercise_dir / "exercise.json").read_text(encoding="utf-8"))
+    assert exercise_metadata == {
+        "schema_version": 1,
+        "exercise_key": exercise_key,
+        "exercise_id": 99,
+        "slug": exercise_key,
+        "title": "Refactor Example",
+        "construct": "functions",
+        "exercise_type": "refactor",
+        "parts": 1,
+    }
+
+    student_notebook = json.loads(student_notebook_path.read_text(encoding="utf-8"))
+    cells = _require_cells(student_notebook)
+    tags: list[str] = []
+    for cell in cells:
+        tags.extend(_string_tags(cell.get("metadata")))
+    assert "exercise1" in tags
+    # Reflection cells belong to debug exercises, not refactor.
+    assert "explanation1" not in tags
+
+    exercise_cell = _find_tags(cells, "exercise1")
+    assert exercise_cell is not None
+    exercise_source = "".join(_ensure_source_lines(exercise_cell))
+    assert "# Exercise 1 — REFACTOR THIS CODE" in exercise_source
+    assert "print('TODO: Refactor this code')" in exercise_source
+    assert "def solve(" not in exercise_source
+
+    prompt_cell = cells[cells.index(exercise_cell) - 1]
+    assert prompt_cell["cell_type"] == "markdown"
+    prompt_source = "".join(_ensure_source_lines(prompt_cell))
+    assert "## Exercise 1" in prompt_source
+    assert "**Original code:**" in prompt_source
+    assert "**Expected output (unchanged):**" in prompt_source
+
+    test_text = test_path.read_text(encoding="utf-8")
+    assert f"_EXERCISE_KEY = '{exercise_key}'" in test_text
+    assert "_NOTEBOOK_PATH = resolve_exercise_notebook_path(_EXERCISE_KEY)" in test_text
+    assert "_CACHE = RuntimeCache()" in test_text
+    assert "run_cell_and_capture_output(_NOTEBOOK_PATH, tag=tag, cache=_CACHE)" in test_text
+    assert "assert 'TODO' not in output, 'Replace the TODO placeholder with your solution'" in (
+        test_text
+    )
+    assert "get_explanation_cell" not in test_text
+    assert "import pytest" not in test_text
+
+    readme = (exercise_dir / "README.md").read_text(encoding="utf-8")
+    assert "output must not change" in readme
+
+    _assert_variant_notebooks(exercise_dir, exercise_key)
+    _assert_supporting_files(exercise_dir, exercise_key, 99)
+
+
 def test_main_creates_multi_part_debug_scaffold_with_helper_based_explanation_checks(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

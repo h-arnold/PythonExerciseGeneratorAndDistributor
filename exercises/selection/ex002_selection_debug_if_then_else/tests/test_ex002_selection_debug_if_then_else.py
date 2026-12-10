@@ -7,8 +7,6 @@ and mixed errors in if/else selection statements.
 from __future__ import annotations
 
 import ast
-import tokenize
-from io import StringIO
 
 import pytest
 
@@ -85,7 +83,9 @@ def _has_else_clause(tree: ast.AST | None) -> bool:
     return False
 
 
-def _has_comparison(tree: ast.AST | None, left_name: str, ops: tuple, right_val: object) -> bool:
+def _has_comparison(
+    tree: ast.AST | None, left_name: str, ops: tuple[ast.cmpop, ...], right_val: object
+) -> bool:
     """Check if the AST contains a specific comparison pattern.
 
     Example: _has_comparison(tree, 'score', (ast.GtE(),), 90) matches ``score >= 90``.
@@ -121,11 +121,6 @@ def _has_gt(_node_val: object) -> tuple[ast.cmpop, ...]:
 def _has_gte(_node_val: object) -> tuple[ast.cmpop, ...]:
     """Return a (>=) comparison operator tuple for AST matching."""
     return (ast.GtE(),)
-
-
-def _has_lt(_node_val: object) -> tuple[ast.cmpop, ...]:
-    """Return a (<) comparison operator tuple for AST matching."""
-    return (ast.Lt(),)
 
 
 def _has_lte(_node_val: object) -> tuple[ast.cmpop, ...]:
@@ -192,54 +187,6 @@ def _code_compiles(code: str) -> bool:
         return True
     except SyntaxError:
         return False
-
-
-def _code_has_colon_after_if(code: str) -> bool:
-    """Check that there's an 'if' line ending with a colon using tokenize."""
-    try:
-        tokens = list(tokenize.generate_tokens(StringIO(code).readline))
-    except tokenize.TokenError:
-        return False
-    for i, tok in enumerate(tokens):
-        if tok.string == "if":
-            # Look for the next NEWLINE and check the previous token before it
-            for j in range(i, len(tokens)):
-                if tokens[j].type in (tokenize.NEWLINE, tokenize.NL, tokenize.ENDMARKER):
-                    # Check if there's a colon before this line end
-                    for k in range(j - 1, i, -1):
-                        if tokens[k].string == ":":
-                            return True
-                        if tokens[k].type in (tokenize.NEWLINE, tokenize.NL):
-                            break
-                    break
-    return False
-
-
-def _code_has_proper_indent(code: str) -> bool:
-    """Check that the code body is properly indented (no IndentationError)."""
-    if not code:
-        return False
-    lines = code.split("\n")
-    # Remove blank lines at start/end
-    while lines and lines[0].strip() == "":
-        lines.pop(0)
-    while lines and lines[-1].strip() == "":
-        lines.pop()
-    if not lines:
-        return False
-    # Find the if/else/for etc line
-    seen_keyword = False
-    for i, line in enumerate(lines):
-        stripped = line.strip()
-        if stripped.startswith("if ") or stripped.startswith("else:"):
-            seen_keyword = True
-            continue
-        if seen_keyword and stripped and not stripped.startswith("#"):
-            # This line should be indented
-            if not line.startswith("    ") and not line.startswith("\t"):
-                return False
-            break
-    return True
 
 
 # ---------------------------------------------------------------------------
@@ -796,6 +743,7 @@ def test_exercise18_construct() -> None:
         "Must check 'score >= 90', not 'age >= 90'"
     )
     # Verify we're NOT checking the wrong variable
+    assert tree is not None
     wrong_checks = [
         node for node in ast.walk(tree)
         if isinstance(node, ast.Compare)

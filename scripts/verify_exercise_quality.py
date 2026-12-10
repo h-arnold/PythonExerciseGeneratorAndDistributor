@@ -52,7 +52,7 @@ CONSTRUCT_ORDER: list[str] = [
     "oop",
 ]
 
-EXERCISE_TYPES = frozenset({"debug", "modify", "make", "gaps"})
+EXERCISE_TYPES = frozenset({"debug", "modify", "make", "gaps", "refactor"})
 
 # Token kinds that carry executable code. Every other kind is prose and is blanked
 # out before the progression patterns run: comments, string literals, and the
@@ -997,7 +997,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--type",
-        choices=["debug", "modify", "make", "gaps"],
+        choices=["debug", "modify", "make", "gaps", "refactor"],
         default=None,
         help="Exercise type (default: inferred from canonical metadata). "
         "Single-exercise mode only; rejected with --all.",

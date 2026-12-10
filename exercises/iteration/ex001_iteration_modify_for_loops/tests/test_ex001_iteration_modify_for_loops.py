@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import ast
 import operator
+from collections.abc import Callable
+from typing import TypeGuard
 
 import pytest
 
@@ -18,7 +20,7 @@ _EXERCISE_KEY = "ex001_iteration_modify_for_loops"
 ex001 = load_exercise_test_module(_EXERCISE_KEY, "expectations")
 _CACHE = RuntimeCache()
 
-_INT_OPS = {
+_INT_OPS: dict[type[ast.operator], Callable[[int, int], int]] = {
     ast.Add: operator.add,
     ast.Sub: operator.sub,
     ast.Mult: operator.mul,
@@ -111,11 +113,22 @@ def _range_length(node: ast.AST) -> int | None:
         isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "range"
     ):
         return None
-    arguments = [_literal_int(argument) for argument in node.args]
-    if any(argument is None for argument in arguments):
-        return None
+    arguments: list[int] = []
+    for argument in node.args:
+        value = _literal_int(argument)
+        if value is None:
+            return None
+        arguments.append(value)
     try:
-        return len(range(*arguments))
+        match arguments:
+            case [stop]:
+                return len(range(stop))
+            case [start, stop]:
+                return len(range(start, stop))
+            case [start, stop, step]:
+                return len(range(start, stop, step))
+            case _:
+                return None
     except (TypeError, ValueError):
         return None
 
@@ -131,7 +144,7 @@ def _for_range_lengths(tree: ast.AST) -> set[int]:
     return lengths
 
 
-def _is_range_call(node: ast.AST) -> bool:
+def _is_range_call(node: ast.AST) -> TypeGuard[ast.Call]:
     """Return True when *node* is a range(...) call."""
     return (
         isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "range"
@@ -146,11 +159,14 @@ def _for_uses_range(tree: ast.AST) -> bool:
 def _has_step_two_range(tree: ast.AST) -> bool:
     """Return True when a for loop steps through every other value with range()."""
     for node in ast.walk(tree):
-        if not (isinstance(node, ast.For) and _is_range_call(node.iter)):
+        if not isinstance(node, ast.For):
             continue
-        if len(node.iter.args) != _STEP_ARG_COUNT:
+        iter_call = node.iter
+        if not _is_range_call(iter_call):
             continue
-        if _literal_int(node.iter.args[_STEP_ARG_COUNT - 1]) == _STEP_OF_TWO:
+        if len(iter_call.args) != _STEP_ARG_COUNT:
+            continue
+        if _literal_int(iter_call.args[_STEP_ARG_COUNT - 1]) == _STEP_OF_TWO:
             return True
     return False
 
@@ -190,7 +206,7 @@ def _has_accumulator(tree: ast.AST) -> bool:
     return False
 
 
-def _is_print_call(node: ast.AST) -> bool:
+def _is_print_call(node: ast.AST) -> TypeGuard[ast.Call]:
     """Return True when *node* is a print(...) call expression."""
     return (
         isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "print"
@@ -202,11 +218,14 @@ def _constant_string(node: ast.AST) -> str | None:
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return node.value
     if isinstance(node, ast.JoinedStr):
-        parts = []
+        parts: list[str] = []
         for value in node.values:
-            if not (isinstance(value, ast.Constant) and isinstance(value.value, str)):
+            if not isinstance(value, ast.Constant):
                 return None
-            parts.append(value.value)
+            const_value = value.value
+            if not isinstance(const_value, str):
+                return None
+            parts.append(const_value)
         return "".join(parts)
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
         left = _constant_string(node.left)
@@ -285,11 +304,10 @@ def _has_print_after_loop(tree: ast.Module, text: str) -> bool:
         if not isinstance(statement, ast.For):
             continue
         for later in statements[index + 1 :]:
-            if (
-                isinstance(later, ast.Expr)
-                and _is_print_call(later.value)
-                and _print_call_contains(later.value, text, assigned)
-            ):
+            if not isinstance(later, ast.Expr):
+                continue
+            call = later.value
+            if _is_print_call(call) and _print_call_contains(call, text, assigned):
                 return True
     return False
 
@@ -428,7 +446,11 @@ def test_exercise5_construct() -> None:
     chained_literals = " + ".join(f'"{character}"' for character in liftoff_message)
     chained_tree = ast.parse(f"for i in range(1):\n    print(i)\nprint({chained_literals})")
     assert _has_print_after_loop(chained_tree, liftoff_message)
-    assert _string_values(chained_tree.body[1].value.args[0], {}) == {liftoff_message}
+    chained_statement = chained_tree.body[1]
+    assert isinstance(chained_statement, ast.Expr)
+    chained_call = chained_statement.value
+    assert _is_print_call(chained_call)
+    assert _string_values(chained_call.args[0], {}) == {liftoff_message}
 
     tree = _ast(5)
     assert _has_for(tree), "Exercise 5 must use a for loop for the countdown"

@@ -68,7 +68,7 @@ Run it through the managed environment, for example `uv run python -m scripts.ne
 - `id`: Exercise identifier (format: `exNNN`, e.g., `ex001`, `ex042`)
 - `title`: Human-readable title (e.g., "Variables and Types")
 - `--construct`: Programming construct directory (for example `sequence`)
-- `--type`: Exercise type (`debug`, `modify`, `make`, or `gaps`)
+- `--type`: Exercise type (`debug`, `modify`, `make`, `gaps`, or `refactor`)
 
 **Optional**:
 
@@ -90,7 +90,7 @@ The generated `exercise_key` is `exNNN_<construct>_<type>_<slug>`, so a modify e
 Relevant metadata values:
 
 - **CONSTRUCT**: `sequence`, `selection`, `iteration`, `data_types`, `lists`, `dictionaries`, `functions`, `file_handling`, `exceptions`, `libraries`, `oop`
-- **TYPE**: `debug`, `modify`, `make`, `gaps`
+- **TYPE**: `debug`, `modify`, `make`, `gaps`, `refactor`
 
 Created files:
 
@@ -135,7 +135,7 @@ For `--parts N`, creates N sets of the above cells.
 
 Initially identical to the student notebook. You should:
 
-- Fill in the exercise cells with correct solutions
+- Fill in the exercise cells with correct solutions, one thing per line (`.opencode/agents/exercise-generation.md` §3.9)
 - Verify tests pass: `uv run python scripts/run_pytest_variant.py --variant solution exercises/<construct>/<exercise_key>/tests/test_<exercise_key>.py -q`
 
 #### 4. Exercise Test File
@@ -159,7 +159,7 @@ After running `new_exercise.py`, follow these two phases. **Phase 2 must not sta
 
 | Step | Action | Go/no-go |
 | --- | --- | --- |
-| 1 | **Author the notebook**: edit `exercises/<construct>/<exercise_key>/notebooks/student.ipynb`. Add context (goal + 1–2 examples). Keep cells tagged correctly (`exercise1`, `exercise2`, etc.). Replace placeholder `print(...)` with starter code or buggy snippet. Each cell must target one learning objective. | — |
+| 1 | **Author the notebook**: edit `exercises/<construct>/<exercise_key>/notebooks/student.ipynb`. Add context (goal + 1–2 examples). Keep cells tagged correctly (`exercise1`, `exercise2`, etc.). Replace placeholder `print(...)` with starter code or buggy snippet. Each cell must target one learning objective. Write examples and starter code one thing per line (`.opencode/agents/exercise-generation.md` §3.9). | — |
 | 2 | **Verify notebook structure** matches the required layout below. | Must match exactly |
 | 3 | **Run quality gate**: invoke the **Exercise Reviewer** (`.opencode/agents/exercise-reviewer.md`) to check Gates A (type compliance), B (sequencing), C (tags/metadata). | PASS or PASS WITH NITS |
 | 4 | **Teacher handoff**: present notebooks (student + solution) to the teacher for review and approval. Ensure `README.md`, `OVERVIEW.md`, and `OrderOfTeaching.md` are in place. | Teacher approves |
@@ -183,7 +183,7 @@ After running `new_exercise.py`, follow these two phases. **Phase 2 must not sta
 | Step | Action | Go/no-go |
 | --- | --- | --- |
 | 5 | **Write tests** in `exercises/<construct>/<exercise_key>/tests/test_<exercise_key>.py`. Replace placeholder assertions with real tests (see pattern below). | All tests pass on solution variant |
-| 6 | **Fill in solution notebook** at `notebooks/solution.ipynb`. Keep same tags. Use stepwise, per-line transformations (avoid compact one-liners). | — |
+| 6 | **Fill in solution notebook** at `notebooks/solution.ipynb`. Keep same tags. Follow one thing per line (`.opencode/agents/exercise-generation.md` §3.9; avoid compact one-liners). | — |
 | 7 | **Verify**: run commands below and confirm green. | All pass |
 
 **Required test criteria:**
@@ -241,8 +241,6 @@ non-zero exit as a failure of the sweep itself.
 
 - Notebook: `exercises/<construct>/<exercise_key>/notebooks/student.ipynb`
 - Tests: `exercises/<construct>/<exercise_key>/tests/test_<exercise_key>.py`
-
-```
 
 **`OVERVIEW.md`** (create new):
 
@@ -345,6 +343,27 @@ Students are given a partial program and must write the missing line(s) of code 
 3. Tests verify the corrected output
 
 See `docs/exercise-agents/exercise-types/gaps.md` for full authoring rules.
+
+### Refactor Exercises
+
+Students rewrite working code in a more ideal manner without changing what it does. Each part targets a single code smell (meaningless names, magic numbers, duplicated blocks, hard-coded values, and so on).
+
+**Key points**:
+
+- Starter code runs cleanly and produces the expected output before the student touches it; students run it first to establish the baseline output they must preserve
+- One focus per part, one focus family per notebook, mapped to a WJEC 1.5.1 principle (readability, extensibility, maintainability, modularity)
+- 10 parts by default, as with debug/modify; fewer only when explicitly requested
+- The task states the required end state precisely (prescribed names/signatures, required absences), because tests grade structure — output alone already passes on the untouched starter code, so tests and self-check rows must combine AST structure checks with the unchanged-output check
+- No `explanationN` reflection cells in refactor notebooks; those are reserved for debug exercises
+
+**Notebook structure**:
+
+1. Markdown cell with the original code, the refactor task, and the unchanged expected output
+2. Student refactors the original code in place in the tagged `exerciseN` cell
+3. A `🏁️ **Finished?** ✅ [Check your work](#check-your-work)` link cell after each exercise, as in debug notebooks
+4. Tests verify the structure changed (AST) and the output did not
+
+See `docs/exercise-agents/exercise-types/refactor.md` for full authoring rules.
 
 ## Multi-Part Notebooks (10 exercises)
 

@@ -100,8 +100,9 @@ def heartbeat_alive(hb_port: str, timeout_ms: int) -> bool:
     """Send a ZeroMQ heartbeat ping. Returns True if the kernel responds."""
     if not hb_port:
         return False
-    ctx = zmq.Context.instance()
-    sock = ctx.socket(zmq.REQ)
+    context_class: type[zmq.Context[zmq.Socket[bytes]]] = zmq.Context
+    ctx = context_class.instance()
+    sock: zmq.Socket[bytes] = ctx.socket(zmq.REQ)
     sock.setsockopt(zmq.LINGER, 0)
     sock.setsockopt(zmq.RCVTIMEO, timeout_ms)
     sock.setsockopt(zmq.SNDTIMEO, timeout_ms)

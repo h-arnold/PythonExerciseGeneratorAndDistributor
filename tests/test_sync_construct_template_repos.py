@@ -93,16 +93,16 @@ def _fail(stderr: str, stdout: str = "") -> MagicMock:
 
 
 class TestSyncViaRepoman:
-    """Tests for ``_sync_via_repoman()`` (delegation to repoman)."""
+    """Tests for ``sync_via_repoman()`` (delegation to repoman)."""
 
     @patch("scripts.sync_construct_template_repos.subprocess.run")
     def test_update_success_invokes_repoman(self, mock_run: MagicMock, repo_root: Path) -> None:
         """A successful repoman update syncs the construct without create."""
-        from scripts.sync_construct_template_repos import _sync_via_repoman
+        from scripts.sync_construct_template_repos import sync_via_repoman
 
         mock_run.return_value = _ok()
 
-        success, error = _sync_via_repoman("sequence", repo_root)
+        success, error = sync_via_repoman("sequence", repo_root)
 
         assert success is True
         assert error is None
@@ -129,11 +129,11 @@ class TestSyncViaRepoman:
                 )
             return _ok()
 
-        from scripts.sync_construct_template_repos import _sync_via_repoman
+        from scripts.sync_construct_template_repos import sync_via_repoman
 
         mock_run.side_effect = side_effect
 
-        success, error = _sync_via_repoman("sequence", repo_root)
+        success, error = sync_via_repoman("sequence", repo_root)
 
         assert success is True
         assert error is None
@@ -144,13 +144,13 @@ class TestSyncViaRepoman:
     @patch("scripts.sync_construct_template_repos.subprocess.run")
     def test_no_create_fallback_on_auth_error(self, mock_run: MagicMock, repo_root: Path) -> None:
         """An auth error bubbles up without attempting create."""
-        from scripts.sync_construct_template_repos import _sync_via_repoman
+        from scripts.sync_construct_template_repos import sync_via_repoman
 
         mock_run.return_value = _fail(
             "ERROR: not authenticated with GitHub. Run 'gh auth login' first."
         )
 
-        success, error = _sync_via_repoman("sequence", repo_root)
+        success, error = sync_via_repoman("sequence", repo_root)
 
         assert success is False
         assert error is not None
@@ -161,11 +161,11 @@ class TestSyncViaRepoman:
     @patch("scripts.sync_construct_template_repos.subprocess.run")
     def test_no_fallback_on_other_failure(self, mock_run: MagicMock, repo_root: Path) -> None:
         """An unrelated failure is reported without a create fallback."""
-        from scripts.sync_construct_template_repos import _sync_via_repoman
+        from scripts.sync_construct_template_repos import sync_via_repoman
 
         mock_run.return_value = _fail("Some unexpected validation error")
 
-        success, error = _sync_via_repoman("sequence", repo_root)
+        success, error = sync_via_repoman("sequence", repo_root)
 
         assert success is False
         assert error is not None
@@ -175,13 +175,13 @@ class TestSyncViaRepoman:
     @patch("scripts.sync_construct_template_repos.subprocess.run")
     def test_dry_run_only_attempts_update(self, mock_run: MagicMock, repo_root: Path) -> None:
         """In dry-run, a missing repo does not trigger create."""
-        from scripts.sync_construct_template_repos import _sync_via_repoman
+        from scripts.sync_construct_template_repos import sync_via_repoman
 
         # repoman update --dry-run never contacts GitHub, so a missing-repo
         # message is treated as non-fatal.
         mock_run.return_value = _fail("Run the create command first")
 
-        success, error = _sync_via_repoman("sequence", repo_root, dry_run=True)
+        success, error = sync_via_repoman("sequence", repo_root, dry_run=True)
 
         assert success is True
         assert error is None
@@ -193,11 +193,11 @@ class TestSyncViaRepoman:
     @patch("scripts.sync_construct_template_repos.subprocess.run")
     def test_org_forwarded_to_repoman(self, mock_run: MagicMock, repo_root: Path) -> None:
         """The org argument is forwarded to repoman as --org."""
-        from scripts.sync_construct_template_repos import _sync_via_repoman
+        from scripts.sync_construct_template_repos import sync_via_repoman
 
         mock_run.return_value = _ok()
 
-        success, _ = _sync_via_repoman("sequence", repo_root, org="myorg")
+        success, _ = sync_via_repoman("sequence", repo_root, org="myorg")
 
         assert success is True
         cmd = mock_run.call_args.args[0]
@@ -205,24 +205,24 @@ class TestSyncViaRepoman:
         assert cmd[cmd.index("--org") + 1] == "myorg"
 
     def test_check_gh_auth_true_when_authenticated(self, repo_root: Path) -> None:
-        """``_check_gh_auth`` returns True when ``gh auth status`` succeeds."""
-        from scripts.sync_construct_template_repos import _check_gh_auth
+        """``check_gh_auth`` returns True when ``gh auth status`` succeeds."""
+        from scripts.sync_construct_template_repos import check_gh_auth
 
         with patch(
             "scripts.sync_construct_template_repos.subprocess.run",
             return_value=_ok(),
         ):
-            assert _check_gh_auth() is True
+            assert check_gh_auth() is True
 
     def test_check_gh_auth_false_when_not_authenticated(self, repo_root: Path) -> None:
-        """``_check_gh_auth`` returns False when ``gh auth status`` fails."""
-        from scripts.sync_construct_template_repos import _check_gh_auth
+        """``check_gh_auth`` returns False when ``gh auth status`` fails."""
+        from scripts.sync_construct_template_repos import check_gh_auth
 
         with patch(
             "scripts.sync_construct_template_repos.subprocess.run",
             return_value=_fail("not authenticated"),
         ):
-            assert _check_gh_auth() is False
+            assert check_gh_auth() is False
 
 
 # =============================================================================
@@ -433,15 +433,15 @@ def patched_run_sync() -> Iterator[SimpleNamespace]:
     """Patch all six ``run_sync`` dependencies, exposing each mock by name.
 
     The returned namespace exposes: ``mock_disc`` (discover_constructs),
-    ``mock_sync`` (_sync_via_repoman), ``mock_auth`` (_check_gh_auth),
+    ``mock_sync`` (sync_via_repoman), ``mock_auth`` (check_gh_auth),
     ``mock_owner`` (_get_authenticated_owner), ``mock_docs`` (generate_docs_page)
     and ``mock_write`` (write_docs_page). Tests set ``.return_value`` /
     ``.side_effect`` and make assertions directly on these mocks.
     """
     with (
         patch("scripts.sync_construct_template_repos.discover_constructs") as mock_disc,
-        patch("scripts.sync_construct_template_repos._sync_via_repoman") as mock_sync,
-        patch("scripts.sync_construct_template_repos._check_gh_auth") as mock_auth,
+        patch("scripts.sync_construct_template_repos.sync_via_repoman") as mock_sync,
+        patch("scripts.sync_construct_template_repos.check_gh_auth") as mock_auth,
         patch("scripts.sync_construct_template_repos._get_authenticated_owner") as mock_owner,
         patch("scripts.sync_construct_template_repos.generate_docs_page") as mock_docs,
         patch("scripts.sync_construct_template_repos.write_docs_page") as mock_write,
@@ -538,7 +538,7 @@ class TestRunSync:
     # ------------------------------------------------------------------
 
     def test_run_sync_dry_run_skips_gh_auth_check(self, patched_run_sync: SimpleNamespace) -> None:
-        """In dry-run mode, _check_gh_auth is NOT called."""
+        """In dry-run mode, check_gh_auth is NOT called."""
         from scripts.sync_construct_template_repos import run_sync
 
         mock_disc = patched_run_sync.mock_disc
@@ -607,7 +607,7 @@ class TestRunSync:
     def test_run_sync_passes_org_to_sync_via_repoman(
         self, patched_run_sync: SimpleNamespace
     ) -> None:
-        """The org parameter is forwarded to _sync_via_repoman."""
+        """The org parameter is forwarded to sync_via_repoman."""
         from scripts.sync_construct_template_repos import run_sync
 
         mock_disc = patched_run_sync.mock_disc
@@ -631,7 +631,7 @@ class TestRunSync:
         )
 
         assert exit_code == 0
-        # Each _sync_via_repoman call should receive org="myorg"
+        # Each sync_via_repoman call should receive org="myorg"
         for call_args in mock_sync.call_args_list:
             assert call_args.kwargs.get("org") == "myorg"
 

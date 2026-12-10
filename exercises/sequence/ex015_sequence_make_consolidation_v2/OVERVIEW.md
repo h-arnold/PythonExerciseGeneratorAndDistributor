@@ -54,6 +54,7 @@ Recommended prior exercises: ex002–ex014 in order.
 ### Extension ideas
 
 For students who finish early:
+
 - Challenge them to add input validation (e.g., reject negative numbers) — but remind them this is preview material for the selection construct.
 - Ask them to re-write one exercise output using string concatenation (`+`) instead of f-strings, or vice versa.
 - Have them write an exercise 11 for the notebook that combines two of the concepts (e.g., a bill splitter that also calculates the tip as a percentage of the per-person share).
@@ -63,12 +64,14 @@ For students who finish early:
 ### Worked Example A — Ceiling Division (for Exercise 2)
 
 Problem: 15 square metres of wall, 12 m² per can of paint.
+
 - `(15 + 12 - 1) // 12 = 26 // 12 = 2 cans`
 - Unused: `(2 × 12) - 15 = 9 m²`
 
 ### Worked Example B — Square Root (for Exercise 8)
 
 Problem: Garden side = 5 m, area = 5² = 25 m².
+
 - Double: 50 m²
 - New side = 50**0.5 = 7.071... → rounded to 2 d.p. = 7.07 m
 

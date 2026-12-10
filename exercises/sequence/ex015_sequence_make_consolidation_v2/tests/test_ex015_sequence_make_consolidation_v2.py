@@ -27,12 +27,9 @@ _CACHE = RuntimeCache()
 
 # Load canonical expectations
 _ex015_expectations = load_exercise_test_module(_EXERCISE_KEY, "expectations")
-EX015_EXPECTED_OUTPUTS: dict[int, str] = (
-    _ex015_expectations.EX015_EXPECTED_OUTPUTS  # type: ignore[attr-defined]
-)
-EX015_INPUT_CASES: dict[int, dict[str, object]] = (
-    _ex015_expectations.EX015_INPUT_CASES  # type: ignore[attr-defined]
-)
+Ex015InputCase = _ex015_expectations.Ex015InputCase
+EX015_EXPECTED_OUTPUTS: dict[int, str] = _ex015_expectations.EX015_EXPECTED_OUTPUTS
+EX015_INPUT_CASES: dict[int, Ex015InputCase] = _ex015_expectations.EX015_INPUT_CASES
 
 
 # ---------------------------------------------------------------------------
@@ -75,8 +72,8 @@ def test_static_output(tag: str, exercise_no: int) -> None:
 def test_interactive_output(tag: str, exercise_no: int) -> None:
     """Verify interactive exercises produce the exact expected transcript."""
     case = EX015_INPUT_CASES[exercise_no]
-    inputs = list(case["inputs"])  # type: ignore[arg-type]
-    expected = str(case["expected_output"])
+    inputs = case["inputs"]
+    expected = case["expected_output"]
     output = run_cell_with_input(
         _NOTEBOOK_PATH, tag=tag, cache=_CACHE, inputs=inputs
     )

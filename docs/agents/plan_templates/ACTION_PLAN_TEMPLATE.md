@@ -70,7 +70,7 @@ When a section is likely to introduce helper reuse, helper extension, or new sha
 
 - Lint: `uv run ruff check .`
 - Format check (if used): `uv run ruff format --check .`
-- Type checks (if touched): `uv run pyright`
+- Type checks (if touched): `uv run --with 'pyright[nodejs]' pyright <paths>`
 - Tests: `uv run pytest -q`
 - Solution variant checks (when relevant): `uv run python scripts/run_pytest_variant.py --variant solution -q`
 

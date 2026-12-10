@@ -41,12 +41,14 @@ whitespace examples, `<TAB>` stands for one actual tab character and `<SPACE>`
 stands for one actual space. The markers themselves are not Python syntax.
 
 <a id="e101"></a>
+
 ### E101 — Do not mix tabs and spaces in indentation
 
 Use spaces consistently. A tab can look different in different editors, so
 mixing it with spaces makes the block hard to judge.
 
 **Non-example**
+
 ```python
 if True:
 <SPACE><SPACE><TAB>print("hello")
@@ -54,59 +56,71 @@ if True:
 ```
 
 **Corrected example**
+
 ```python
 if True:
     print("hello")
     print("again")
 ```
+
 Both lines inside the block now use spaces. This example still parses; when
 indentation breaks Python syntax completely, see [Syntax errors](#syntax-errors).
 
 <a id="e111"></a>
+
 ### E111 — Indent in four-space multiples
 
 Each step into a block should add four spaces. This makes the shape of your code
 easy to see.
 
 **Non-example**
+
 ```python
 if True:
   print("hello")
 ```
 
 **Corrected example**
+
 ```python
 if True:
     print("hello")
 ```
+
 The block now starts four spaces in, rather than two.
 
 <a id="e117"></a>
+
 ### E117 — Do not indent a block too far
 
 Indent a line by one four-space step for each block it is inside. Extra spaces
 can make a line look as if it belongs to a different block.
 
 **Non-example**
+
 ```python
 if True:
         print("hello")
 ```
 
 **Corrected example**
+
 ```python
 if True:
     print("hello")
 ```
+
 The line now has one indentation step for its one `if` block.
 
 <a id="e225"></a>
+
 ### E225 — Put spaces around `=` and comparisons
 
 Spaces around assignment (`=`) and comparison operators make the two sides
 easier to read.
 
 **Non-example**
+
 ```python
 score=3
 if score==3:
@@ -114,81 +128,100 @@ if score==3:
 ```
 
 **Corrected example**
+
 ```python
 score = 3
 if score == 3:
     print("yes")
 ```
+
 The spaces separate the names and values from the operators.
 
 <a id="e226"></a>
+
 ### E226 — Put spaces around arithmetic operators
 
 Spaces around arithmetic such as `+` and `*` make a calculation easier to scan.
 
 **Non-example**
+
 ```python
 total=score+2
 ```
 
 **Corrected example**
+
 ```python
 total = score + 2
 ```
+
 The assignment and addition are now visually separate.
 
 <a id="e227"></a>
+
 ### E227 — Put spaces around bitwise and shift operators (later topic)
 
 Bitwise operators such as `&` and shift operators such as `<<` are later-topic
 Python. This rule does not mean you need to use them in an introductory task.
 
 **Non-example**
+
 ```python
 flags=left&right
 ```
 
 **Corrected example**
+
 ```python
 flags = left & right
 ```
+
 Spaces make the operator and its two values distinct.
 
 <a id="e228"></a>
+
 ### E228 — Put spaces around modulo
 
 Modulo (`%`) gives the remainder after division. Add spaces around it as you
 would around other arithmetic operators.
 
 **Non-example**
+
 ```python
 remainder=number%2
 ```
 
 **Corrected example**
+
 ```python
 remainder = number % 2
 ```
+
 The spaces make the calculation easier to follow.
 
 <a id="e231"></a>
+
 ### E231 — Add a space after punctuation
 
 When a comma separates items, put a space after it. This makes the items easier
 to tell apart.
 
 **Non-example**
+
 ```python
 colours = ["red","blue"]
 ```
 
 **Corrected example**
+
 ```python
 colours = ["red", "blue"]
 ```
+
 There is now a space after the comma.
 
 <a id="e501"></a>
+
 ### E501 — Keep lines to a readable length
 
 This check uses a 100-character limit, but Ruff has exceptions: for example,
@@ -196,84 +229,101 @@ some long strings, URLs and comment-like lines are not reported. A line that
 passes this check is not automatically easy to understand.
 
 **Non-example**
+
 ```python
 message = "This is a deliberately long message that keeps going so the line crosses the one hundred character limit used by this readability check."
 ```
 
 **Corrected example**
+
 ```python
 message = (
     "This is a deliberately long message that keeps going so the line crosses "
     "the one hundred character limit used by this readability check."
 )
 ```
+
 Splitting the string across lines makes the source easier to view while keeping
 the same message.
 
 <a id="e741"></a>
+
 ### E741 — Avoid names that look like other characters
 
 The lowercase letter `l` can look like the number `1`, while `O` can look like
 zero and `I` like a capital i. Choose a clearer name.
 
 **Non-example**
+
 ```python
 l = 4
 print(l)
 ```
 
 **Corrected example**
+
 ```python
 count = 4
 print(count)
 ```
+
 The name `count` gives a reader more information and is not easily confused.
 
 <a id="n802"></a>
+
 ### N802 — Use lowercase function names (later topic)
 
 Functions are a later topic. When you write one, use lowercase words separated
 by underscores, called `snake_case`.
 
 **Non-example**
+
 ```python
 def ShowScore():
     print("score")
 ```
 
 **Corrected example**
+
 ```python
 def show_score():
     print("score")
 ```
+
 The function name now uses lowercase words separated by an underscore.
 
 <a id="n803"></a>
+
 ### N803 — Use lowercase function arguments (later topic)
 
 Function arguments are names supplied to a function, so this is also a
 later-topic rule. Write them in lowercase with underscores between words.
 
 **Non-example**
+
 ```python
 def show_score(PlayerName):
     print(PlayerName)
 ```
 
 **Corrected example**
+
 ```python
 def show_score(player_name):
     print(player_name)
 ```
+
 Both the argument and its use have been updated to the same lowercase name.
 
 <a id="n806"></a>
+
 ### N806 — Use lowercase local variables (later topic)
 
 A local variable is created inside a function. Functions and their local
 variables are later topics; use lowercase `snake_case` names for those variables.
 
 **Non-example**
+
 ```python
 def show_score():
     PlayerScore = 3
@@ -281,75 +331,91 @@ def show_score():
 ```
 
 **Corrected example**
+
 ```python
 def show_score():
     player_score = 3
     print(player_score)
 ```
+
 The variable and its use now have the same lowercase name.
 
 <a id="n816"></a>
+
 ### N816 — Use lowercase names outside functions
 
 For ordinary names outside functions, use lowercase words separated by
 underscores. Python constants are often written in capitals; Ruff permits those.
 
 **Non-example**
+
 ```python
 playerScore = 3
 ```
 
 **Corrected example**
+
 ```python
 player_score = 3
 ```
+
 Changing the name to `snake_case` makes its word boundary clear. An uppercase
 constant such as `MAX_SCORE` remains allowed by this rule.
 
 <a id="w191"></a>
+
 ### W191 — Use spaces, not tabs, for indentation
 
 A tab is one tab character even if your editor displays it as several spaces.
 Use four space characters for one indentation step.
 
 **Non-example**
+
 ```python
 if True:
 <TAB>print("hello")
 ```
 
 **Corrected example**
+
 ```python
 if True:
     print("hello")
 ```
+
 The visible `<TAB>` marker above represents an actual tab; the corrected line
 starts with four actual spaces.
 
 <a id="w291"></a>
+
 ### W291 — Remove spaces at the end of a line
 
 Trailing whitespace means spaces or tabs after the last visible character.
 Here `<SPACE>` represents one actual space after the closing parenthesis.
 
 **Non-example**
+
 ```python
 print("hello")<SPACE>
 ```
 
 **Corrected example**
+
 ```python
 print("hello")
 ```
+
 The corrected line ends immediately after the closing parenthesis.
 
 <a id="w293"></a>
+
 ### W293 — Keep blank lines empty
 
 A blank line should contain no spaces or tabs. Here `<SPACE>` represents one
 actual space on an otherwise blank line.
 
 **Non-example**
+
 ```python
 score = 3
 <SPACE>
@@ -357,11 +423,13 @@ print(score)
 ```
 
 **Corrected example**
+
 ```python
 score = 3
 
 print(score)
 ```
+
 The line between the statements is now truly empty, rather than containing a
 space character.
 

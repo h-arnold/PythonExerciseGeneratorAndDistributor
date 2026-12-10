@@ -14,7 +14,7 @@
 - Leaving old concatenation fragments while partially rewriting to f-strings.
 - Changing output text correctly but forgetting to fix the arithmetic logic.
 
- ## Suggested teaching flow
+## Suggested teaching flow
 
 1. Model one quick conversion from concatenation to f-string on the board.
 2. Let learners complete exercises 1-3 as confidence builders converting simple concatenation `print()` calls into f-strings.

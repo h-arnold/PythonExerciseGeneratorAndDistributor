@@ -145,7 +145,7 @@ A shortened JSON excerpt from a finished two-part debug notebook is shown below.
 - Students must rewrite the code so it behaves correctly **and** complete the explanation cell with a meaningful summary of the bug. Fresh scaffolds can start with local placeholder explanation-validation constants in the generated test module, but once the exercise contract stabilises, move those values into an exercise-local support module rather than inlining them in individual tests. Ex004 shows the target pattern: the live minimum is `EX004_MIN_EXPLANATION_LENGTH = 50` in [exercises/sequence/ex004_sequence_debug_syntax/tests/expectations.py](../../exercises/sequence/ex004_sequence_debug_syntax/tests/expectations.py), and [exercises/sequence/ex004_sequence_debug_syntax/tests/test_ex004_sequence_debug_syntax.py](../../exercises/sequence/ex004_sequence_debug_syntax/tests/test_ex004_sequence_debug_syntax.py) loads that value from the same canonical exercise-local `tests/` directory.
 - The student-facing explanation prompt stays neutral. Teacher-facing clarifications belong in the exercise-local solution notebook, which keeps the same tags but may include fuller commentary.
 
-#### WJEC command words
+## WJEC command words
 
 A debug part can carry a WJEC command word as the **specification**: the command word states what the program should do, and the buggy code deviates from it.
 
@@ -182,7 +182,7 @@ Remove comments that point out the fault (for example, `# missing brackets`). Le
 ### 5. **Separate student and teacher messaging**
 
 - Student notebook (`notebooks/student.ipynb` inside the exercise folder): neutral titles and prompts, buggy code, concise reflection prompt.
-- Solution notebook (`notebooks/solution.ipynb` inside the same exercise folder): includes the corrected code plus optional teaching notes, keeping the same tag structure so tests can run against either version via the explicit variant contract (`--variant student|solution`). When writing the corrected code, favour stepwise, one-change-per-line examples so students can observe how variables change (for example, use `age_input = input(...)` and `age = int(age_input)` on separate lines, then increment with `age = age + 1` on the next). Avoid compressing multiple transformations into single, compact expressions which hide intermediate steps.
+- Solution notebook (`notebooks/solution.ipynb` inside the same exercise folder): includes the corrected code plus optional teaching notes, keeping the same tag structure so tests can run against either version via the explicit variant contract (`--variant student|solution`). When writing the corrected code, follow the one-thing-per-line contract in `.opencode/agents/exercise-generation.md` §3.9 so students can observe how variables change (for example, use `print("…")` then `age_input = input()` and `age = int(age_input)` on separate lines, then increment with `age = age + 1` on the next, and print the finished value last). Avoid compressing multiple transformations into single, compact expressions which hide intermediate steps — including maths or calls inside `print()` arguments or f-string braces. A compact line may appear in the buggy cell only where compactness is the fault being taught. From ex009 solutions onward (§3.9 boundary), corrected printed messages are direct `print(f"…")` with plain variable names only.
 
 ### 6. **Progress difficulty deliberately**
 
@@ -260,3 +260,4 @@ def test_explanations_have_content(tag: str) -> None:
 - [ ] Solution notebooks mirror the structure and tags while demonstrating the corrected code.
 - [ ] Any WJEC command word is used only where the part implements that pattern, is not in the title, and does not name the bug.
 - [ ] Tests verify the corrected behaviour *and* enforce explanation content using the helpers in `exercise_runtime_support.exercise_framework`.
+- [ ] Corrected solution code is one thing per line (§3.9 in `.opencode/agents/exercise-generation.md`); any compact line remains only where compactness is the taught fault, and tests reject compact corrected submissions.

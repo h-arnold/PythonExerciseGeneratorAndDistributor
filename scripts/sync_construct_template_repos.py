@@ -58,7 +58,7 @@ def discover_constructs(repo_root: Path) -> list[str]:
     return constructs
 
 
-def _check_gh_auth() -> bool:
+def check_gh_auth() -> bool:
     """Return whether the GitHub CLI is authenticated.
 
     Runs ``gh auth status``. Returns ``False`` if ``gh`` is missing or not
@@ -200,7 +200,7 @@ def _create_fallback(
     return _report_repoman_failure("create", construct, create_combined)
 
 
-def _sync_via_repoman(
+def sync_via_repoman(
     construct: str,
     repo_root: Path,
     *,
@@ -424,7 +424,7 @@ def run_sync(
 
     # Auth pre-check (skipped in dry-run, which never pushes to or creates
     # repositories on GitHub).
-    if not dry_run and not _check_gh_auth():
+    if not dry_run and not check_gh_auth():
         logger.error(
             "Not authenticated with GitHub. Run `gh auth login` (and "
             "`gh auth refresh -s repo` for the required scopes) first."
@@ -521,7 +521,7 @@ def _process_single_construct(  # noqa: PLR0913
 ) -> None:
     """Sync a single construct via repoman and record any errors."""
     try:
-        success, error = _sync_via_repoman(
+        success, error = sync_via_repoman(
             construct,
             repo_root,
             dry_run=dry_run,

@@ -144,8 +144,8 @@ If you're creating or modifying exercises, follow the two-phase workflow:
 
 ### Phase 2 — Test Authoring (after teacher approval)
 
-7. Once notebooks are approved and supporting documentation is in place, **create tests** using the **Exercise Test Creator** agent
-8. **Verify tests** pass against the solution variant:
+1. Once notebooks are approved and supporting documentation is in place, **create tests** using the **Exercise Test Creator** agent
+2. **Verify tests** pass against the solution variant:
 
    ```bash
     uv run python scripts/run_pytest_variant.py --variant solution \

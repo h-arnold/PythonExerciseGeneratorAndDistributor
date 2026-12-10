@@ -40,6 +40,7 @@ If you are new to this project, start with one of these two guides:
 | [Modify Exercise Format](exercise-agents/exercise-types/modify.md) | Modify exercise format — cell structure, scaffolding, progression. |
 | [Make Exercise Format](exercise-agents/exercise-types/make.md) | Make exercise format — cell structure, tagged-cell grading model. |
 | [Gap-fill Exercise Format](exercise-agents/exercise-types/gaps.md) | Gap-fill exercise format — gap conventions, scaffolding progression. |
+| [Refactor Exercise Format](exercise-agents/exercise-types/refactor.md) | Refactor exercise format — behaviour-preserving rewrites, structural grading. |
 
 ---
 

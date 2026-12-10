@@ -7,6 +7,7 @@
 2. **Set `PYTUTOR_ACTIVE_VARIANT` in solution notebook's self-checker cell** — The self-checker defaults to `"student"` variant unless the env var is set. Solution notebooks need `os.environ["PYTUTOR_ACTIVE_VARIANT"] = "solution"` at the top of their self-checker cell, otherwise they silently read from `student.ipynb` instead of `solution.ipynb` and all checks fail.
 
 ## Checklist for new exercises
+
 - [ ] `exercises/<construct>/OrderOfTeaching.md` includes the new exercise
 - [ ] `tests/expectations.py` exists with correct expected outputs
 - [ ] `tests/student_checker_support.py` exists and loads from expectations

@@ -51,7 +51,7 @@ For these, the automated review should generate a patch file with explanation an
 **IMPORTANT**: This repository uses a uv-managed virtual environment. Run `uv sync` when dependencies change and execute commands via `uv run ...` (or activate the `.venv` created by uv with `source .venv/bin/activate`) before running diagnostics. Skipping this step leads to missing tooling.
 
 - `uv run ruff check` (with `SIM`, `PLR`, `C90x`, `E/F/W`) — primary lint, complexity, and simplification signals
-- `uv run --with pyright pyright [paths...]` — typing diagnostics. Run against the affected files (or the repo root when surface area is large) so pyright reports new issues.
+- `uv run --with 'pyright[nodejs]' pyright [paths...]` — typing diagnostics (the `[nodejs]` extra bundles a Node runtime, which pyright needs; plain `pyright` fails in node-less environments). Run against the affected files (or the repo root when surface area is large) so pyright reports new issues.
 - Use the advertised `grep` tool for near-duplicate blocks when no dedicated duplication tool is available.
 - Use the advertised `shell` tool (or `execute` with its advertised catalog) to run checks and capture machine-friendly output.
 
@@ -80,7 +80,7 @@ Default thresholds used by automated checks:
 6. Run `uv run ruff check --fix` for lint, complexity, and simplify signals. Apply only safe edits as defined in "Safe Edits".
 7. Run `uv run ruff format` to apply formatting fixes.
 8. Run Pyright diagnostics:
-   - Execute `uv run --with pyright pyright [paths...]`, supplying the changed files or `.` when many files were touched.
+   - Execute `uv run --with 'pyright[nodejs]' pyright [paths...]`, supplying the changed files or `.` when many files were touched.
    - Capture the typing issues reported and include them in the automated report so the manual reviewer can triage any remaining errors.
 9. Check the total line length of files changed. If over 500 lines, suggest splitting into smaller modules when sensible.
 10. Decide next action based on the issues found (see Decision tree).

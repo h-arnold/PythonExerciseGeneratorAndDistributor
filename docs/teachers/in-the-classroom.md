@@ -67,7 +67,7 @@ Figure: The Jupyter kernel in the top right corner of the notebook shows `.venv 
   <figcaption>Selecting the kernel source — choosing Python Environments</figcaption>
 </figure>
 
-3. Select the recommended kernel, which has a star next to it.
+1. Select the recommended kernel, which has a star next to it.
 
 <figure>
   <img src="../images/select-recommend-jupyter-kernel.png" alt="Selecting the recommended Python kernel with a star">
@@ -126,7 +126,7 @@ This backs up their work and, if you enabled autograding when you set up the ass
 ## What you'll see as a teacher
 
 > **Note:** The autograder is currently broken and I won't be fixing it until [Classroom 50](https://fifty.foundation/), the successor to GitHub Classroom, is released. In the meantime, you can still use the self-checker to give students feedback.
-
+>
 > **📖 Detailed classroom tips:** See [Classroom Practices](classroom-practices.md) for start-of-lesson routines, troubleshooting common issues, and building good git habits.
 
 ---
