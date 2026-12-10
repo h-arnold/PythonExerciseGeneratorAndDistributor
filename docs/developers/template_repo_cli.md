@@ -277,7 +277,7 @@ The teacher-side Classroom 50 grading bundle (generic `autograder.py` plus hidde
 - `data_types` — Type system
 - `lists` — List operations
 - `dictionaries` — Dictionary operations
-- `functions` — Function definitions
+- `subroutines` — Procedures and functions
 - `file_handling` — File I/O
 - `exceptions` — Error handling
 - `libraries` — External libraries

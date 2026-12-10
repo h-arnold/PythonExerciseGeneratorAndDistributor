@@ -467,13 +467,13 @@ def test_main_creates_canonical_refactor_scaffold(
     exercise_key = _run_main(
         "ex099",
         "Refactor Example",
-        "functions",
+        "subroutines",
         "refactor",
         slug="extract_function",
         tmp_path=tmp_path,
         monkeypatch=monkeypatch,
     )
-    exercise_dir = tmp_path / "exercises" / "functions" / exercise_key
+    exercise_dir = tmp_path / "exercises" / "subroutines" / exercise_key
     student_notebook_path = exercise_dir / "notebooks" / "student.ipynb"
     test_path = exercise_dir / "tests" / f"test_{exercise_key}.py"
 
@@ -489,7 +489,7 @@ def test_main_creates_canonical_refactor_scaffold(
         "exercise_id": 99,
         "slug": exercise_key,
         "title": "Refactor Example",
-        "construct": "functions",
+        "construct": "subroutines",
         "exercise_type": "refactor",
         "parts": 1,
     }

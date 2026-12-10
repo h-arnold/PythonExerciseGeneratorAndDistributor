@@ -45,7 +45,7 @@ CONSTRUCT_ORDER: list[str] = [
     "data_types",
     "lists",
     "dictionaries",
-    "functions",
+    "subroutines",
     "file_handling",
     "exceptions",
     "libraries",
@@ -651,7 +651,7 @@ def _progression_rules() -> dict[str, list[re.Pattern[str]]]:
             re.compile(r"\.get\s*\("),
             re.compile(r"\.items\s*\("),
         ],
-        "functions": [
+        "subroutines": [
             re.compile(r"^\s*def\s+", re.MULTILINE),
             re.compile(r"\breturn\b"),
         ],
@@ -837,7 +837,7 @@ def _scan_for_progression_violations(  # noqa: C901
             continue
         for pat in rules.get(construct, []):
             # Special-case: allow a single top-level `def solve()` wrapper (and returns inside it)
-            if construct == "functions":
+            if construct == "subroutines":
                 func_defs = list(
                     re.finditer(r"^\s*def\s+([A-Za-z_]\w*)\s*\(", executable_text, re.M)
                 )

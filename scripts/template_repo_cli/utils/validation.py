@@ -12,7 +12,7 @@ VALID_CONSTRUCTS = {
     "data_types",
     "lists",
     "dictionaries",
-    "functions",
+    "subroutines",
     "file_handling",
     "exceptions",
     "libraries",

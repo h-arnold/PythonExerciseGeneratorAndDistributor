@@ -59,7 +59,7 @@ You must craft exercises using only computational constructs and concepts that s
 - Data Types and Casting — int, float, str, converting types
 - Lists — sorting and looping over collections
 - Dictionaries — key–value data
-- Functions and Procedures — breaking code into reusable parts
+- Subroutines (procedures and functions) — breaking code into reusable parts
 - File Handling — reading and writing files
 - Exception Handling — handling errors safely
 - Using Python Libraries — using built-in and external libraries
@@ -149,8 +149,8 @@ Always use meaningful variable names, for example:
 
 ### 3.6 Docstrings Policy
 
-- Before the Functions construct is taught, avoid requiring docstrings or named helper functions. Keep the code simple.
-- After Functions is taught, include docstrings only when the exercise content deliberately teaches named functions.
+- Before the Subroutines construct is taught, avoid requiring docstrings or named helper functions. Keep the code simple.
+- After the Subroutines construct is taught, include docstrings only when the exercise content deliberately teaches named functions.
 
 ### 3.7 Namespace Isolation
 
@@ -228,7 +228,7 @@ If flattened notebook or test surfaces are materialised elsewhere for export/run
 
 > **⚠️ Important:** Exercises are created directly in the main branch. The canonical authoring path under `exercises/` must follow the pattern `<construct>/<exercise_key>/` where:
 >
-> - `<construct>` is one of: `sequence`, `selection`, `iteration`, `data_types`, `lists`, `dictionaries`, `functions`, `file_handling`, `exceptions`, `libraries`, `oop`
+> - `<construct>` is one of: `sequence`, `selection`, `iteration`, `data_types`, `lists`, `dictionaries`, `subroutines`, `file_handling`, `exceptions`, `libraries`, `oop`
 > - `<exercise_key>` is the exercise identifier folder (for example, `ex012_loops_running_total`)
 >
 > Do not introduce `type` as a canonical path segment under `exercises/`. Store exercise type in `exercises/<construct>/<exercise_key>/exercise.json` instead.
@@ -379,9 +379,9 @@ Rules:
 ## 8. Quick Reference Card
 
 - **Always read the necessary instructions**: Always open and read (`read` tool) the entire set of instructions for a given coding exercise type.
-- **Pedagogy**: Use only previously taught constructs. Follow the progression: Sequence → Selection → Iteration → Data Types → Lists → Dictionaries → Functions → File Handling → Exception Handling → Libraries → OOP.
+- **Pedagogy**: Use only previously taught constructs. Follow the progression: Sequence → Selection → Iteration → Data Types → Lists → Dictionaries → Subroutines → File Handling → Exception Handling → Libraries → OOP.
 - **Format**: 10 parts for Debug/Modify/Refactor; 3–5 for Make. Use `exerciseN` tags.
-- **Convention**: Standardise on tagged cells plus output-oriented tests for non-debug exercises; only introduce named functions when the lesson actually teaches them. No docstrings until the Functions construct is reached.
+- **Convention**: Standardise on tagged cells plus output-oriented tests for non-debug exercises; only introduce named functions when the lesson actually teaches them. No docstrings until the Subroutines construct is reached.
 - **Command words**: New exercises only; use WJEC command words only where the task naturally implements the pattern; write prompts as `print("…")` then `input()`; show entries as `[Input: value]`; use a condition-controlled `while` for rogue values with no `while True` and no `break`.
 - **One thing per line** (§3.9): one named step per line in all exercise code — no nested reads/casts/calculations, no maths or calls inside f-string braces anywhere or in `print()` (pre-milestone concatenation exception aside); from `ex009` solutions onward, variable messages are direct `print(f"…")` with plain variable names only (§3.9 boundary).
 - **Workflow Phase 1**: Scaffold with `scripts/new_exercise.py` → author notebooks → run `exercise-reviewer` → teacher approves → generate supporting docs → run `exercise-reviewer` again.

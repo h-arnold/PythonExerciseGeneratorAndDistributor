@@ -21,7 +21,7 @@ _KNOWN_CONSTRUCTS = (
     "data_types",
     "dictionaries",
     "exceptions",
-    "functions",
+    "subroutines",
     "iteration",
     "libraries",
     "selection",
