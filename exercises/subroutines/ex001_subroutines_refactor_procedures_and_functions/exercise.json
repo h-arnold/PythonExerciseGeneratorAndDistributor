@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "exercise_key": "ex001_subroutines_refactor_procedures_and_functions",
+  "exercise_id": 1,
+  "slug": "ex001_subroutines_refactor_procedures_and_functions",
+  "title": "Procedures and Functions Refactor",
+  "construct": "subroutines",
+  "exercise_type": "refactor",
+  "parts": 10
+}
