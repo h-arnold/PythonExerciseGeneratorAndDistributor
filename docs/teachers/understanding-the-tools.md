@@ -5,7 +5,7 @@ This guide explains the key tools this project uses and how they fit together. Y
 - [Understanding the Tools — A Teacher's Overview](#understanding-the-tools--a-teachers-overview)
   - [GitHub](#github)
   - [GitHub Repositories](#github-repositories)
-  - [GitHub Classroom](#github-classroom)
+  - [Classroom 50](#classroom-50)
   - [GitHub Codespaces](#github-codespaces)
   - [Version Control (Git)](#version-control-git)
     - [Committing changes](#committing-changes)
@@ -25,7 +25,7 @@ GitHub is a website that stores code online. Think of it like Google Drive for p
 In this project, you'll use GitHub for two things:
 
 - **Storing your exercises** — this repository (`PythonExerciseGeneratorAndDistributor`) is where you create, edit, and organise exercises.
-- **Distributing work to students** — you'll push a copy of selected exercises to a new repository, then use GitHub Classroom to give each student their own copy.
+- **Distributing work to students** — you'll push a copy of selected exercises to a new repository, then use Classroom 50 to give each student their own copy.
 
 > **📌 What you need:** A free GitHub account. If your school uses GitHub, you may already have one. Sign up at [github.com](https://github.com).
 
@@ -40,22 +40,31 @@ There are three types of repo involved in this workflow:
 | Type | What it's for |
 | --- | --- |
 | **Source repo** | Where you author and edit exercises (this repo: `PythonExerciseGeneratorAndDistributor`). |
-| **Template repo** | A packaged subset of exercises, created by the `repoman` tool, ready to use in Classroom. |
-| **Student repos** | Individual copies that GitHub Classroom creates when students accept an assignment. Each student gets their own. |
+| **Template repo** | A packaged subset of exercises, created by the `repoman` tool, ready to use as a Classroom 50 assignment template. |
+| **Student repos** | Individual copies that Classroom 50 creates when students accept an assignment. Each student gets their own. |
 
 ---
 
-## GitHub Classroom
+## Classroom 50
 
-GitHub Classroom is a free tool that helps you manage coding assignments. When you create an assignment and point it at a template repository, Classroom:
+Classroom 50 is a free, open-source tool (from the Fifty Foundation) that
+manages coding assignments on GitHub. It replaced GitHub Classroom, which
+GitHub has discontinued. When you register an assignment and point it at a
+template repository, Classroom 50:
 
 1. Creates a **copy of the template for each student** who accepts.
-2. Links those copies to your Classroom roster so you can track submissions.
-3. (Optional) Runs **autograding tests** when students push their work, showing results in the Classroom dashboard.
+2. Links those copies to your classroom roster so you can track submissions.
+3. Runs **autograding** on submitted work using the grading bundle you
+   publish, and records a score with one row per test case.
 
-**You don't need to install anything.** Classroom runs in your browser at [classroom.github.com](https://classroom.github.com).
+**You don't need to install anything for students.** Classroom 50 works
+through GitHub: as a teacher you register assignments with its `gh teacher`
+command, and students accept assignments in Classroom 50 and then open their
+own copy in Codespaces, as before.
 
-> **📌 Getting started:** You'll need to authorise Classroom to access your GitHub account (or your school's GitHub organisation). Follow the on-screen prompts — it takes about two minutes.
+> **📌 Getting started:** Your school's organisation owner sets up the
+> organisation and classroom once. After that, follow
+> [Getting Started](getting-started.md) to register an assignment.
 
 ---
 
@@ -69,7 +78,7 @@ Codespaces gives every student a **ready-to-go coding environment in their brows
 - **Works on any device** — Chromebooks, tablets, school laptops — as long as there's a browser and internet connection.
 - **Pre-configured.** The environment comes with the right extensions, settings, and files already in place. Students open it and start coding.
 - **Isolated.** Each student's workspace is separate. Nobody's setup affects anyone else's.
-- **Free.** All users get 50 hours free Codespaces usage per month. Getting a free GitHub Education licence get 150 hours free usage for students and teachers.
+- **Included with GitHub.** Codespaces hours come with your GitHub plan (GitHub Education provides extra hours) — check your plan's monthly allowance and stop unused Codespaces to save hours.
 
 ---
 
@@ -189,8 +198,8 @@ Here's the complete flow, from your desk to your students' screens:
   2. Run repoman ──►  Creates a template repo ──►        
                                on GitHub                           
                                                                     
-  3. Create Classroom           Assignment linked                  
-     assignment                  to template repo                  
+  3. Register Classroom 50      Assignment linked to               
+     assignment (gh teacher)    template repo + grading bundle    
          │                                                         
   4. Students accept                                         Each gets their own
      assignment                                               copy of the repo
@@ -204,8 +213,9 @@ Here's the complete flow, from your desk to your students' screens:
   7. Students commit                                     Work saved to their
      and push                                            GitHub repo
                                                               ↓
-  8. (Optional)                                         Results appear in
-     Autograding runs                                    Classroom dashboard
+  8. Classroom 50 grades                                    Score recorded on
+     the submission with the                               the submission; you
+     published bundle                                      collect scores
 ```
 
-**In short:** You create and organise exercises in the source repo. You package them into a template. Classroom hands copies to students. Students work in Codespaces. Git tracks everything. Autograding (currently broken) reports back.
+**In short:** You create and organise exercises in the source repo. You package them into a template and register it with Classroom 50. Classroom 50 hands copies to students and grades their submissions with your published bundle. Students work in Codespaces. Git tracks everything.

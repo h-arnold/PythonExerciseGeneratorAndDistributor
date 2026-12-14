@@ -277,7 +277,7 @@ def generate_docs_page(
     lines.append(
         "This page lists the template repositories created for each construct. "
         "Each repository contains the exercises for that construct, ready to "
-        "use in GitHub Classroom."
+        "use as Classroom 50 assignment templates."
     )
     lines.append("")
     lines.append("## Available Constructs")

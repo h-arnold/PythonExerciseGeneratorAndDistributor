@@ -81,4 +81,4 @@ Teachers:
 
 - Reference the solution notebook in this exercise folder: [notebooks/solution.ipynb](notebooks/solution.ipynb)
 - Exercise-local tests are deterministic and fast (< 1s total)
-- Can be used with GitHub Classroom autograding
+- Graded through Classroom 50 using the exercise-local tests

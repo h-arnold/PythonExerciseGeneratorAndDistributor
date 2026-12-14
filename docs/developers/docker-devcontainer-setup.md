@@ -21,8 +21,8 @@ Location: `/.devcontainer/devcontainer.json`
 
 - Uses the published `mcr.microsoft.com/devcontainers/python:3.14` image directly
 - Installs VS Code features for GitHub CLI and Git LFS
-- Runs `curl -LsSf https://astral.sh/uv/install.sh | sh && uv sync && . .venv/bin/activate` as a post-create command to prime the virtual environment
-- Installs the maintainer extension set (Ruff, Python, Pylance, Jupyter family, Markdown linting, Copilot Chat)
+- Runs `curl -LsSf https://astral.sh/uv/install.sh | sh && uv sync && . .venv/bin/activate && apt update && apt install -y git-lfs && curl -fsSL https://opencode.ai/v2/install | bash` as a post-create command to prime the virtual environment and install OpenCode
+- Installs the maintainer extension set (Ruff, Python, Pylance, Jupyter family, Markdown linting)
 - Launches the Jupyter kernel watchdog via `postStartCommand`
 
 #### Student template devcontainer

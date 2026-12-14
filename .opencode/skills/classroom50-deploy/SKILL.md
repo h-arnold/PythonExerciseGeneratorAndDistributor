@@ -7,7 +7,7 @@ description: Use when preparing, registering, publishing, or verifying a Classro
 
 Use this workflow for an **individual assignment with an existing student template** and a per-assignment hidden grading bundle. The exercise selection is an input to the builder; it need not include every exercise in the template. Run commands from the exercise source repository root unless a command uses `git -C` or says otherwise. Use `uv` for Python work.
 
-The supported builder and grader interface is [docs/developers/classroom50-autograder.md](../../../docs/developers/classroom50-autograder.md). The [Sequence first-three deployment record](../../../docs/teachers/classroom50-sequence-first-three-deployment-2026-09-30.md) is an example, not a reusable configuration or a live-grading success claim. Check the current Classroom 50 [teacher CLI guide](https://github.com/foundation50/classroom50/wiki/CLI-Teacher-Guide) if its commands change.
+The supported builder and grader interface is [docs/developers/classroom50-autograder.md](../../../docs/developers/classroom50-autograder.md). Check the current Classroom 50 [teacher CLI guide](https://github.com/foundation50/classroom50/wiki/CLI-Teacher-Guide) if its commands change.
 
 ## Inputs and boundaries
 
@@ -186,4 +186,4 @@ gh workflow run collect-scores.yaml --repo "$ORG/classroom50" \
   -f classroom="$CLASSROOM" -f assignment="$SLUG"
 ```
 
-Verify the collected result rather than inferring it from publication. These steps require the student's or staff tester's own account/repository and were **not** performed in the Sequence first-three deployment record.
+Verify the collected result rather than inferring it from publication. These steps require the student's or staff tester's own account/repository.

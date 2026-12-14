@@ -1,6 +1,6 @@
-# Creating Template Repositories for GitHub Classroom
+# Creating Template Repositories for Classroom 50
 
-This guide explains how to turn a set of Python exercises into a **template repository** on GitHub. A template repository is a special kind of repository that you use as a starting point for GitHub Classroom assignments. Once you create one, students get a copy with their own workspace when they accept the assignment.
+This guide explains how to turn a set of Python exercises into a **template repository** on GitHub. A template repository is a special kind of repository that you use as a starting point for Classroom 50 assignments. Once you create one and register it with Classroom 50, students get a copy with their own workspace when they accept the assignment.
 
 > **📖 Full reference:** If you need details on every possible flag and option, see the developer guide at [`docs/developers/template_repo_cli.md`](../developers/template_repo_cli.md).
 
@@ -37,7 +37,7 @@ This command bundles every exercise from the `sequence` topic into a new templat
 repoman create --construct sequence --repo-name sequence-exercises
 ```
 
-After it finishes, you will have a new repository on GitHub. It will be public and marked as a template — ready to use in GitHub Classroom.
+After it finishes, you will have a new repository on GitHub. It will be public and marked as a template — ready to use as a Classroom 50 assignment template.
 
 ### Choosing exercises by type
 
@@ -149,9 +149,9 @@ repoman list --construct sequence
 ## What happens next
 
 1. Your template repository is now on GitHub.
-2. Go to **GitHub Classroom**, create a new assignment, and choose "Import from a template repository".
-3. Select the repository you just created.
-4. Students accept the assignment and get their own copy with the exercises ready to go.
+2. In a terminal, install the teacher CLI and sign in: `gh extension install foundation50/gh-teacher`, then `gh teacher login`.
+3. Register it as a Classroom 50 assignment, and publish its grading bundle — see [Getting Started](getting-started.md) step 3 and [Creating Custom Exercise Sets](creating-exercise-sets.md) step 5 for the exact commands.
+4. Students accept the assignment in Classroom 50 and get their own copy with the exercises ready to go.
 
 ---
 

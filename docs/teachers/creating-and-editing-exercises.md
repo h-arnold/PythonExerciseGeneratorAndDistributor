@@ -41,24 +41,17 @@ Before you make any changes, create a **branch**. A branch is like a separate co
 
 ## Creating New Exercises with the AI Assistant
 
-This repository includes a specialised Copilot assistant called the **Exercise Generation** agent that can create complete exercises (notebooks, solutions, and tests) from a short description.
+This repository includes a specialised OpenCode assistant called the **Exercise Generation** agent that can create complete exercises (notebooks, solutions, and tests) from a short description. See [Generating Exercises with OpenCode](exercise-generation.md) for setup.
 
 ### Quick steps
 
-1. **Open Copilot Chat** — Click the Chat icon in the left sidebar (a speech bubble) or press `Ctrl+Alt+I` / `Cmd+Ctrl+I`.
-2. **Select the Exercise Generation agent** — In the model selector at the top of the chat panel, choose **Exercise Generation**.
+1. **Open the Terminal** — In VS Code, press `Ctrl+`` ` (or **Terminal > New Terminal** from the menu) and run `opencode` from the repository folder.
+2. **Select the Exercise Generation agent** — In OpenCode, press `Ctrl+X`, then `A` to list agents, and choose **Exercise Generation**.
 3. **Describe what you want** — For example:
    > "Create a set of modify exercises on string slicing for students who've just finished ex003."
 4. **Review the suggestion** — The agent will describe what it plans to create. You can ask for changes (e.g., "Make the third task harder").
-5. **Run the scaffold command** — The agent will tell you to run something like:
-
-   ```bash
-   uv run python scripts/new_exercise.py ex050 "String Slicing" \
-     --construct sequence --type modify --slug string_slicing
-   ```
-
-   Copy and paste that into the **Terminal** (`Ctrl+`` `).
-6. **Add the content** — The agent generates the notebook structure. Open both `student.ipynb` and `solution.ipynb` and paste in the exercise content the agent provided.
+5. **Let the agent scaffold and write** — The agent creates the exercise folder and generates both notebooks for you (it may run `scripts/new_exercise.py` itself). Open both `student.ipynb` and `solution.ipynb` in the file explorer to review what it wrote.
+6. **Check the files it changed** — Look at the changed-files list in OpenCode and in VS Code's Source Control panel before approving anything.
 7. **Verify** — Run the quality check (see [Verifying Your Changes](#verifying-your-changes) below).
 
 > **📖 Full guide:** For a detailed walkthrough with examples and best practices, see [exercise-generation.md](exercise-generation.md).

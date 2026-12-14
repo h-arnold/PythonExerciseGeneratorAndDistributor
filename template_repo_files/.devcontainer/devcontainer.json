@@ -27,7 +27,7 @@
         "python.analysis.typeCheckingMode": "basic",
         "python.formatting.provider": "none",
 
-        // Copilot chat features
+        // AI chat features (disabled for students)
         "chat.disableAIFeatures": true,
         
         

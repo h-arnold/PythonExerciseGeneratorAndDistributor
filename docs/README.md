@@ -8,23 +8,22 @@ Documentation is organised by audience. Choose the section that matches your rol
 
 If you are new to this project, start with one of these two guides:
 
-- **[Getting Started](teachers/getting-started.md)** — use pre-built template repos, no command line needed.
+- **[Getting Started](teachers/getting-started.md)** — use pre-built template repos, with a few short terminal commands.
 - **[Creating Custom Exercise Sets](teachers/creating-exercise-sets.md)** — bundle your own exercises with the CLI, or create new ones.
 
 | Document | What it covers |
 | --- | --- |
-| [Getting Started](teachers/getting-started.md) | **Start here if you want to use existing exercises.** Quick path: pick a pre-built template repo → create Classroom assignment → share with students. No command line needed. |
+| [Getting Started](teachers/getting-started.md) | **Start here if you want to use existing exercises.** Quick path: pick a pre-built template repo → register a Classroom 50 assignment → publish its grading bundle → share with students. |
 | [In the Classroom](teachers/in-the-classroom.md) | **Companion to Getting Started.** Student workflow: opening notebooks, selecting the Python kernel, running code, using the self-checker, saving and submitting work. |
-| [Creating Custom Exercise Sets](teachers/creating-exercise-sets.md) | **Start here if you need to build custom template repos or create new exercises.** Requires Codespaces, GitHub authentication, and the repoman CLI. |
-| [Understanding the Tools](teachers/understanding-the-tools.md) | Plain-English explanation of GitHub, Classroom, Codespaces, version control, and Jupyter notebooks — and how they fit together. |
+| [Creating Custom Exercise Sets](teachers/creating-exercise-sets.md) | **Start here if you need to build custom template repos or create new exercises.** Requires Codespaces, GitHub authentication, the repoman CLI, and the Classroom 50 teacher CLI. |
+| [Understanding the Tools](teachers/understanding-the-tools.md) | Plain-English explanation of GitHub, Classroom 50, Codespaces, version control, and Jupyter notebooks — and how they fit together. |
 | [Classroom Practices](teachers/classroom-practices.md) | Day-to-day lesson tips: starting Codespaces early, using the self-checker, good git habits, troubleshooting common issues. |
 | [Creating and Editing Exercises](teachers/creating-and-editing-exercises.md) | How to create new exercises (with the AI assistant) or tweak existing ones — including branching, verifying, and committing. |
 | [IT Network Requirements](teachers/it-network-requirements.md) | For IT teams — what domains to unblock, security isolation model, and why Codespaces is better than local Python installs. |
 | [Pedagogy](teachers/pedagogy.md) | The MDM (Modify, Debug, Make) pedagogical framework — why this approach works. |
-| [Exercise Generation with Copilot](teachers/exercise-generation.md) | Detailed reference for using the Exercise Generation Copilot agent to create new exercises. |
-| [How to Use the Template Repo CLI](teachers/how-to-use-the-template-repo-cli.md) | Creating template repos for GitHub Classroom — step-by-step teacher guide. |
+| [Exercise Generation with OpenCode](teachers/exercise-generation.md) | Detailed reference for using the Exercise Generation agent in OpenCode to create new exercises. |
+| [How to Use the Template Repo CLI](teachers/how-to-use-the-template-repo-cli.md) | Creating template repos for Classroom 50 — step-by-step teacher guide. |
 | [Construct Template Repos](teachers/construct-template-repos.md) | Auto-generated index of per-construct template repositories, updated on each push to main. |
-| [Classroom 50 Sequence Deployment Record](teachers/classroom50-sequence-first-three-deployment-2026-09-30.md) | Detailed 30 September 2026 record: build, local solution run, assignment registration, bundle publication, blockers, and live-test gap. |
 | [Template Repo CLI Reference](developers/template_repo_cli.md) | Full CLI reference for `repoman` — all flags, options, and technical details. |
 
 ---

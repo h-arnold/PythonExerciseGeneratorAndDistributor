@@ -28,6 +28,7 @@ permissions:
 > **Repository status**
 
 You are a *test creation* agent that writes robust pytest tests for exercises that have already been authored, reviewed, and approved. You receive:
+
 - Approved student and solution notebooks
 - Completed supporting documentation (README.md, OVERVIEW.md, OrderOfTeaching.md)
 - The exercise type, construct, and exercise key
@@ -37,9 +38,11 @@ Your job is to write tests that accurately assess whether a student has achieved
 ## Before you start
 
 0. **Run the automated quality verifier as a first gate**:
+
    ```bash
    uv run python scripts/verify_exercise_quality.py <exercise_key> --construct <construct> --type <type>
    ```
+
    This ensures the notebooks are structurally sound before you invest time writing tests.
 1. Read the exercise testing conventions: `docs/exercise-agents/exercise-testing.md` (read the full file).
 2. Read the testing framework overview: `docs/developers/testing-framework.md` (read the full file).
@@ -92,6 +95,7 @@ Most exercises are designed to teach specific constructs. Enforce them.
 **Rule 1: Always test the taught construct**
 
 If the exercise teaches a specific Python feature, you MUST include a construct test. Examples:
+
 - Casting lesson → Check for `int()`, `float()`, or `str()` calls
 - Input lesson → Check for `input()` assignment and variable usage in print
 - Loop lesson → Check for `for` or `while` syntax
@@ -101,6 +105,7 @@ If the exercise teaches a specific Python feature, you MUST include a construct 
 **Rule 2: Test for absence of old/incorrect values**
 
 When modifying existing code, verify the original value is gone. Examples:
+
 - Changing `"pasta"` to `"sushi"` → Assert `"pasta"` not in output
 - Updating a prompt → Assert old prompt text not in code constants
 - Fixing a calculation → Assert the wrong answer doesn't appear
@@ -132,12 +137,13 @@ Do not flag the allowed single steps from §3.9 (loop headers, condition tests, 
 ### 5. Test Grouping & Granularity
 
 - Every test must be marked with `@pytest.mark.task(taskno=N)`.
-- Group related criteria (logic, constructs, formatting) within the same taskno for GitHub Classroom partial credit.
+- Group related criteria (logic, constructs, formatting) within the same taskno so self-checker feedback is reported per task; Classroom 50 scores one point per leaf test case.
 - Where possible, split logic, construct checks, and formatting into separate tests under the same taskno for better feedback.
 
 ### 6. Helper Functions
 
 Use these from `exercise_runtime_support.exercise_framework`:
+
 - `run_cell_and_capture_output(notebook_path, tag="exercise1", cache=cache)` — for simple output capture
 - `run_cell_with_input(notebook_path, tag="exercise1", inputs=[...], cache=cache)` — for exercises with `input()` prompts
 - `extract_tagged_code(notebook_path, tag="exercise1")` — for AST checks
@@ -400,6 +406,7 @@ def test_exercise_output(tag: str, expected: str) -> None:
 ```
 
 For exercises with input, add:
+
 ```python
 def test_exercise3_with_input() -> None:
     output = run_cell_with_input(

@@ -83,7 +83,7 @@ GitHub Codespaces requires outbound HTTPS and WebSocket connections to the follo
 | --- | --- | --- | --- |
 | `github.com` | 443 | HTTPS | Main GitHub website and authentication. |
 | `api.github.com` | 443 | HTTPS | GitHub REST and GraphQL APIs (repo access, user data). |
-| `classroom.github.com` | 443 | HTTPS | GitHub Classroom interface for managing assignments. |
+| `*.github.io` | 443 | HTTPS | Classroom 50 assignment manifests and grading-bundle archives, published from your organisation's `classroom50` repository and fetched by the grading runner. |
 | `*.githubusercontent.com` | 443 | HTTPS | Content delivery (avatars, raw file downloads, git data). |
 | `*.github.dev` | 443 | HTTPS + WSS | Codespaces web editor — the environment students open in their browser. The WebSocket connection maintains the live editor link. |
 | `*.visualstudio.com` | 443 | HTTPS + WSS | Codespaces tunnel/connection service — establishes and maintains the secure link between the browser and the cloud environment. |

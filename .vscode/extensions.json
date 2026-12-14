@@ -3,8 +3,6 @@
         "ms-python.python",
         "ms-python.vscode-pylance",
         "charliermarsh.ruff",
-        "github.copilot",
-        "github.copilot-chat",
         "donjayamanne.vscode-default-python-kernel"
     ]
 }

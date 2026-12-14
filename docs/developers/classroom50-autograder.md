@@ -11,9 +11,12 @@ the execution and variant contract in [execution-model.md](execution-model.md) a
 the deployment workflow below, reviewed against the Classroom 50
 `Advanced-Autograding` result contract. The test surface that keeps this document
 aligned is in [testing-framework.md](testing-framework.md). No Classroom 50 classroom creation
-or management functionality is built here; classroom operation (assignment
-registration, the bundle commit, roster, accept, submit, Collect) stays a manual
-teacher follow-up.
+or management functionality is built here; classroom operation (organisation
+and classroom setup, assignment registration, the bundle commit, roster,
+accept, submit, Collect) is done with Classroom 50's own teacher CLI and is a
+manual teacher step. The staged deployment workflow is in the
+`classroom50-deploy` skill (`.opencode/skills/classroom50-deploy/SKILL.md`);
+live student grading through that workflow has been confirmed working.
 
 There is no OrderOfTeaching.md change in this round.
 
@@ -278,7 +281,7 @@ teacher inputs, not builder inputs.
 ## Out of scope
 
 No classroom scaffolding, roster management, assignment registration,
-`assignments.json` writing, score collection, submission download, token
-handling, or web/CLI classroom automation is built here. No live pilot
-operation, notebook content change, tagged-cell change, pedagogical change,
-exercise-type metadata change, or sequence rollout is included.
+score collection, submission download, token handling, or web/CLI classroom
+automation is built here; those operations use Classroom 50's own teacher
+CLI (see the `classroom50-deploy` skill).
+This contract covers only the generic bundle builder and bundle grader.

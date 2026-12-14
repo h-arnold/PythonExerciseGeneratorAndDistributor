@@ -341,20 +341,21 @@ When updating existing exercises:
 
 ## Deprecating Exercises
 
-If an exercise needs to be removed:
+If an exercise needs to be removed, do not delete it in the same change
+without maintainer review: confirm the replacement coverage, remove it from
+the relevant construct template, and record the reason in the commit/merge
+request. There is no deprecated-exercise directory in the canonical layout.
 
-1. **Don't delete**: Move to `exercises/deprecated/<exercise_key>/`
-2. **Update README**: Document why it was deprecated
-3. **Keep tests**: Mark with `@pytest.mark.skip` and reason
-4. **Remove from student notebooks**: But keep in repository for reference
+## OpenCode Integration
 
-## GitHub Copilot Integration
+### Repository instructions
 
-### Custom Instructions
+`AGENTS.md` provides repo-wide context to OpenCode, and
+`.opencode/agents/*.md` defines the repository's custom agents. See
+[OpenCode V2 Repository Guidance](opencode-v2.md) for agent IDs, invocation,
+and the V2 tool contract.
 
-`AGENTS.md` provides repo-wide context to Copilot.
-
-**What to include**:
+**What to include in `AGENTS.md`**:
 
 - Project structure overview
 - Coding standards specific to this repo
@@ -376,6 +377,13 @@ If an exercise needs to be removed:
 - Keep aligned with actual exercise patterns
 - Update when pedagogical approach changes
 - Test by generating sample exercises
+
+### Classroom 50 deployment
+
+The `.opencode/skills/classroom50-deploy/SKILL.md` skill guides the staged
+Classroom 50 deployment (build, place, commit, verify) for a teacher-side
+grading bundle. The generic grader and bundle builder contract is in
+[classroom50-autograder.md](classroom50-autograder.md).
 
 ## Troubleshooting Development Issues
 

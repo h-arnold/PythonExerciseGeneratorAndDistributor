@@ -28,7 +28,7 @@ This simple habit saves 5–10 minutes of dead time per lesson. Here's the routi
 
 While that loads, you can take the register, recap the previous lesson, or hand out starter activities. By the time you're ready to start, their environment is ready.
 
-> **💡 Tip:** Bookmark the GitHub Classroom assignment page, or give students a short link to their repo. The fewer steps they have to remember, the better.
+> **💡 Tip:** Bookmark the assignment's organisation/classroom page, or give students a short link to their repo. The fewer steps they have to remember, the better.
 
 ---
 
@@ -124,7 +124,7 @@ Most issues are quick to fix. Here are the common ones:
 | --- | --- | --- |
 | **Codespace won't start** | Browser or network issue. | Refresh the page. If it still won't start, try a different browser or check your internet. |
 | **Codespace timed out / stopped** | Inactivity timeout (30 min by default). | Click **Start** or **Resume** — your files are still there. |
-| **"Kernel not found" or "No kernel"** | The Python kernel hasn't started yet. | Click the **Select Kernel** button (top-right of the notebook) and pick the recommended option (usually "Python 3.11" or "Python Environments"). If there's only one option, select it. |
+| **"Kernel not found" or "No kernel"** | The Python kernel hasn't started yet. | Click the **Select Kernel** button (top-right of the notebook) and pick the recommended `.venv` (Python 3.14) option. If there's only one option, select it. |
 | **Code runs but output looks wrong** | A logic error in the student's code. | Read the instruction again. Check variable names and values. Run the self-checker for specific feedback. |
 | **Self-checker shows "Not run" for a completed exercise** | The cell tag might be missing or the code wasn't saved. | Make sure the cell actually contains code. Run it once, then re-run the checker. |
 | **Self-checker says everything is OK but the student has not done the work** | The kernel still remembers `PYTUTOR_ACTIVE_VARIANT=solution` from a solution notebook that ran in it earlier, so the checker read the answers instead of the student's code. | Use the **Kernel** menu at the top of the notebook and choose **Restart Kernel…**, then run the self-checker cell again. Nothing in the notebook needs changing. |
@@ -146,4 +146,4 @@ Make this the last 2-3 minutes of every lesson. Build the habit:
 2. **Push** — Click Sync Changes to upload.
 3. **Stop the Codespace** — Close the tab, or stop it from the Codespaces dashboard at [github.com/codespaces](https://github.com/codespaces). This frees up usage time.
 
-> **🤔 Why stop the Codespace?** Codespaces has a monthly usage limit (free tier includes 60 hours). Stopping unused Codespaces saves those hours for when students are actually working.
+> **🤔 Why stop the Codespace?** Codespaces usage counts against your plan's monthly allowance. Stopping unused Codespaces saves those hours for when students are actually working.

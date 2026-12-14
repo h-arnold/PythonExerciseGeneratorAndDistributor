@@ -46,7 +46,7 @@ exercises/             # Canonical source-repo home for exercise-specific assets
       solution.ipynb   # Canonical instructor solution notebook in the source repo
     tests/             # Canonical repository-side exercise-specific tests
 tests/                 # Shared pytest suites and repository-level integration tests
-  notebook_grader.py   # Core grading framework
+exercise_runtime_support/notebook_grader.py  # Core grading framework
   test_*.py            # Shared/integration tests, not canonical per-exercise authoring surfaces
 scripts/               # Automation utilities
   autograder.py        # Generic Classroom 50 bundle grader (teacher-side; never shipped in templates)
@@ -108,12 +108,12 @@ docs/                  # Project documentation
 - Prefer stdlib; avoid new deps unless necessary and justified.
 - Match Ruff rules in `pyproject.toml` (E/F/W/I/UP/B/C90/LOG/PIE/RUF/SIM/PLR).
 - Keep formatter changes unless the user says otherwise.
-- **NEVER** add compatability wrappers without explicit authorisation from the user. Update the call site directly instead.
+- **NEVER** add compatibility wrappers without explicit authorisation from the user. Update the call site directly instead.
 - **NEVER** silence linting errors without explicit authorisation from the user. If you feel that fixing the linting error would make the code less readable, then stop and ask for clarification.
 
 ### VERY IMPORTANT NOTE ON TESTING OUTPUT
 
-Student variant tests **must always** fail in this repo. Soltution variant notebook tests **must always** pass. If you see a failing test, that is the expected behaviour for student variants. Do not attempt to fix or silence failing student tests. If you see a failing solution test, that is a problem that needs to be fixed.
+Student variant tests **must always** fail in this repo. Solution variant notebook tests **must always** pass. If you see a failing test, that is the expected behaviour for student variants. Do not attempt to fix or silence failing student tests. If you see a failing solution test, that is a problem that needs to be fixed.
 
 ### Python Style (for infrastructure code, not student exercises)
 
@@ -247,7 +247,7 @@ See Testing Framework: `docs/developers/testing-framework.md` for details.
 
 Teacher-side grading uses the generic `scripts/build_classroom50_bundle.py` builder to assemble a bundle (hidden test copies plus a bundle-local `exercise_runtime_support/` copy) and the bundle-local `autograder.py` to grade a student checkout and write a `classroom50/result/v1` payload. Templates ship starter code only: grading sources and hidden tests must never appear in a student checkout or exported template. The grader discovers only bundled hidden tests, forces `PYTUTOR_ACTIVE_VARIANT=student`, and names each case `<exercise_key>::<leaf-nodeid>`.
 
-See `docs/developers/classroom50-autograder.md` for the contract, CLI interfaces, and Selection pilot scoring.
+See `docs/developers/classroom50-autograder.md` for the contract, CLI interfaces, and Selection pilot scoring. For a staged deployment, load the `classroom50-deploy` skill (`.opencode/skills/classroom50-deploy/SKILL.md`).
 
 ## Calling Sub-Agents
 

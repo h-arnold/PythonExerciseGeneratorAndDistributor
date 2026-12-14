@@ -1,6 +1,6 @@
 # In the Classroom — Running Exercises with Students
 
-Once you've set up your GitHub Classroom assignment and students have accepted the invite link, this guide covers what happens next: how students open exercises, run code, use the self-checker, and submit their work.
+Once you've set up your Classroom 50 assignment and students have accepted it, this guide covers what happens next: how students open exercises, run code, use the self-checker, and submit their work.
 
 > **📖 First time here?** Start with [Getting Started](getting-started.md) to set up your first assignment before using this guide.
 
@@ -43,11 +43,11 @@ When the exercise opens, the Python kernel *should* be selected automatically, b
 
 **Correct Kernel has been selected**
 
-Figure: The Jupyter kernel in the top right corner of the notebook shows `.venv (Python {version number})` e.g. `.venv (Python 3.11.4)`. If the kernel doesn't start with `.venv` then the wrong kernel has been selected and it won't work.
+Figure: The Jupyter kernel in the top right corner of the notebook shows `.venv (Python {version number})`. If the kernel doesn't start with `.venv` then the wrong kernel has been selected and it won't work.
 
 <figure>
-  <img src="../images/jupyter-kernel-has-been-selected.png" alt="Jupyter kernel showing .venv (Python 3.11.4) in the top right corner">
-  <figcaption>Jupyter kernel showing <code>.venv (Python 3.11.4)</code> in the top right corner</figcaption>
+  <img src="../images/jupyter-kernel-has-been-selected.png" alt="Jupyter kernel showing .venv (Python version) in the top right corner">
+  <figcaption>Jupyter kernel showing <code>.venv (Python …)</code> in the top right corner</figcaption>
 </figure>
 
 **Kernel has NOT been selected**
@@ -119,13 +119,13 @@ At the end of each lesson (or after finishing an exercise), students should:
 2. Type a short message (e.g., "Finished exercises 1 and 2").
 3. Click **Commit** (✓), then **Sync Changes** to push to GitHub.
 
-This backs up their work and, if you enabled autograding when you set up the assignment, triggers the tests and reports results to your Classroom dashboard.
+This backs up their work. Classroom 50 grades the submission with the assignment's bundle and records the result on it.
 
 ---
 
 ## What you'll see as a teacher
 
-> **Note:** The autograder is currently broken and I won't be fixing it until [Classroom 50](https://fifty.foundation/), the successor to GitHub Classroom, is released. In the meantime, you can still use the self-checker to give students feedback.
+> **Note:** Classroom 50 grading is working. Each submission is graded by the assignment's teacher-side bundle (one point per test case) and the result is published on the submission. To gather the class's scores in one place, run score collection for the assignment — see [Creating Custom Exercise Sets](creating-exercise-sets.md) step 6.5. The notebook self-checker still gives students immediate feedback in the lesson.
 >
 > **📖 Detailed classroom tips:** See [Classroom Practices](classroom-practices.md) for start-of-lesson routines, troubleshooting common issues, and building good git habits.
 

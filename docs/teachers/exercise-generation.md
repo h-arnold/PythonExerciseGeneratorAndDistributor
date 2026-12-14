@@ -1,8 +1,10 @@
-# Generating Exercises with GitHub Copilot
+# Generating Exercises with OpenCode
 
-This guide explains how to use the **Exercise Generation** assistant in GitHub Copilot to create new Python exercises for your students — without needing to write all the boilerplate code yourself.
+This guide explains how to use the **Exercise Generation** assistant in OpenCode to create new Python exercises for your students — without needing to write all the boilerplate code yourself.
 
 The agent handles the technical details: it creates the right files in the right places, writes the student notebook, prepares a solution notebook for you, and structures everything so students can self-assess against automated tests. You focus on the teaching.
+
+> **ℹ️ Note:** OpenCode runs in a terminal, not in a chat sidebar. You will use VS Code to look at the files it creates, and the terminal inside VS Code to talk to it. That is the only new idea in this guide.
 
 ---
 
@@ -10,15 +12,13 @@ The agent handles the technical details: it creates the right files in the right
 
 ### 1. Open the repository in VS Code
 
-**If this is your first time:**
+**In the browser (Codespaces):**
 
-1. Open Visual Studio Code.
-2. Open the Command Palette by pressing `Ctrl+Shift+P` (Windows) or `Cmd+Shift+P` (Mac).
-3. Type **Git: Clone** and select it.
-4. Paste the repository URL for `PythonExerciseGeneratorAndDistributor` and choose where to save it.
-5. Once cloned, use **File > Open Folder...** to open the folder you just downloaded.
+1. Open [this repository on GitHub](https://github.com/h-arnold/PythonExerciseGeneratorAndDistributor) in your browser.
+2. Click the green **Code** button, select the **Codespaces** tab, then click **Create codespace on main**.
+3. Wait a few minutes for the Codespace to build. You should now see VS Code in your browser with this repository open.
 
-**If you have already cloned the repository before:**
+**If you have already cloned the repository locally:**
 
 Open the folder in VS Code (**File > Open Folder...**), then open a terminal (**Terminal > New Terminal**) and run:
 
@@ -28,23 +28,39 @@ git pull
 
 This ensures you have the latest version of the exercise tools and templates.
 
-### 2. Sign in to GitHub
+### 2. Install OpenCode
 
-Click the Accounts icon in the bottom-left corner of VS Code and sign in with your GitHub account. This lets Copilot know who you are.
+In the VS Code terminal, run:
 
-### 3. Open Copilot Chat
+```bash
+curl -fsSL https://opencode.ai/v2/install | bash
+```
 
-In the top toolbar, click the **Chat** button — it looks like a speech bubble icon next to the command palette.
+If `opencode` already starts, skip this step. Otherwise close and reopen the terminal so the new command is available. Other install methods (for example for Windows or macOS) are listed at [opencode.ai/docs](https://opencode.ai/docs/).
 
-![VS Code toolbar showing the Chat (speech bubble) icon highlighted](../images/copilot-chat-button.png)
+### 3. Start OpenCode and connect a model provider
+
+Run this in the terminal, from the repository folder:
+
+```bash
+opencode
+```
+
+OpenCode opens full-screen in the terminal. If this is your first time:
+
+1. Type `/connect` and press Enter.
+2. Choose a provider you already have an account with, and follow its sign-in instructions.
+3. Type `/models` and press Enter, then choose a model.
+
+> **ℹ️ Note:** Each assistant in this repository already has a preferred model set for it. If that model is not available on your provider account, ask your maintainer which available model to pick — do not change any files to fix this.
 
 ### 4. Select the Exercise Generation agent
 
-At the top of the Chat panel there is a dropdown menu showing the current model or agent. Open it and select **Exercise Generation**.
+In OpenCode, press `Ctrl+X`, then `A` to list agents, and choose **Exercise Generation** (`exercise-generation`). You can also cycle primary agents with `Shift+Tab`.
 
-![Chat panel with the agent dropdown open and Exercise Generation selected](../images/exercise-generation-selector.png)
+> If you don't see **Exercise Generation** in the list, make sure you started OpenCode from the repository folder (the workspace root), then close OpenCode and start it again with `opencode` and look again.
 
-> If you don't see **Exercise Generation** in the list, make sure you have the repository folder open as your workspace root, then try signing out and back in to Copilot, or reload the window (`Ctrl+Shift+P` → "Developer: Reload Window").
+The agent now knows this repository's exercise rules. Everything you type is a message to it.
 
 ---
 
@@ -88,11 +104,11 @@ The agent tailors the notebook format depending on the exercise type. You can mi
 
 Once you send your prompt, the agent will:
 
-1. **Create the files** — It sets up a student notebook and a matching solution notebook in the correct folder.
+1. **Create the files** — It sets up a student notebook and a matching solution notebook in the correct folder, under `exercises/<construct>/<exercise_key>/`.
 2. **Write the exercises** — It fills in the notebooks one exercise at a time, gradually increasing the difficulty. For a 10-exercise notebook, it will create exercises 1 through 10, each harder than the last.
-3. **Check its own work** — It runs automated quality checks on the notebooks to catch problems like incorrect tags or concepts that are too advanced.
+3. **Check its own work** — It runs automated quality checks on the notebooks to catch problems like incorrect tags or concepts that are too advanced, and a separate reviewer agent checks the result.
 
-The agent will show you what it has created and ask for your feedback before moving on.
+The agent will show you what it has created and ask for your feedback before moving on. Press `Escape` if you need to interrupt it while it is working.
 
 ---
 
@@ -100,7 +116,7 @@ The agent will show you what it has created and ask for your feedback before mov
 
 Your main job is to review what the agent produces and ask for changes.
 
-**Open both notebooks** (you can find them under the `exercises/` folder in the file explorer). Look for:
+**Open both notebooks** (you can find them under the `exercises/` folder in the VS Code file explorer). Look for:
 
 - Is the difficulty right for your class? If not, just say: *"Simplify the second task"* or *"Make exercise 5 harder"*.
 - Are the instructions clear without giving away the answer? If a prompt is too obvious, say: *"Do not hint at the answer in exercise 3"*.
@@ -108,7 +124,7 @@ Your main job is to review what the agent produces and ask for changes.
 
 Keep going back and forth until you are happy. The agent is designed to be iterative — you do not need to get it perfect on the first try.
 
-> 💡**Tip**: Be as specific and precise as possible. The better your instructions are, the better the outcome will be.
+> **💡 Tip:** Be as specific and precise as possible. The better your instructions are, the better the outcome will be.
 
 ---
 
@@ -120,7 +136,7 @@ The agent then:
 
 - Generates supporting materials (a short README for the exercise and teacher notes).
 - Runs a final quality check to make sure everything is complete.
-- Hands off to the **Exercise Test Creator**, which writes automated tests for the exercises.
+- Hands off to the **Exercise Test Creator**, which writes automated tests for the exercises. A reviewer agent then checks those tests work in both directions (they pass on the solution and fail on the starter code).
 
 **You do not need to write or run any tests.** Those are generated automatically and checked for you. The tests are what let your students check their own work — they run the notebook, write their code, and the tests tell them whether they got it right.
 
@@ -179,7 +195,7 @@ Once the pull request is merged, your changes are saved to the main branch. You 
 
 - **Be specific about what you want** — A good prompt explains what students already know, what they find difficult, and what you want them to practise.
 - **Work through one notebook at a time** — Finish reviewing one set of exercises before starting the next.
-- **Start a fresh chat for each new exercise** — The agent works best with a clean context.
+- **Start a fresh session for each new exercise** — Press `Ctrl+X`, then `N` in OpenCode for a new session. The agent works best with a clean context.
 - **Say exactly what needs to change** — Instead of "fix this", say "add a worked example before exercise 3" or "make exercise 7 focus on string concatenation instead".
 - **Do not worry about the file structure** — The agent handles all of that. If you are curious about how things are organised under the hood, see the [developer documentation](../developers/project-structure.md).
 
@@ -191,6 +207,6 @@ Once the pull request is merged, your changes are saved to the main branch. You 
 
 ## Next Steps — Sharing Exercises with Students
 
-Once your exercises are saved on GitHub, the next step is to turn them into a **template repository** that you can use in GitHub Classroom. This is how students get their own copies to work on.
+Once your exercises are saved on GitHub, the next step is to turn them into a **template repository** for Classroom 50. This is how students get their own copies to work on.
 
-See the guide: [Creating Template Repositories for GitHub Classroom](how-to-use-the-template-repo-cli.md)
+See the guide: [Creating Template Repositories for Classroom 50](how-to-use-the-template-repo-cli.md)

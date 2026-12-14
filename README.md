@@ -9,21 +9,16 @@ A teaching platform for secondary-school programming that keeps everything in th
 - 🎯 **Simplified Student Interface**: The student's VSCode environment has been configured to be as minimal and user-friendly as possible, stripping out everything except the notebook editor and the file explorer.
 - 💸 **Free and open source**: Uses entirely free and open technologies owned by you. No disappearing act when a provider decides the education market isn't worth serving ([looking at you, replit](https://www.datawars.io/articles/replit-teams-for-education-deprecation-all-you-need-to-know))
 - ⚡ **Fast and intelligent feedback loop**: Students get immediate feedback from autograding tests right in their notebooks. Most importantly, the tests check that students are using the correct constructs, not just that they get the right output.
-- 📚 **140 exercises and counting**: A growing library of exercises that are ready to use straight away.
+- 📚 **27 exercises and counting**: A growing library of exercises (Sequence, Selection, Iteration, Subroutines) that are ready to use straight away.
 - 🛠️ **Teaches using industry standard tools**: Students learn how to code in an industry standard development environment, learn version control and have access to a proper debugger.
 - 🧠 **Built on sound pedagogical principles**: PRIMM not working for you? Check out my [Modify, Debug, Make](docs/teachers/pedagogy.md) approach.
-- 🤖 **Easily generate new exercises**: Use the built-in Exercise Generation assistant (a custom Copilot Chat mode) to scaffold new exercises in seconds, including student notebooks, solutions, and tests.
+- 🤖 **Easily generate new exercises**: Use the built-in Exercise Generation agent in OpenCode to scaffold new exercises in seconds, including student notebooks, solutions, and tests.
 
 ## How it works
 
 1. You distribute exercises to students using Classroom 50 template repositories hosted on GitHub. You can use the provided template repository, or create your own with the exercise generation agent.
 
-  <figure>
-    <img src="docs/images/select-template-repo-github-classroom.png" alt="The student VSCode instance has been stripped right back to minimise distractions and opportunities for confusion." width="50%">
-   <figcaption>Choosing the template repository to use on GitHub</figcaption>
-  </figure>
-
-1. Students click the invite generated in step 1, which opens their repository in GitHub Codespaces with a stripped down VSCode interface and the exercises ready to use.
+1. Students accept their Classroom 50 assignment, which gives them their own repository copy to open in GitHub Codespaces with a stripped down VSCode interface and the exercises ready to use.
 
   <figure>
     <img src="docs/images/student-notebook-opening-window.png" alt="The student VSCode instance has been stripped right back to minimise distractions and opportunities for confusion." width="50%">
@@ -57,14 +52,14 @@ Teacher guides:
 
 What works (mostly):
 
-✅ Exercise generation with the Copilot Chat agent.
+✅ Exercise generation with the OpenCode Exercise Generation agent.
 ✅ Template repo creation with notebooks, tests, and VS Code settings
 ✅ The student self checker cell at the end of each exercise so students can find out how well they've done
 ✅ Generic Classroom 50 grader and assignment-bundle builder (locally verified)
 
 Known gaps / not fully working yet:
 
-⚒️ Classroom 50 live wiring (assignment registration, bundle commit, Collect) is a manual teacher follow-up
+⚒️ Classroom 50 assignment registration and bundle publication are manual teacher steps (they are guided by the `classroom50-deploy` OpenCode skill); live student grading and score collection have been confirmed working
 ⚒️ Full VS Code for Web support needs a Pyodide‑based Python kernel integration
 🚀 There's work to be done on optimising the student devcontainer - currently students still need to select the Jupyter kernel manually after opening the repo in Codespaces.
 🖼️Tweaks and formatting changes for the layout of the exercise notebooks as they could be clearer.
